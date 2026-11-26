@@ -15,6 +15,8 @@
 - Outside Chinese, custom days showed Gregorian months as "M05" instead of the month name.
 - Outside Traditional Chinese, custom days were labelled 自訂 in the festival calendar and
   widget; the label now follows the display language.
+- Mac widgets can now read the app's settings, such as the language, custom days and display
+  options (the widget extension was missing the shared app group).
 - Settings › Privacy now links to the privacy policy.
 - The Chinese location permission prompt now says what location is used for (local weather,
   sunrise and sunset, and moon information in the app and widgets), as the English one does.
