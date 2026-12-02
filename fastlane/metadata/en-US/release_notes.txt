@@ -1,2 +1,2 @@
-- New: Spanish interface. The app is now available in Spanish
+- Fixed a crash in the Apple Watch app and complications
 - Bug fixes and stability improvements

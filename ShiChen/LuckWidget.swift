@@ -31,7 +31,7 @@ struct LuckTimelineProvider: AppIntentTimelineProvider {
   }
 
   func recommendations() -> [AppIntentRecommendation<LuckConfigurationIntent>] {
-    [AppIntentRecommendation(intent: LuckConfigurationIntent(), description: "今日宜忌")]
+    [AppIntentRecommendation(intent: LuckConfigurationIntent(), description: String(localized: "今日宜忌"))]
   }
 
   func snapshot(for configuration: LuckConfigurationIntent, in _: Context) async -> LuckEntry {

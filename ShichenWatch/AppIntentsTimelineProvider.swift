@@ -14,9 +14,16 @@ struct AppIntentsTimelineProvider: @preconcurrency AppIntentTimelineProvider {
   @MainActor
   func recommendations() -> [AppIntentRecommendation<ConfigurationAppIntent>] {
     defaultRecommendedIntents().map { intent in
-      let shichen = Date().shichen?.dizhi.chineseCharacter ?? ""
-      return AppIntentRecommendation(intent: intent, description: "天干地支小組件 - \(shichen)")
+      AppIntentRecommendation(intent: intent, description: Self.recommendationDescription())
     }
+  }
+
+  /// Resolved to a `String` on purpose: a string literal here picks the `Text`
+  /// overload, and WidgetKit's `Text.stringValue` traps on a localized key with
+  /// arguments (watch extension crash on launch in 2.82.0).
+  static func recommendationDescription(date: Date = Date()) -> String {
+    let shichen = date.shichen?.dizhi.chineseCharacter ?? ""
+    return String(localized: "天干地支小組件 - \(shichen)", comment: "Widget suggestion; %@ is the current 時辰 (子)")
   }
 
   func snapshot(for configuration: ConfigurationAppIntent, in _: Context) async -> SimpleAppIntentEntry {

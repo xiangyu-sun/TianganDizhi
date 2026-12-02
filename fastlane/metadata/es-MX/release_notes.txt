@@ -1,3 +1,2 @@
-- Nuevo: interfaz en español en la app, los widgets y Apple Watch
-- Si la app sigue en otro idioma, elige Español en Ajustes › Idioma y vuelve a abrirla
+- Se corrigió un cierre inesperado en la app de Apple Watch y sus complicaciones
 - Corrección de errores y mejoras de estabilidad

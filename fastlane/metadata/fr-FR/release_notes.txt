@@ -1,2 +1,2 @@
-- Nouveauté : interface en espagnol. L’application est désormais disponible en espagnol
+- Correction d’un plantage de l’app Apple Watch et de ses complications
 - Corrections de bugs et amélioration de la stabilité

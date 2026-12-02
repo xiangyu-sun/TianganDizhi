@@ -1,2 +1,2 @@
-- Mới: giao diện tiếng Tây Ban Nha. Ứng dụng hiện đã có tiếng Tây Ban Nha
+- Sửa lỗi ứng dụng Apple Watch và tiện ích mặt đồng hồ bị thoát đột ngột
 - Sửa lỗi và cải thiện độ ổn định

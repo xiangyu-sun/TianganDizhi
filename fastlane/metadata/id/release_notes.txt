@@ -1,2 +1,2 @@
-- Baru: antarmuka bahasa Spanyol. Aplikasi kini tersedia dalam bahasa Spanyol
+- Memperbaiki crash pada app Apple Watch dan komplikasinya
 - Perbaikan bug dan peningkatan stabilitas

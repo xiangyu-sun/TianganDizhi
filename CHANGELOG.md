@@ -2,7 +2,14 @@
 
 ## [Unreleased]
 
-## [2.83.0] — unreleased
+## [2.83.1]
+
+### Fixes
+- The Apple Watch widget extension crashed on launch, taking its complications with it
+  (since 2.82.0). The widget's suggestion text was passed as a localized `Text` with an
+  argument, which WidgetKit can't read back; it now passes a resolved `String`.
+
+## [2.83.0]
 
 ### Spanish
 - The app, widgets and watch app are available in Spanish; pick Español in Settings › Language.
