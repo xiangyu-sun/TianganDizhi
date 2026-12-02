@@ -13,4 +13,4 @@ APPLE WATCH
 The watch app shows the double-hour clock and reference screens, and provides complications for the watch face.
 
 PRIVACY
-Privacy policy: Settings tab (Ajustes) > Privacy (Privacidad) section at the bottom > Privacy Policy (Política de privacidad). The switch above the link turns off anonymous usage analytics on iPhone and iPad. There is no tracking and no advertising.
+Privacy policy: Settings tab (Ajustes) > Privacy (Privacidad) section at the bottom > Privacy Policy (Política de privacidad). The app contains no analytics, no tracking and no advertising.

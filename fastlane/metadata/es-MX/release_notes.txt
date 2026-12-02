@@ -1,2 +1,2 @@
-- Se corrigió un cierre inesperado en la app de Apple Watch y sus complicaciones
-- Corrección de errores y mejoras de estabilidad
+- Mejora de privacidad: se eliminó Google Analytics. La app ya no incluye analíticas de terceros ni recopila datos de uso.
+- Se eliminó el interruptor “Compartir datos de uso anónimos” de Ajustes, ya que no es necesario.

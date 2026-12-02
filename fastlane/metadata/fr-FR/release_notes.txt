@@ -1,2 +1,2 @@
-- Correction d’un plantage de l’app Apple Watch et de ses complications
-- Corrections de bugs et amélioration de la stabilité
+- Confidentialité améliorée : Google Analytics a été supprimé. L’app ne contient plus aucun outil d’analyse tiers et ne collecte aucune donnée d’utilisation.
+- L’option de partage des statistiques d’utilisation anonymes a été retirée des réglages, car elle n’est plus nécessaire.

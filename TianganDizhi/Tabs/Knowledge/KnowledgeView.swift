@@ -93,7 +93,6 @@ struct KnowledgeView: View {
             BaziView()
           }
         }
-        .trackScreen(route)
       }
     }
     // Both hooks: `onAppear` covers the tab being built by the widget tap

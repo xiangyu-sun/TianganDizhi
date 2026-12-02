@@ -91,28 +91,22 @@ struct CustomHolidaysView: View {
 
   private func save(_ holiday: CustomHoliday) {
     var list = holidays
-    let isNew: Bool
     if let index = list.firstIndex(where: { $0.id == holiday.id }) {
       list[index] = holiday
-      isNew = false
     } else {
       list.append(holiday)
-      isNew = true
     }
     store(list)
-    AnalyticsService.log(.customHolidaySaved(reckoning: holiday.day.reckoning.rawValue, isNew: isNew))
   }
 
   private func delete(at offsets: IndexSet) {
     var list = holidays
     list.remove(atOffsets: offsets)
     store(list)
-    AnalyticsService.log(.customHolidayDeleted)
   }
 
   private func delete(id: UUID) {
     store(holidays.filter { $0.id != id })
-    AnalyticsService.log(.customHolidayDeleted)
   }
 
   private func store(_ list: [CustomHoliday]) {

@@ -20,8 +20,7 @@ struct BaguaView: View {
 
   struct ViewData {
     let guas: [Trigram]
-    /// The Chinese title, also the catalog key. It stays canonical because
-    /// `GuaRoute.contentDetail` reports it to analytics.
+    /// The Chinese title, also the catalog key.
     let title: String
 
     var localizedTitle: String { String(localized: String.LocalizationValue(title)) }

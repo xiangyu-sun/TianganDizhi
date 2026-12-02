@@ -53,7 +53,6 @@ struct GuaListView: View {
             YangliShierPiguaView()
           }
         }
-        .trackScreen(route)
       }
     }
   }

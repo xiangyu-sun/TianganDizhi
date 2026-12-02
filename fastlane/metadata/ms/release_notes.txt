@@ -1,2 +1,2 @@
-- Membetulkan ranap pada apl Apple Watch dan komplikasinya
-- Pembetulan pepijat dan penambahbaikan kestabilan
+- Penambahbaikan privasi: Google Analytics telah dibuang. Apl tidak lagi mengandungi analitik pihak ketiga dan tidak mengumpul data penggunaan.
+- Suis statistik penggunaan tanpa nama dalam Tetapan telah dibuang kerana tidak lagi diperlukan.

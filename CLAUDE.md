@@ -37,7 +37,7 @@ xcodebuild -scheme "ShichenWatch Watch App" -destination 'generic/platform=watch
 Inside `TianganDizhi/`: `Tabs/` (`MainView` 時辰, `Knowledge/`, `Gua/`, `Chart/`, `SettingsView`),
 `Navigation/` (`AppRouter`, `AppTab`, route enums), `AppWidgetShared/` (code compiled into app
 and widgets: `Constants`, `FontProvider`, `SpecialDayCatalog`, `WidgetDeepLink`,
-`Timeline/` schedulers), `Utilities/` (`AnalyticsService`, `WidgetInventoryReporter`, ...),
+`Timeline/` schedulers), `Utilities/`,
 `Date+Jieqi.swift`. Widget timeline providers are in `ShiChen/Shared/IntentTimelineProvider/`.
 
 Core logic comes from the author's packages `ChineseAstrologyCalendar`, `Bagua`,
@@ -64,10 +64,11 @@ Core logic comes from the author's packages `ChineseAstrologyCalendar`, `Bagua`,
 - State uses `ObservableObject`/`@Published`/`@EnvironmentObject`; don't introduce
   `@Observable` or the `Tab` API piecemeal. `onChange` uses the two-parameter form only.
   Custom `EnvironmentValues` keys use `@Entry`.
-- In `SettingsView`, report + reload via `settingChanged(_:_:reloadsWidgets:)`; pass
+- In `SettingsView`, reload via `settingChanged(_:_:reloadsWidgets:)`; pass
   `reloadsWidgets: false` for in-app-only settings.
-- **Analytics**: only through `AnalyticsService` (iOS only, no-op elsewhere); extensions stay
-  Firebase-free; never rename event or `screenName` raw values. Details: `docs/analytics.md`.
+- **No analytics or third-party data SDKs.** Google Analytics (Firebase) was removed in 2.84.0
+  so the app can stay available in mainland China. Don't add Firebase, Google or other
+  analytics/ad SDKs; the privacy manifests declare no collected data.
 - **Fonts**: never bundle Weibei (activated at runtime via `WeibeiFont.activate()`); home
   screen widgets use bundled LXGW WenKai TC; `accessory*` widgets/complications use system
   text styles only. Details: `docs/fonts.md`.
@@ -94,7 +95,6 @@ Core logic comes from the author's packages `ChineseAstrologyCalendar`, `Bagua`,
 
 ## Deeper docs (read when relevant)
 - `docs/dependencies.md`: package pins and how to ship a fix in `ChineseTranditionalCalendarUI`.
-- `docs/analytics.md`: Firebase setup, widget measurement, event catalogue.
 - `docs/fonts.md`: Weibei licensing, widget font rules and why.
 - `docs/localization-roadmap.md`: what gets translated, phases, dependency gaps.
 - `CHANGELOG.md`: user-visible changes; `PLAN_TEST_COVERAGE.md`: test-coverage plan.

@@ -1,1 +1,1 @@
-- Sửa lỗi và cải thiện độ ổn định
+- Quyền riêng tư: đã gỡ bỏ công tắc thống kê sử dụng ẩn danh. Ứng dụng không chứa công cụ phân tích của bên thứ ba và không thu thập dữ liệu sử dụng.

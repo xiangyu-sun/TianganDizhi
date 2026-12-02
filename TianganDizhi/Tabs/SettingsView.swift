@@ -29,8 +29,6 @@ struct SettingsView: View {
   var useSystemFont = false
   @AppStorage(Constants.backgroundStyle, store: Constants.sharedUserDefault)
   var backgroundStyle = 0
-  @AppStorage(Constants.analyticsEnabled, store: Constants.sharedUserDefault)
-  var analyticsEnabled = true
   @AppStorage(Constants.appLanguage, store: Constants.sharedUserDefault)
   var appLanguage = ""
 
@@ -51,11 +49,6 @@ struct SettingsView: View {
             Label("分享今日時辰資訊", systemImage: "square.and.arrow.up")
           }
         }
-        // ShareLink has no completion callback, so this counts intent to share
-        // rather than a completed share.
-        .simultaneousGesture(TapGesture().onEnded {
-          AnalyticsService.log(.shareInvoked(source: "settings"))
-        })
       }
       Section {
         Picker(selection: $appLanguage) {
@@ -163,15 +156,6 @@ struct SettingsView: View {
         .accessibilityHint("海外用戶開啟後節日與節氣以中國標準時間計算")
       }
       Section(header: Text("隱私")) {
-        Toggle(isOn: $analyticsEnabled) {
-          VStack(alignment: .leading, spacing: 2) {
-            Text("允許匿名使用統計")
-            Text("協助改進App，不收集個人身份資訊")
-              .font(footnote)
-              .foregroundStyle(.secondary)
-          }
-        }
-        .accessibilityHint("關閉後App不再收集任何匿名使用統計")
         // App Review 5.1.1(i): the policy has to be reachable inside the app, not
         // only from the store listing. Same URL as `privacy_url.txt`.
         if let policyURL = URL(string: "https://github.com/xiangyu-sun/tiangandizhi-support/blob/main/PRIVACY.md") {
@@ -217,15 +201,9 @@ struct SettingsView: View {
     .onChange(of: piGuaRotationEnabled) { _, value in
       settingChanged(Constants.piGuaRotationEnabled, value, reloadsWidgets: false)
     }
-    .onChange(of: analyticsEnabled) { _, value in
-      // Deliberately not reported: the opt-out itself is not tracked, and the
-      // event would be dropped on opt-out anyway.
-      AnalyticsService.setCollectionEnabled(value)
-    }
   }
 
-  /// Reports a setting change. Which defaults users override says more about
-  /// what to change than any survey would.
+  /// Handles a setting change.
   ///
   /// `reloadsWidgets` is false for in-app-only settings, so they don't show the
   /// "小組件已更新" toast for a change no widget reflects.
@@ -234,7 +212,6 @@ struct SettingsView: View {
     _ value: some CustomStringConvertible,
     reloadsWidgets: Bool = true)
   {
-    AnalyticsService.log(.settingChanged(name: name, value: value.description))
     if reloadsWidgets {
       reloadWidgets()
     }

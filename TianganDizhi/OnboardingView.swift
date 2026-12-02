@@ -69,15 +69,9 @@ struct OnboardingView: View {
               Text("使用東八區時間（UTC+8）")
             }
             .padding(.horizontal, 40)
-            .onChange(of: useGTM8) { _, value in
-              AnalyticsService.log(.settingChanged(
-                name: "\(Constants.useGTM8)_onboarding",
-                value: String(value)))
-            }
           }
         }
         Button("開始使用") {
-          AnalyticsService.log(.onboardingCompleted)
           hasCompletedOnboarding = true
         }
         .buttonStyle(.borderedProminent)
@@ -85,12 +79,6 @@ struct OnboardingView: View {
       }
       .padding()
       .tag(2)
-    }
-    .onAppear {
-      AnalyticsService.log(.onboardingStepViewed(step: step))
-    }
-    .onChange(of: step) { _, newStep in
-      AnalyticsService.log(.onboardingStepViewed(step: newStep))
     }
     #if os(iOS)
     .tabViewStyle(.page)

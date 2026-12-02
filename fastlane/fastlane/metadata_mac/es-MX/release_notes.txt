@@ -1,1 +1,1 @@
-- Corrección de errores y mejoras de estabilidad
+- Privacidad: se eliminó el interruptor “Compartir datos de uso anónimos”. La app no incluye analíticas de terceros ni recopila datos de uso.

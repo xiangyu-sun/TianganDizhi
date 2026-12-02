@@ -1,2 +1,2 @@
-- Sửa lỗi ứng dụng Apple Watch và tiện ích mặt đồng hồ bị thoát đột ngột
-- Sửa lỗi và cải thiện độ ổn định
+- Cải thiện quyền riêng tư: đã gỡ bỏ Google Analytics. Ứng dụng không còn chứa công cụ phân tích của bên thứ ba và không thu thập dữ liệu sử dụng.
+- Đã gỡ bỏ công tắc thống kê sử dụng ẩn danh trong Cài đặt vì không còn cần thiết.

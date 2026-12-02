@@ -5,9 +5,9 @@ author's own packages. All of them have local clones next to this repo in `~/Doc
 
 ## Pins (in `TianganDizhi.xcodeproj`)
 - **By version** (`upToNextMajorVersion`): `ChineseAstrologyCalendar` (from 4.4.1, Swift 6 language mode), `Bagua`
-  (from 1.2.0), `JingluoShuxueCore` (from 1.3.0, product `JingluoShuxue`), `firebase-ios-sdk`
-  (from 12.18.0), `airbnb/swift` (from 1.0.0, the Airbnb Swift style/format plugin). Bump the
-  minimum when the app needs a newer API; never switch the first three back to a branch, or
+  (from 1.2.0), `JingluoShuxueCore` (from 1.3.0, product `JingluoShuxue`), `airbnb/swift`
+  (from 1.0.0, the Airbnb Swift style/format plugin). Bump the minimum when the app needs a
+  newer API; never switch the first three back to a branch, or
   SwiftPM can no longer resolve the graph (Bagua/Jingluo require ChineseAstrologyCalendar by
   version).
 - **By branch**: `ChineseTranditionalCalendarUI` (`master`), `ChineseTranditionalMusicCore`
@@ -15,6 +15,8 @@ author's own packages. All of them have local clones next to this repo in `~/Doc
   requirement must be a version range too.
 - `Astral` (used by `ShiChen/Shared/Widget/RetangularWidgetView.swift`) arrives transitively;
   it is not a direct project dependency.
+- No Google/Firebase packages: Google Analytics was removed in 2.84.0 so the app can stay
+  available in mainland China. Don't add them back.
 
 ## Fixing something in ChineseTranditionalCalendarUI (or another branch-pinned package)
 The shared calendar UI lives in `ChineseTranditionalCalendarUI`, consumed as a **remote**

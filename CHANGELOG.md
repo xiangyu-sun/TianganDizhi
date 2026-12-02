@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [2.84.0]
+
+### Privacy
+- Removed Google Analytics (Firebase). The app no longer includes any third-party analytics
+  SDK and collects no usage data; the 允許匿名使用統計 switch is gone from Settings › Privacy,
+  and its leftover local preferences are deleted on first launch.
+- The privacy manifest now declares no collected data.
+
 ## [2.83.1]
 
 ### Fixes

@@ -48,7 +48,6 @@ struct ChartListView: View {
             FangweiView()
           }
         }
-        .trackScreen(route)
       }
     }
   }

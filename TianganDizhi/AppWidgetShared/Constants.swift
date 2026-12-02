@@ -23,9 +23,11 @@ enum Constants {
   static let useSystemFont = "useSystemFont"
   static let hasCompletedOnboarding = "hasCompletedOnboarding"
   static let backgroundStyle = "backgroundStyle"  // 0 = xuan paper, 1 = stone marble
-  static let analyticsEnabled = "analyticsEnabled"
-  static let analyticsWidgetSnapshot = "analyticsWidgetSnapshot"
+  /// Written by the analytics widget reporter up to 2.83.1. Still read as a
+  /// returning-user signal; nothing writes it any more.
   static let analyticsWidgetSnapshotDate = "analyticsWidgetSnapshotDate"
+  /// Keys left behind by the analytics code removed in 2.84.0, deleted at launch.
+  static let removedAnalyticsKeys = ["analyticsEnabled", "analyticsWidgetSnapshot"]
   /// JSON-encoded `[CustomHoliday]` — the user's 自訂節日.
   static let customHolidays = "customHolidays"
   /// The 語言 setting: a localization identifier (`AppLanguage.choices`), or

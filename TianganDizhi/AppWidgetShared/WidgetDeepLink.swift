@@ -22,8 +22,8 @@ enum WidgetDeepLink {
   static let scheme = "tiangandizhi"
   static let host = "widget"
 
-  /// Reported as the `widget_family` analytics parameter. Values are stable
-  /// dimensions in Google Analytics — add cases, never rename existing ones.
+  /// The `family` value in widget deep links. Add cases, never rename existing
+  /// ones: URLs built by an installed widget must keep parsing.
   static func name(for family: WidgetFamily) -> String {
     switch family {
     case .systemSmall: "systemSmall"
@@ -41,17 +41,6 @@ enum WidgetDeepLink {
     case .accessoryCorner: "accessoryCorner"
     @unknown default: "unknown"
     }
-  }
-
-  /// Home Screen vs Lock Screen. StandBy renders a `systemSmall` widget and is
-  /// not distinguishable from the Home Screen here, so it counts as `home`.
-  /// `"unknown"` (an unrecognized/future family) intentionally does NOT
-  /// match the `"accessory"` prefix check and falls to `home` — same
-  /// fallback as before, just now reachable only for genuinely-unknown
-  /// families rather than for `.accessoryCorner`, which is a real watchOS
-  /// family this file is compiled into.
-  static func surface(for familyName: String) -> String {
-    familyName.hasPrefix("accessory") ? "lock" : "home"
   }
 
   static func url(kind: String, family: WidgetFamily) -> URL? {
@@ -90,7 +79,7 @@ private struct WidgetDeepLinkModifier: ViewModifier {
 
   func body(content: Content) -> some View {
     #if os(watchOS)
-    // The watch app has no analytics and no URL routing, and complications
+    // The watch app has no URL routing, and complications
     // already launch it on tap. Leave that behaviour untouched.
     content
     #else

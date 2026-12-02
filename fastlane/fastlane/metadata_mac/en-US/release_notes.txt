@@ -1,1 +1,1 @@
-- Bug fixes and stability improvements
+- Privacy: the “Share Anonymous Usage Data” switch has been removed. The app contains no third-party analytics and does not collect usage data.

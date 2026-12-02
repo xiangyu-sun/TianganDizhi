@@ -59,7 +59,7 @@ Show the Chinese as the primary line, with `localizedName(in:)` (plus pinyin whe
 ### D. Leave untranslated for now (show Chinese with a one-line localized caption)
 - 節氣養生 tips and seasonal foods: the `JieqiHealthWidget` and the solar-term detail. They're health-adjacent, so machine translation is risky; the library deliberately ships zh only.
 - 宜/忌 lists and Twelve Gods meanings, festival meanings, `aliasName`/`organReference` prose, 情緒.
-- Revisit with human translation only if analytics show real non-Chinese usage of those screens.
+- Revisit with human translation only if there is evidence of real non-Chinese usage of those screens.
 
 ## Phased plan
 
@@ -139,12 +139,12 @@ gallery); not checked: watch, macOS, lock screen widgets, onboarding, iPad.
 - Decided (2026-11-26): the 節氣 list and health widget keep the Chinese tips (group D, as the
   store description says). The festival calendar and its widget show the library's Spanish notes.
 
-**Status (2026-11-01): waiting on data.** Read GA4's language and country dimensions in Firebase first. Once a language is picked, the work is:
+**Status (2026-11-01): waiting on data.** The app has no analytics since 2.84.0, so pick using App Store Connect's per-territory downloads and sales. Once a language is picked, the work is:
 1. `ChineseAstrologyCalendar`: add `DisplayLanguage.ja` (or `.ko`) in a minor release and give every `localizedName(in:)` its native form, e.g. 啓蟄, 処暑 and 春分の日 for Japanese, or 입춘 and 갑자 for Korean. `LocalizationCoverageTests` enforces full coverage. Then tag it and raise the app's minimum version.
 2. App: `glyphLanguage` keeps hanzi for ja/ko (kanji and hanja), and `isChinese` stays false, so lists get the native-reading gloss. Add ja/ko to the catalog (about 270 keys) and to the `ChineseTranditionalCalendarUI` catalog (48 keys).
 3. Fonts: kana are covered by Weibei and WenKai. Hangul and Thai are not, so the cascade has to fall back to the system font for those scripts. Check this in widgets.
 4. Add screenshots for the new locale. Its metadata already exists.
-- Before picking: check GA4's automatically collected **language** and **country** dimensions in Firebase (no new events needed).
+- Before picking: check App Store Connect's App Analytics by **territory** (it has no device-language dimension).
 - **Japanese**: the strongest candidate. Japan uses 干支, 節気 and 八卦 natively in kanji, so groups A/C can stay as kanji. It needs the library to add `DisplayLanguage.ja`, because Japanese names differ in places (啓蟄 vs 驚蟄, 処暑, festival names). Chrome is ~300 strings.
 - **Korean**: the library needs `.ko` (입춘, 갑자). The widget font **has no Hangul**, so Korean text in widgets needs the system font.
 - **ru / es**: the library already has festival and 節氣 text, so these are the cheapest after en.

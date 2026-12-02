@@ -1,1 +1,1 @@
-- Perbaikan bug dan peningkatan stabilitas
+- Privasi: sakelar statistik penggunaan anonim telah dihapus. App tidak berisi analitik pihak ketiga dan tidak mengumpulkan data penggunaan.

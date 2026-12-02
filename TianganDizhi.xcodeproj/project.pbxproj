@@ -11,8 +11,6 @@
 		13C209580104526EB190BD68 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA3D117FCCF9D8EB0A89A5D /* AppRouter.swift */; };
 		1EFC6750165412B31FC24C43 /* CustomHolidaysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A1AF43EA082C4596F4C275 /* CustomHolidaysView.swift */; };
 		2712B05411CB82D647E8114D /* WidgetDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3F2260ABE2A79AFBB02B38 /* WidgetDeepLink.swift */; };
-		362E1D3EC2FD080D4DF056B8 /* AnalyticsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBF92F75486AA1E4C0FDECE /* AnalyticsScreen.swift */; };
-		452487C5BC3392ABC89B4462 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 8B0B2A79D4D1B94A88210C23 /* FirebaseAnalytics */; };
 		460BA9AC26F24DAD0025CA39 /* ShiciView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 460BA9AB26F24DAD0025CA39 /* ShiciView.swift */; };
 		462A5F6624FFE5F20032A125 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 462A5F6524FFE5F20032A125 /* WidgetKit.framework */; };
 		462A5F6824FFE5F20032A125 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 462A5F6724FFE5F20032A125 /* SwiftUI.framework */; };
@@ -46,12 +44,9 @@
 		46EF7F8427108D73007030CC /* ShierPiguaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46EF7F8327108D73007030CC /* ShierPiguaView.swift */; };
 		46F9C28525D137020017440D /* ChineseTranditionalMusicCore in Frameworks */ = {isa = PBXBuildFile; productRef = 46F9C28425D137020017440D /* ChineseTranditionalMusicCore */; };
 		46F9C28C25D137D50017440D /* Cells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46F9C28B25D137D50017440D /* Cells.swift */; };
-		61BD8751A652EB14B29F4351 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C572685FF0BD5D485A6E65D3 /* GoogleService-Info.plist */; };
 		6595C9613F09410EE8235951 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA3D117FCCF9D8EB0A89A5D /* AppRouter.swift */; };
 		69499F1EF165493183EFDA11 /* ShichenProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE325BDEE8C42E8B7BE984A /* ShichenProgressTests.swift */; };
-		750F84078B25C048A6847E0D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA47917729C445A7031BD770 /* AnalyticsService.swift */; };
 		7AB4A8F93BC9D445AC61AF8D /* SpecialDayCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B13A72CBBF676B92DFE180 /* SpecialDayCatalog.swift */; };
-		7D3874EF4938D10BBA25FD73 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA47917729C445A7031BD770 /* AnalyticsService.swift */; };
 		808CA3624DF5356A07186E2C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E84465084365BBE24D674DBE /* PrivacyInfo.xcprivacy */; };
 		817DA523C9E4BFE906798B4D /* SpecialDayCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B13A72CBBF676B92DFE180 /* SpecialDayCatalog.swift */; };
 		8961102E6F500330E870D630 /* SpecialDayMediumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63023154A4DB6D8349C6B42 /* SpecialDayMediumView.swift */; };
@@ -82,11 +77,9 @@
 		991BC3A22FDF50DA00A861EC /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 991BC3A02FDF50DA00A861EC /* OnboardingView.swift */; };
 		9924DB4E304B65E900AAB710 /* BaziViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9924DB4C304B65E900AAB710 /* BaziViewTests.swift */; };
 		9924DB4F304B65E900AAB710 /* DaYunCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9924DB4D304B65E900AAB710 /* DaYunCalculatorTests.swift */; };
-		9924DB57304B6C5A00AAB710 /* WidgetInventoryReporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9924DB55304B6C5A00AAB710 /* WidgetInventoryReporterTests.swift */; };
 		9924DB58304B6C5A00AAB710 /* LocationManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9924DB52304B6C5A00AAB710 /* LocationManagerTests.swift */; };
 		9924DB59304B6C5A00AAB710 /* MoonInformationViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9924DB53304B6C5A00AAB710 /* MoonInformationViewTests.swift */; };
 		9924DB5A304B6C5A00AAB710 /* WeatherDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9924DB54304B6C5A00AAB710 /* WeatherDataTests.swift */; };
-		9924DB5B304B6C5A00AAB710 /* AnalyticsServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9924DB50304B6C5A00AAB710 /* AnalyticsServiceTests.swift */; };
 		992A7E602DB56A8100B372CA /* Date+Jieqi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992A7E5F2DB56A8100B372CA /* Date+Jieqi.swift */; };
 		992A7E612DB56A8100B372CA /* Date+Jieqi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992A7E5F2DB56A8100B372CA /* Date+Jieqi.swift */; };
 		992A7E622DB56AA400B372CA /* Date+Jieqi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992A7E5F2DB56A8100B372CA /* Date+Jieqi.swift */; };
@@ -389,8 +382,6 @@
 		E8C9332578260EEB3D716E92 /* WidgetDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3F2260ABE2A79AFBB02B38 /* WidgetDeepLink.swift */; };
 		ED306A29E5DBDD40B93A7E14 /* WidgetDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3F2260ABE2A79AFBB02B38 /* WidgetDeepLink.swift */; };
 		ED6719511B517F481D6B3E33 /* WidgetDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3F2260ABE2A79AFBB02B38 /* WidgetDeepLink.swift */; };
-		EEDC4B781915D38A0C24E1C7 /* AnalyticsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBF92F75486AA1E4C0FDECE /* AnalyticsScreen.swift */; };
-		F95AAE2CEB9B993A0E184C1F /* WidgetInventoryReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8E1878EEE481CAE2776E0E /* WidgetInventoryReporter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -493,7 +484,6 @@
 		0BE325BDEE8C42E8B7BE984A /* ShichenProgressTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShichenProgressTests.swift; sourceTree = "<group>"; };
 		0C8B42510547F456786FE480 /* ChinesePinyinTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChinesePinyinTests.swift; sourceTree = "<group>"; };
 		27FF0D2B2054D1A3C0DAF77D /* SpecialDayCatalogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpecialDayCatalogTests.swift; sourceTree = "<group>"; };
-		3A8E1878EEE481CAE2776E0E /* WidgetInventoryReporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetInventoryReporter.swift; sourceTree = "<group>"; };
 		460BA9AB26F24DAD0025CA39 /* ShiciView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiciView.swift; sourceTree = "<group>"; };
 		462A5F6424FFE5F20032A125 /* ShiChenExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShiChenExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		462A5F6524FFE5F20032A125 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -529,7 +519,6 @@
 		46EF7F7F27107968007030CC /* JieqiCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiCell.swift; sourceTree = "<group>"; };
 		46EF7F8327108D73007030CC /* ShierPiguaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShierPiguaView.swift; sourceTree = "<group>"; };
 		46F9C28B25D137D50017440D /* Cells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cells.swift; sourceTree = "<group>"; };
-		4BBF92F75486AA1E4C0FDECE /* AnalyticsScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AnalyticsScreen.swift; sourceTree = "<group>"; };
 		4F3F2260ABE2A79AFBB02B38 /* WidgetDeepLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetDeepLink.swift; sourceTree = "<group>"; };
 		7DEA38A7A9BC4EE2AF238B15 /* TextureShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = TextureShaders.metal; sourceTree = "<group>"; };
 		990FEAD7294C9EA800CB1CEF /* WeatherData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherData.swift; sourceTree = "<group>"; };
@@ -548,11 +537,9 @@
 		991BC3A02FDF50DA00A861EC /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		9924DB4C304B65E900AAB710 /* BaziViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaziViewTests.swift; sourceTree = "<group>"; };
 		9924DB4D304B65E900AAB710 /* DaYunCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaYunCalculatorTests.swift; sourceTree = "<group>"; };
-		9924DB50304B6C5A00AAB710 /* AnalyticsServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsServiceTests.swift; sourceTree = "<group>"; };
 		9924DB52304B6C5A00AAB710 /* LocationManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManagerTests.swift; sourceTree = "<group>"; };
 		9924DB53304B6C5A00AAB710 /* MoonInformationViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonInformationViewTests.swift; sourceTree = "<group>"; };
 		9924DB54304B6C5A00AAB710 /* WeatherDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherDataTests.swift; sourceTree = "<group>"; };
-		9924DB55304B6C5A00AAB710 /* WidgetInventoryReporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetInventoryReporterTests.swift; sourceTree = "<group>"; };
 		992A7E5F2DB56A8100B372CA /* Date+Jieqi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Jieqi.swift"; sourceTree = "<group>"; };
 		993843BD285636B800FA7631 /* ShiChenEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiChenEntryView.swift; sourceTree = "<group>"; };
 		993843C128563CD200FA7631 /* ShiChenYearMonthDateEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiChenYearMonthDateEntryView.swift; sourceTree = "<group>"; };
@@ -662,9 +649,7 @@
 		99FD3F50292296180048DCEB /* ShichenMacWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShichenMacWidget.entitlements; sourceTree = "<group>"; };
 		99FD3F68292297030048DCEB /* ShichenMacWidget.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShichenMacWidget.swift; sourceTree = "<group>"; };
 		99FD3F742927EBD90048DCEB /* WuxingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WuxingView.swift; sourceTree = "<group>"; };
-		BA47917729C445A7031BD770 /* AnalyticsService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		BEA3D117FCCF9D8EB0A89A5D /* AppRouter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
-		C572685FF0BD5D485A6E65D3 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C63023154A4DB6D8349C6B42 /* SpecialDayMediumView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpecialDayMediumView.swift; sourceTree = "<group>"; };
 		C943458CACC9704308AEE778 /* WidgetRecommendationSourceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetRecommendationSourceTests.swift; sourceTree = "<group>"; };
 		CA1E0000000000000000FEF1 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
@@ -700,7 +685,6 @@
 				99D2C78D2943912700327AF7 /* AppStoreReviewPrompt in Frameworks */,
 				46F9C28525D137020017440D /* ChineseTranditionalMusicCore in Frameworks */,
 				9968B3412F940000005E242A /* ChineseTranditionalCalendarUI in Frameworks */,
-				452487C5BC3392ABC89B4462 /* FirebaseAnalytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -884,7 +868,6 @@
 				998898DE2A74514200A4E48C /* InfoPlist.xcstrings */,
 				46AB55D2242B5EFF00F6604A /* Preview Content */,
 				991A85432F3896270079C89A /* MenuBarContentView.swift */,
-				C572685FF0BD5D485A6E65D3 /* GoogleService-Info.plist */,
 			);
 			path = TianganDizhi;
 			sourceTree = "<group>";
@@ -909,11 +892,9 @@
 				9924DB4D304B65E900AAB710 /* DaYunCalculatorTests.swift */,
 				9987646A2F660830000D71DC /* JieqiWidgetDisplayDateTests.swift */,
 				0BE325BDEE8C42E8B7BE984A /* ShichenProgressTests.swift */,
-				9924DB50304B6C5A00AAB710 /* AnalyticsServiceTests.swift */,
 				9924DB52304B6C5A00AAB710 /* LocationManagerTests.swift */,
 				9924DB53304B6C5A00AAB710 /* MoonInformationViewTests.swift */,
 				9924DB54304B6C5A00AAB710 /* WeatherDataTests.swift */,
-				9924DB55304B6C5A00AAB710 /* WidgetInventoryReporterTests.swift */,
 				FF506E234D650F1A3086C9CA /* AppRouterTests.swift */,
 				27FF0D2B2054D1A3C0DAF77D /* SpecialDayCatalogTests.swift */,
 				99A1C0062F9100000000A006 /* LocalizationCatalogTests.swift */,
@@ -970,9 +951,6 @@
 				998F9E8F2F363B5D00650E5E /* FontManager.swift */,
 				9918EA802FEDBD6C00FC5486 /* TexturedBackground.swift */,
 				7DEA38A7A9BC4EE2AF238B15 /* TextureShaders.metal */,
-				BA47917729C445A7031BD770 /* AnalyticsService.swift */,
-				3A8E1878EEE481CAE2776E0E /* WidgetInventoryReporter.swift */,
-				4BBF92F75486AA1E4C0FDECE /* AnalyticsScreen.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -1269,7 +1247,6 @@
 				994215C92958A0EF003C5CA1 /* ChineseAstrologyCalendar */,
 				99A7D0B72F5B22D30087AF73 /* Bagua */,
 				9968B3402F940000005E242A /* ChineseTranditionalCalendarUI */,
-				8B0B2A79D4D1B94A88210C23 /* FirebaseAnalytics */,
 			);
 			productName = TianganDizhi;
 			productReference = 46AB55C7242B5EFD00F6604A /* TianganDizhi.app */;
@@ -1482,7 +1459,6 @@
 				998C1DAE2A16CFB300A413B4 /* XCRemoteSwiftPackageReference "swift" */,
 				99A7D0B42F5B21190087AF73 /* XCRemoteSwiftPackageReference "Bagua" */,
 				9968B3302F930000005E242A /* XCRemoteSwiftPackageReference "ChineseTranditionalCalendarUI" */,
-				0C3D6D1DA90D877C4CB7F1C1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			productRefGroup = 46AB55C8242B5EFD00F6604A /* Products */;
 			projectDirPath = "";
@@ -1530,7 +1506,6 @@
 				9963214A2911B8E4000C4A2B /* Shared.xcassets in Resources */,
 				99B59A442E0AFC8B0068FDED /* Jianchu.xcassets in Resources */,
 				996E54802E994496004CD36F /* TianGanDizhiIcon.icon in Resources */,
-				61BD8751A652EB14B29F4351 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1739,11 +1714,8 @@
 				997CD1182954D44100BECF31 /* MaterialBackground.swift in Sources */,
 				994E36A42E26ECC600584B83 /* WuxingCircleView.swift in Sources */,
 				46AB55FD242B5F7100F6604A /* DizhiListView.swift in Sources */,
-				7D3874EF4938D10BBA25FD73 /* AnalyticsService.swift in Sources */,
 				E8C9332578260EEB3D716E92 /* WidgetDeepLink.swift in Sources */,
 				13C209580104526EB190BD68 /* AppRouter.swift in Sources */,
-				F95AAE2CEB9B993A0E184C1F /* WidgetInventoryReporter.swift in Sources */,
-				362E1D3EC2FD080D4DF056B8 /* AnalyticsScreen.swift in Sources */,
 				B6241EC0E84A9D33FD5BABF7 /* SpecialDayCatalog.swift in Sources */,
 				1EFC6750165412B31FC24C43 /* CustomHolidaysView.swift in Sources */,
 			);
@@ -1760,11 +1732,9 @@
 				9924DB4E304B65E900AAB710 /* BaziViewTests.swift in Sources */,
 				9924DB4F304B65E900AAB710 /* DaYunCalculatorTests.swift in Sources */,
 				A86338E8CCA9C14C9A2F40C1 /* ChinesePinyinTests.swift in Sources */,
-				9924DB57304B6C5A00AAB710 /* WidgetInventoryReporterTests.swift in Sources */,
 				9924DB58304B6C5A00AAB710 /* LocationManagerTests.swift in Sources */,
 				9924DB59304B6C5A00AAB710 /* MoonInformationViewTests.swift in Sources */,
 				9924DB5A304B6C5A00AAB710 /* WeatherDataTests.swift in Sources */,
-				9924DB5B304B6C5A00AAB710 /* AnalyticsServiceTests.swift in Sources */,
 				69499F1EF165493183EFDA11 /* ShichenProgressTests.swift in Sources */,
 				9848AEE28455ABDFC03B58E0 /* AppRouterTests.swift in Sources */,
 				9056E5ABE2945F754C91959D /* SpecialDayCatalogTests.swift in Sources */,
@@ -1844,9 +1814,7 @@
 				9968B2CA2F8001EA005E242A /* UpcomingFestivalsView.swift in Sources */,
 				9963207E290DE1DE000C4A2B /* ShierPiguaView.swift in Sources */,
 				995997082B3DF1AB002288D1 /* MultiSelectionView.swift in Sources */,
-				750F84078B25C048A6847E0D /* AnalyticsService.swift in Sources */,
 				6595C9613F09410EE8235951 /* AppRouter.swift in Sources */,
-				EEDC4B781915D38A0C24E1C7 /* AnalyticsScreen.swift in Sources */,
 				817DA523C9E4BFE906798B4D /* SpecialDayCatalog.swift in Sources */,
 				D545898E482F3B62F5B0B3B1 /* CustomHolidaysView.swift in Sources */,
 			);
@@ -2065,7 +2033,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShiChen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -2102,7 +2070,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShiChen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -2289,7 +2257,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2343,7 +2311,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2489,7 +2457,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2527,7 +2495,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2648,7 +2616,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp.WatchExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2683,7 +2651,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp.WatchExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2719,7 +2687,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShichenMacWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2755,7 +2723,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.83.1;
+				MARKETING_VERSION = 2.84.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShichenMacWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2865,14 +2833,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		0C3D6D1DA90D877C4CB7F1C1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 12.18.0;
-			};
-		};
 		46339FEE25029C64007D4137 /* XCRemoteSwiftPackageReference "JingluoShuxueCore" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/xiangyu-sun/JingluoShuxueCore.git";
@@ -2941,11 +2901,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 46F9C28325D137020017440D /* XCRemoteSwiftPackageReference "ChineseTranditionalMusicCore" */;
 			productName = ChineseTranditionalMusicCore;
-		};
-		8B0B2A79D4D1B94A88210C23 /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 0C3D6D1DA90D877C4CB7F1C1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
 		};
 		994215C92958A0EF003C5CA1 /* ChineseAstrologyCalendar */ = {
 			isa = XCSwiftPackageProductDependency;

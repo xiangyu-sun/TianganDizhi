@@ -10,8 +10,7 @@ import SwiftUI
 
 // MARK: - AppTab
 
-/// The five root tabs. Raw values are reported as the `tab` / `dest` analytics
-/// dimensions — they are stable identifiers, not display strings, so don't rename.
+/// The five root tabs. Raw values are stable identifiers, not display strings.
 enum AppTab: String, Hashable, CaseIterable {
   case shichen
   case knowledge

@@ -63,9 +63,6 @@ struct ContentView: View {
         }
         .tag(AppTab.settings)
     }
-    .onChange(of: router.selectedTab) { _, tab in
-      AnalyticsService.log(.tabSelected(tab.rawValue))
-    }
     .environment(\.titleFont, fontProvider.titleFont)
     .environment(\.title2Font, fontProvider.title2Font)
     .environment(\.title3Font, fontProvider.title3Font)

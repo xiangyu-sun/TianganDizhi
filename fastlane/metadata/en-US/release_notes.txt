@@ -1,2 +1,2 @@
-- Fixed a crash in the Apple Watch app and complications
-- Bug fixes and stability improvements
+- Privacy improvement: Google Analytics has been removed. The app no longer contains any third-party analytics and does not collect usage data.
+- The “Share Anonymous Usage Data” switch in Settings has been removed, as it is no longer needed.

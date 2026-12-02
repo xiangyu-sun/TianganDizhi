@@ -17,15 +17,16 @@ struct TianganDizhiApp: App {
   // MARK: Lifecycle
 
   init() {
-    AnalyticsService.configure()
+    // 2.84.0 removed analytics; drop its leftover local preferences.
+    for key in Constants.removedAnalyticsKeys {
+      Constants.sharedUserDefault?.removeObject(forKey: key)
+    }
   }
 
   // MARK: Internal
 
   @StateObject private var fontProvider = FontProvider()
   @StateObject private var router = AppRouter()
-
-  @Environment(\.scenePhase) private var scenePhase
 
   #if os(macOS)
   // A TimelineView used as a MenuBarExtra `label:` collapses the WindowGroup
@@ -45,16 +46,6 @@ struct TianganDizhiApp: App {
         .onOpenURL { url in
           handleDeepLink(url)
         }
-        // Both entry points, because `.task` misses a warm relaunch and
-        // `scenePhase` can already be `.active` on first appearance. The reporter
-        // throttles itself to once a day, so running it twice costs nothing.
-        .task {
-          await WidgetInventoryReporter.reportIfNeeded()
-        }
-        .onChange(of: scenePhase) { _, phase in
-          guard phase == .active else { return }
-          Task { await WidgetInventoryReporter.reportIfNeeded() }
-        }
     }
 
     #if os(macOS)
@@ -70,19 +61,11 @@ struct TianganDizhiApp: App {
   private func handleDeepLink(_ url: URL) {
     guard url.scheme == WidgetDeepLink.scheme else { return }
 
-    // A tap on a widget: attribute it, then land on the screen that widget is about.
+    // A tap on a widget: land on the screen that widget is about.
     if let widget = WidgetDeepLink.parse(url) {
-      let destination = AppRouter.destination(forWidgetKind: widget.kind)
-      AnalyticsService.log(.widgetTapped(
-        kind: widget.kind,
-        family: widget.family,
-        destination: destination.rawValue))
       router.pendingKnowledgeRoute = AppRouter.knowledgeRoute(forWidgetKind: widget.kind)
-      router.selectedTab = destination
-      return
+      router.selectedTab = AppRouter.destination(forWidgetKind: widget.kind)
     }
-
-    AnalyticsService.log(.deepLinkOpened(host: url.host ?? "unknown"))
   }
 }
 
