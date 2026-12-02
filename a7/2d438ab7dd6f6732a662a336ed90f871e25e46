@@ -1,0 +1,58 @@
+fastlane/metadata/zh-Hans/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+TianganDizhi.xcodeproj/project.pbxproj
+  s_a49fcfc0b02a9b::t_430f583da41323 2068,2105,2292,2346,2492,2530,2651,2686,2722,2758
+  s_a49fcfc0b02a9b::t_ac0875418d04a4 10,55,305-312,380,387,643-646,669,674,923,1775
+fastlane/metadata/es-ES/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/metadata/ms/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/Deliverfile
+  s_a49fcfc0b02a9b::t_430f583da41323 6
+fastlane/metadata/id/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/metadata/es-MX/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/metadata/ko/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/metadata/ja/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+CHANGELOG.md
+  s_a49fcfc0b02a9b::t_2b2c6132e0274c 5-12
+ShiChen/LuckWidget.swift
+  s_a49fcfc0b02a9b::t_4f5b32c02da387 34
+fastlane/metadata/ru/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/metadata/vi/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/metadata/en-US/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+ShichenWatch/AppIntentsTimelineProvider.swift
+  s_a49fcfc0b02a9b::t_08419913e6bca2 17,21-25
+  s_a49fcfc0b02a9b::t_fe1a80283c7c41 26
+  s_a49fcfc0b02a9b::t_5615471aff6b60 27-28
+fastlane/metadata/zh-Hant/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+TianganDizhiTests/WidgetRecommendationSourceTests.swift
+  s_a49fcfc0b02a9b::t_19623ee7d32d51 1-46
+fastlane/metadata/th/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+fastlane/metadata/fr-FR/release_notes.txt
+  s_a49fcfc0b02a9b::t_7736145391bca2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a72d438ab7dd6f6732a662a336ed90f871e25e46",
+  "prompts": {},
+  "sessions": {
+    "s_a49fcfc0b02a9b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ebf0236-79ce-4bc6-ab1b-3417cd20bd12",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
