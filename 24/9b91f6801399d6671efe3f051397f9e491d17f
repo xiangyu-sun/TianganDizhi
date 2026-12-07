@@ -1,0 +1,81 @@
+fastlane/metadata/zh-Hant/keywords.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/en-US/promotional_text.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/en-US/keywords.txt
+  s_99d0a5db2a2254::t_0a0a2552fd9cd9 1
+fastlane/metadata/zh-Hant/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/zh-Hans/keywords.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/zh-Hans/name.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/ko/keywords.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/en-US/name.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/zh-Hans/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/zh-Hant/name.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/ko/promotional_text.txt
+  s_99d0a5db2a2254::t_9506f21ed0cb69 1
+fastlane/fastlane/metadata_mac/ja/promotional_text.txt
+  s_99d0a5db2a2254::t_9506f21ed0cb69 1
+fastlane/fastlane/metadata_mac/ja/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/ja/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/ko/promotional_text.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/en-US/promotional_text.txt
+  s_99d0a5db2a2254::t_9506f21ed0cb69 1
+fastlane/fastlane/metadata_mac/ko/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/zh-Hant/keywords.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/ja/keywords.txt
+  s_99d0a5db2a2254::t_0a0a2552fd9cd9 1
+fastlane/fastlane/metadata_mac/en-US/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/ja/promotional_text.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/zh-Hans/name.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/ja/keywords.txt
+  s_99d0a5db2a2254::t_0a0a2552fd9cd9 1
+fastlane/metadata/zh-Hans/keywords.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/en-US/keywords.txt
+  s_99d0a5db2a2254::t_0a0a2552fd9cd9 1
+fastlane/metadata/ko/keywords.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/en-US/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/en-US/name.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/zh-Hans/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/metadata/ko/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/zh-Hant/subtitle.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+fastlane/fastlane/metadata_mac/zh-Hant/name.txt
+  s_99d0a5db2a2254::t_2a3f94e547c7ac 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "249b91f6801399d6671efe3f051397f9e491d17f",
+  "prompts": {},
+  "sessions": {
+    "s_99d0a5db2a2254": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6366b18f-984a-48f0-a8f1-48fbbc455139",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
