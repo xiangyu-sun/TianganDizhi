@@ -1,0 +1,22 @@
+fastlane/app_event.rb
+  s_cd8760616896b7::t_d75f51c04f2f8c 190
+  s_cd8760616896b7::t_eb39bc8b0134bc 169-171
+docs/in-app-events.md
+  s_cd8760616896b7::t_fd4bcf14abdf7f 169-172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c582d4a6e5cc2b506557243a799e88efa724927b",
+  "prompts": {},
+  "sessions": {
+    "s_cd8760616896b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "633745e8-7a66-4a26-a70c-2dc90f304012",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
