@@ -1,2 +1,2 @@
-- Confidentialité améliorée : Google Analytics a été supprimé. L’app ne contient plus aucun outil d’analyse tiers et ne collecte aucune donnée d’utilisation.
-- L’option de partage des statistiques d’utilisation anonymes a été retirée des réglages, car elle n’est plus nécessaire.
+- Partage en image : partagez l’heure chinoise et l’almanach du jour, une fête ou un terme solaire, ou l’hexagramme souverain du mois sous forme de carte illustrée.
+- Les réglages proposent désormais « Noter sur l’App Store » et « Partager cette app ».

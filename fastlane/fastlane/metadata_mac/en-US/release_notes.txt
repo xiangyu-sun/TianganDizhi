@@ -1,1 +1,2 @@
-- Privacy: the “Share Anonymous Usage Data” switch has been removed. The app contains no third-party analytics and does not collect usage data.
+- Share as an image: share today’s Chinese hour and almanac, a festival or solar term, or this month’s sovereign hexagram as a picture card.
+- Settings now has “Rate on the App Store” and “Share This App”.

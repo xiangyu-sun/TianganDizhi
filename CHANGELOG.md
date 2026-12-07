@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+## [2.85.0]
+
+### Sharing
+- Share as an image (分享圖片): picture cards for today's 時辰 with lunar date, 建除, 節氣 or
+  festival, 星宿 and 宜忌 (時辰 tab); a festival or 節氣 (節日曆 and 節氣 lists); and this
+  month's 辟卦 (陰曆 and 陽曆十二辟卦). Cards follow the display language and carry the
+  App Store link. iPhone, iPad and Mac.
+- Settings has 在 App Store 評分 and 分享此 App rows.
+
+### Ratings
+- The review request now uses Apple's built-in prompt instead of the `AppStoreReviewPrompt`
+  package: it asks after at least 5 launches and 3 days, never over onboarding, and at most
+  once per version.
+
+### Marketing material (repo only)
+- `docs/marketing-plan.md`, a Lunar New Year 2027 In-App Event plan with event images
+  (`docs/in-app-events.md`, `fastlane/creative_assets/events/`), Custom Product Page briefs
+  and a press kit (`docs/presskit/`).
+
 ## [2.84.0]
 
 ### Privacy

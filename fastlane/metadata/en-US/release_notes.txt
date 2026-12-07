@@ -1,2 +1,2 @@
-- Privacy improvement: Google Analytics has been removed. The app no longer contains any third-party analytics and does not collect usage data.
-- The “Share Anonymous Usage Data” switch in Settings has been removed, as it is no longer needed.
+- Share as an image: share today’s Chinese hour and almanac, a festival or solar term, or this month’s sovereign hexagram as a picture card.
+- Settings now has “Rate on the App Store” and “Share This App”.

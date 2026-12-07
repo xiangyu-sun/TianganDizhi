@@ -1,2 +1,2 @@
-- Cải thiện quyền riêng tư: đã gỡ bỏ Google Analytics. Ứng dụng không còn chứa công cụ phân tích của bên thứ ba và không thu thập dữ liệu sử dụng.
-- Đã gỡ bỏ công tắc thống kê sử dụng ẩn danh trong Cài đặt vì không còn cần thiết.
+- Chia sẻ dạng ảnh: chia sẻ giờ âm lịch và lịch vạn sự hôm nay, ngày lễ hoặc tiết khí, hay quẻ tích của tháng dưới dạng thẻ ảnh.
+- Cài đặt có thêm “Đánh giá trên App Store” và “Chia sẻ ứng dụng này”.

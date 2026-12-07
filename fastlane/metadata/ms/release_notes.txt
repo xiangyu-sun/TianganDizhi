@@ -1,2 +1,2 @@
-- Penambahbaikan privasi: Google Analytics telah dibuang. Apl tidak lagi mengandungi analitik pihak ketiga dan tidak mengumpul data penggunaan.
-- Suis statistik penggunaan tanpa nama dalam Tetapan telah dibuang kerana tidak lagi diperlukan.
+- Kongsi sebagai imej: kongsi jam Cina dan almanak hari ini, perayaan atau musim suria, atau heksagram bulan ini sebagai kad bergambar.
+- Tetapan kini mempunyai “Nilai di App Store” dan “Kongsi App Ini”.

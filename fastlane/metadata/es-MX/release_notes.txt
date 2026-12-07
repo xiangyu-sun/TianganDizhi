@@ -1,2 +1,2 @@
-- Mejora de privacidad: se eliminó Google Analytics. La app ya no incluye analíticas de terceros ni recopila datos de uso.
-- Se eliminó el interruptor “Compartir datos de uso anónimos” de Ajustes, ya que no es necesario.
+- Compartir como imagen: comparte la hora china y el almanaque de hoy, una festividad o término solar, o el hexagrama soberano del mes como tarjeta ilustrada.
+- Ajustes incluye ahora «Valorar en la App Store» y «Compartir esta app».

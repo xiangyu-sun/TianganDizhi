@@ -1,2 +1,2 @@
-- Peningkatan privasi: Google Analytics telah dihapus. App tidak lagi berisi analitik pihak ketiga dan tidak mengumpulkan data penggunaan.
-- Sakelar statistik penggunaan anonim di Pengaturan telah dihapus karena tidak lagi diperlukan.
+- Bagikan sebagai gambar: bagikan jam Tionghoa dan almanak hari ini, hari raya atau musim matahari, atau heksagram bulan ini sebagai kartu gambar.
+- Pengaturan kini memiliki “Beri Nilai di App Store” dan “Bagikan App Ini”.
