@@ -1,0 +1,27 @@
+fastlane/Fastfile
+  s_cd8760616896b7::t_e6c0a41a18a450 108,112
+  s_cd8760616896b7::t_7ffa235f6dd37f 105-107,109-111,113-114
+fastlane/app_event.rb
+  s_cd8760616896b7::t_092e57d6837f36 1-166,169-219
+  s_cd8760616896b7::t_9c60cb7f10c239 167-168
+fastlane/creative_assets/events/lny2027/event.json
+  s_cd8760616896b7::t_c53259dc2b857d 1-19
+docs/in-app-events.md
+  s_cd8760616896b7::t_551f0d5b62df9c 159-169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb865a20774add4fc4e005ad410c7fc37bcda182",
+  "prompts": {},
+  "sessions": {
+    "s_cd8760616896b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "633745e8-7a66-4a26-a70c-2dc90f304012",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
