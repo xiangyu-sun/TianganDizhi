@@ -31,7 +31,7 @@ import Testing
   @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
   func jieqiCardRendersAPNG(_ language: DisplayLanguage) throws {
     // 2026-12-07 is 大雪.
-    let date = try localNoon(2026, 12, 7)
+    let date = try chinaNoon(2026, 12, 7)
     let card = try specialDayCard(on: date, language: language, kind: .jieqi)
     try assertRenders(card, named: "jieqi-\(language.identifier)")
   }
@@ -39,7 +39,7 @@ import Testing
   @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
   func festivalCardRendersAPNG(_ language: DisplayLanguage) throws {
     // 2027-02-06 is 春節.
-    let date = try localNoon(2027, 2, 6)
+    let date = try chinaNoon(2027, 2, 6)
     let card = try specialDayCard(on: date, language: language, kind: .festival)
     try assertRenders(card, named: "festival-\(language.identifier)")
   }
@@ -117,7 +117,7 @@ import Testing
   // MARK: Special day card
 
   @Test func jieqiCardHasArtworkAndPentad() throws {
-    let date = try localNoon(2026, 12, 7)
+    let date = try chinaNoon(2026, 12, 7)
     let chinese = try specialDayContent(on: date, language: .zhHant, kind: .jieqi)
     #expect(chinese.name == "大雪")
     #expect(chinese.artworkName == "daxue")
@@ -144,7 +144,7 @@ import Testing
   }
 
   @Test func festivalCardNamesTheFestival() throws {
-    let date = try localNoon(2027, 2, 6)
+    let date = try chinaNoon(2027, 2, 6)
     let chinese = try specialDayContent(on: date, language: .zhHant, kind: .festival)
     #expect(chinese.name == "春節")
     #expect(chinese.artworkName == nil)
@@ -210,10 +210,19 @@ import Testing
     return try #require(Calendar.current.date(from: components))
   }
 
+  /// Special days are reckoned in China time, so the test doesn't depend on the
+  /// simulator's time zone: 大雪 2026 starts 7 Dec 11:52 China time, which is still
+  /// 6 Dec in the Americas (where Xcode Cloud's simulators run).
   private func specialDayContent(on date: Date, language: DisplayLanguage, kind: SpecialDayKind) throws -> SpecialDayCardContent {
-    let sources = SpecialDayCatalog.sources(customHolidays: [], timeZone: .current, language: language)
+    let sources = SpecialDayCatalog.sources(customHolidays: [], timeZone: .chinaStandardTime, language: language)
     let match = try #require(date.specialDays(sources: sources).first { $0.kind == kind })
-    return SpecialDayCardContent.make(day: match, daysUntil: 0, language: language, timeZone: .current)
+    return SpecialDayCardContent.make(day: match, daysUntil: 0, language: language, timeZone: .chinaStandardTime)
+  }
+
+  private func chinaNoon(_ year: Int, _ month: Int, _ day: Int) throws -> Date {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = .chinaStandardTime
+    return try #require(calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12)))
   }
 
   private func specialDayCard(on date: Date, language: DisplayLanguage, kind: SpecialDayKind) throws -> ShareCard {
