@@ -8,8 +8,8 @@
 
 import ChineseAstrologyCalendar
 import SwiftUI
-#if canImport(AppStoreReviewPrompt)
-import AppStoreReviewPrompt
+#if !os(watchOS)
+import StoreKit
 #endif
 #if os(iOS)
 import UIKit
@@ -24,6 +24,10 @@ struct ContentView: View {
 
   @AppStorage(Constants.hasCompletedOnboarding, store: Constants.sharedUserDefault)
   var hasCompletedOnboarding = false
+
+  #if !os(watchOS)
+  @Environment(\.requestReview) private var requestReview
+  #endif
 
   #if os(iOS)
   @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -81,9 +85,6 @@ struct ContentView: View {
     #if os(iOS)
     .onAppear {
       applyUIKitFontAppearance(useSystemFont: fontProvider.useSystemFont)
-      if !Self.isUITesting {
-        try? AppStoreReviewPrompt(configuration: .init(appID: "1530596254", promoteOnTime: 2)).checkReviewRequest()
-      }
     }
     .onChange(of: fontProvider.useSystemFont) { _, newValue in
       applyUIKitFontAppearance(useSystemFont: newValue)
@@ -91,6 +92,9 @@ struct ContentView: View {
     .onChange(of: fontProvider.isWeibeiAvailable) { _, _ in
       applyUIKitFontAppearance(useSystemFont: fontProvider.useSystemFont)
     }
+    #endif
+    #if !os(watchOS)
+    .task(id: onboardingSettled) { await askForReviewIfDue() }
     #endif
     #if os(iOS)
     .fullScreenCover(
@@ -106,6 +110,39 @@ struct ContentView: View {
   }
 
   // MARK: Private
+
+  #if !os(watchOS)
+  /// How long the app stays up before it may ask for a review, so the prompt
+  /// never lands in the first moments after launch.
+  private static let reviewPromptDelay: Duration = .seconds(5)
+
+  /// Launches are counted once per process, however many windows open a `ContentView`.
+  @MainActor private static var hasRecordedLaunch = false
+
+  /// Onboarding covers the app on iOS until it is finished; never ask over it.
+  private var onboardingSettled: Bool {
+    #if os(iOS)
+    hasCompletedOnboarding
+    #else
+    true
+    #endif
+  }
+
+  /// Counts this launch, then — once onboarding is out of the way and the app has
+  /// been up a few seconds — asks for a review if `ReviewPrompter` says it is time.
+  private func askForReviewIfDue() async {
+    let prompter = ReviewPrompter()
+    if !Self.hasRecordedLaunch {
+      Self.hasRecordedLaunch = true
+      prompter.recordLaunch()
+    }
+    guard onboardingSettled, !Self.isUITesting else { return }
+    do { try await Task.sleep(for: Self.reviewPromptDelay) } catch { return }
+    guard prompter.shouldRequestReview() else { return }
+    prompter.markRequested()
+    requestReview()
+  }
+  #endif
 
   /// UI tests launch with this argument; it suppresses first-launch interruptions
   /// (onboarding cover, review prompt) that would otherwise sit on top of the app.

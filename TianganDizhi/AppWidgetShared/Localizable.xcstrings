@@ -2419,6 +2419,34 @@
         }
       }
     },
+    "分享此 App" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share This App"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir esta app"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享此 App"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享此 App"
+          }
+        }
+      }
+    },
     "別名" : {
       "localizations" : {
         "en" : {
@@ -3243,6 +3271,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "四柱八字推算"
+          }
+        }
+      }
+    },
+    "在 App Store 評分" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate on the App Store"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valorar en la App Store"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App Store 评分"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App Store 評分"
           }
         }
       }
@@ -4376,6 +4432,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "推算"
+          }
+        }
+      }
+    },
+    "推薦「天干地支」：時辰、節氣與卦象的傳統曆法 App" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try TianganDizhi: a traditional Chinese calendar app with shichen, solar terms and hexagrams."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba TianganDizhi: una app del calendario tradicional chino con shichen, términos solares e hexagramas."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐“天干地支”：时辰、节气与卦象的传统历法 App"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推薦「天干地支」：時辰、節氣與卦象的傳統曆法 App"
           }
         }
       }
