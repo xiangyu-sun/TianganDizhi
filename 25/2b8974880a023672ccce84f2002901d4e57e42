@@ -1,0 +1,24 @@
+docs/presskit/README.zh-Hant.md
+  s_cd8760616896b7::t_7f5e9a51323645 1-113
+docs/presskit/README.md
+  s_cd8760616896b7::t_895081c0f80d91 1-99,101-115
+  s_cd8760616896b7::t_ddd6619b289ecf 100
+docs/presskit/README.zh-Hans.md
+  s_cd8760616896b7::t_f59a384703f334 1-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "252b8974880a023672ccce84f2002901d4e57e42",
+  "prompts": {},
+  "sessions": {
+    "s_cd8760616896b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "633745e8-7a66-4a26-a70c-2dc90f304012",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
