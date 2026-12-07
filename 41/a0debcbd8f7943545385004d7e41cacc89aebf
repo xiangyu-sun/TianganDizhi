@@ -1,0 +1,69 @@
+docs/custom-product-pages.md
+  s_cd8760616896b7::t_4653e02fce4752 1-143
+docs/presskit/README.zh-Hant.md
+  s_cd8760616896b7::t_4653e02fce4752 1-113
+TianganDizhi/Tabs/MainView.swift
+  s_cd8760616896b7::t_4653e02fce4752 124-140
+TianganDizhiTests/ShareCardTests.swift
+  s_cd8760616896b7::t_4653e02fce4752 1-239
+TianganDizhi/Sharing/ShareCardContent.swift
+  s_cd8760616896b7::t_4653e02fce4752 1-324
+fastlane/creative_assets/events/lny2027/copy.json
+  s_cd8760616896b7::t_4653e02fce4752 1-54
+TianganDizhi/AppWidgetShared/Constants.swift
+  s_cd8760616896b7::t_4653e02fce4752 38-45
+TianganDizhi/ContentView.swift
+  s_cd8760616896b7::t_4653e02fce4752 11-12,28-31,96-98,114-145
+  s_cd8760616896b7::t_e473e06a801767 146
+TianganDizhi/Sharing/ShareCardRenderer.swift
+  s_cd8760616896b7::t_4653e02fce4752 1-126
+fastlane/creative_assets/events/check_event_copy.py
+  s_cd8760616896b7::t_4653e02fce4752 1-43
+docs/presskit/README.md
+  s_cd8760616896b7::t_4653e02fce4752 1-115
+docs/in-app-events.md
+  s_cd8760616896b7::t_4653e02fce4752 1-166
+TianganDizhi/Tabs/Knowledge/JieqiListView.swift
+  s_cd8760616896b7::t_4653e02fce4752 42-59,61
+TianganDizhi/AppWidgetShared/Localizable.xcstrings
+  s_cd8760616896b7::t_85d1d70f5e75dc 1450-1478,2284-2392
+  s_cd8760616896b7::t_4653e02fce4752 2393,6057-6082
+  s_cd8760616896b7::t_20d91fc736990d 8160
+  s_cd8760616896b7::t_0cf6fd18751876 2394-2396,6083-6085
+docs/presskit/README.zh-Hans.md
+  s_cd8760616896b7::t_4653e02fce4752 1-113
+TianganDizhi/Sharing/ShareCardViews.swift
+  s_cd8760616896b7::t_4653e02fce4752 1-471
+TianganDizhi/Tabs/Gua/ShierPiguaView.swift
+  s_cd8760616896b7::t_4653e02fce4752 109-116
+TianganDizhi/Tabs/Gua/YangliShierPiguaView.swift
+  s_cd8760616896b7::t_4653e02fce4752 109-116
+TianganDizhi/Tabs/Knowledge/UpcomingFestivalsView.swift
+  s_cd8760616896b7::t_4653e02fce4752 84-89,112-117,136-145
+TianganDizhi/Tabs/SettingsView.swift
+  s_cd8760616896b7::t_4653e02fce4752 53-64
+TianganDizhi/Utilities/ReviewPrompter.swift
+  s_cd8760616896b7::t_4653e02fce4752 1-94
+TianganDizhiTests/ReviewPrompterTests.swift
+  s_cd8760616896b7::t_4653e02fce4752 1-106
+fastlane/creative_assets/events/make_lny2027.py
+  s_cd8760616896b7::t_4653e02fce4752 1-182
+TianganDizhi.xcodeproj/project.pbxproj
+  s_cd8760616896b7::t_4653e02fce4752 10-11,202-205,490-491,504-507,870,904,913,965,1086-1095,1682-1684,1739,1765,1771
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "41a0debcbd8f7943545385004d7e41cacc89aebf",
+  "prompts": {},
+  "sessions": {
+    "s_cd8760616896b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "633745e8-7a66-4a26-a70c-2dc90f304012",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
