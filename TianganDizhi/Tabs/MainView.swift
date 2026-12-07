@@ -121,14 +121,23 @@ struct MainView: View {
             .font(bodyFont)
           }
 
-          if let festival = date.chineseFestival(timeZone: .solarTerm) {
-            Text(festival.localizedName(in: displayLanguage))
-              .font(bodyFont)
-              .foregroundStyle(.primary)
-              .accessibilityLabel("今日節日：\(festival.localizedName(in: displayLanguage))")
-          } else {
-            Text(date.jieQiDisplayText(language: displayLanguage))
-              .font(bodyFont)
+          HStack(spacing: 10) {
+            if let festival = date.chineseFestival(timeZone: .solarTerm) {
+              Text(festival.localizedName(in: displayLanguage))
+                .font(bodyFont)
+                .foregroundStyle(.primary)
+                .accessibilityLabel("今日節日：\(festival.localizedName(in: displayLanguage))")
+            } else {
+              Text(date.jieQiDisplayText(language: displayLanguage))
+                .font(bodyFont)
+            }
+            // This tab has no navigation bar to hold a toolbar button (the tab
+            // view is built in ContentView), so the share button sits on the
+            // festival / 節氣 line.
+            ShareCardLink(card: .today(.make(date: date, language: displayLanguage, useGTM8: useGTM8)), language: displayLanguage)
+              .labelStyle(.iconOnly)
+              .font(footnote)
+              .foregroundStyle(.secondary)
           }
 
           ForEach(SpecialDayCatalog.customHolidays(on: date), id: \.name) { holiday in
