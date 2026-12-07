@@ -25,7 +25,7 @@ import Testing
   @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
   func todayCardRendersAPNG(_ language: DisplayLanguage) throws {
     let date = try localNoon(2026, 12, 7)
-    try assertRenders(.today(.make(date: date, language: language, useGTM8: false)), named: "today-\(language.identifier)")
+    try assertRenders(.today(.make(date: date, language: language)), named: "today-\(language.identifier)")
   }
 
   @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
@@ -55,21 +55,21 @@ import Testing
   func hexagramCardRendersAPNG(_ language: DisplayLanguage) throws {
     let date = try localNoon(2026, 12, 7)
     for reckoning in [HexagramCardContent.Reckoning.lunar, .solar] {
-      let content = try #require(HexagramCardContent.make(date: date, reckoning: reckoning, language: language, useGTM8: false))
+      let content = try #require(HexagramCardContent.make(date: date, reckoning: reckoning, language: language))
       try assertRenders(.hexagram(content), named: "hexagram-\(reckoning)-\(language.identifier)")
     }
   }
 
   @Test func renderedImageIs1080By1350() throws {
     let date = try localNoon(2026, 12, 7)
-    let image = try #require(ShareCardRenderer.cgImage(for: .today(.make(date: date, language: .zhHant, useGTM8: false))))
+    let image = try #require(ShareCardRenderer.cgImage(for: .today(.make(date: date, language: .zhHant))))
     #expect(image.width == 1080)
     #expect(image.height == 1350)
   }
 
   @Test func transferableExportsPNG() async throws {
     let date = try localNoon(2026, 12, 7)
-    let card = ShareCard.today(.make(date: date, language: .en, useGTM8: false))
+    let card = ShareCard.today(.make(date: date, language: .en))
     // `exported(as:)` is new in iOS 18.2 / macOS 15.2; the app itself only needs ShareLink.
     if #available(iOS 18.2, macOS 15.2, *) {
       let data = try await ShareCardImage(card: card).exported(as: .png)
@@ -82,7 +82,7 @@ import Testing
   @Test func todayCardInTraditionalChinese() throws {
     // 2026-12-07 12:00 is 午時 (11:00-12:59), 大雪.
     let date = try localNoon(2026, 12, 7)
-    let content = TodayCardContent.make(date: date, language: .zhHant, useGTM8: false)
+    let content = TodayCardContent.make(date: date, language: .zhHant)
     #expect(content.heading == "今日")
     #expect(content.shichenGlyph == "午")
     #expect(content.shichenName == "午時")
@@ -96,7 +96,7 @@ import Testing
 
   @Test func todayCardInEnglishKeepsGlyphsAndNotesChineseOnlyText() throws {
     let date = try localNoon(2026, 12, 7)
-    let content = TodayCardContent.make(date: date, language: .en, useGTM8: false)
+    let content = TodayCardContent.make(date: date, language: .en)
     #expect(content.shichenGlyph == "午")
     #expect(content.shichenName == "Wǔ hour")
     #expect(content.lunarDate == date.lunarDateWithZodiac(language: .en))
@@ -107,10 +107,11 @@ import Testing
     #expect(content.previewTitle == "Today in TianganDizhi")
   }
 
-  @Test func todayCardFollowsTheChinaTimeSetting() throws {
+  /// Like the 時辰 screen's title, the card's lunar date uses device time; the 東八區
+  /// setting only governs 節氣 and festivals.
+  @Test func todayCardLunarDateUsesDeviceTime() throws {
     let date = try localNoon(2026, 12, 7)
-    #expect(TodayCardContent.make(date: date, language: .zhHant, useGTM8: true).lunarDate == date.lunarDateWithZodiacGTM8(language: .zhHant))
-    #expect(TodayCardContent.make(date: date, language: .zhHant, useGTM8: false).lunarDate == date.lunarDateWithZodiac(language: .zhHant))
+    #expect(TodayCardContent.make(date: date, language: .zhHant).lunarDate == date.lunarDateWithZodiac(language: .zhHant))
   }
 
   // MARK: Special day card
@@ -127,6 +128,18 @@ import Testing
     let english = try specialDayContent(on: date, language: .en, kind: .jieqi)
     #expect(english.name == "Major Snow")
     #expect(english.daysText == "Today")
+    #expect(english.chineseOnlyNote == "Shown in Chinese")
+  }
+
+  /// From the 節氣 list, Spanish gets the library's Spanish note, not the Chinese tip.
+  @Test func jieqiListCardInSpanishUsesSpanishNotes() throws {
+    let date = try localNoon(2026, 12, 7)
+    let spanish = SpecialDayCardContent.make(jieqi: .majorSnow, startDate: date, daysUntil: 0, language: .es)
+    #expect(spanish.chineseOnlyNote == nil)
+    #expect(spanish.detail == LocalizedJieqiContentProvider(language: .es).detail(for: .majorSnow))
+    #expect(spanish.detail != Jieqi.majorSnow.healthTip)
+
+    let english = SpecialDayCardContent.make(jieqi: .majorSnow, startDate: date, daysUntil: 0, language: .en)
     #expect(english.chineseOnlyNote == "Shown in Chinese")
   }
 
@@ -164,15 +177,15 @@ import Testing
   @Test func hexagramForTheMonth() throws {
     // 2026-12-07 is in the Gregorian December, 復; the lunar month is 十月 (坤).
     let date = try localNoon(2026, 12, 7)
-    let solar = try #require(HexagramCardContent.make(date: date, reckoning: .solar, language: .zhHant, useGTM8: false))
+    let solar = try #require(HexagramCardContent.make(date: date, reckoning: .solar, language: .zhHant))
     #expect(solar.name == "復")
     #expect(solar.number == 24)
     #expect(solar.gloss.isEmpty)
-    let lunar = try #require(HexagramCardContent.make(date: date, reckoning: .lunar, language: .zhHant, useGTM8: false))
+    let lunar = try #require(HexagramCardContent.make(date: date, reckoning: .lunar, language: .zhHant))
     #expect(lunar.name == "坤")
     #expect(lunar.monthText == "十月")
 
-    let english = try #require(HexagramCardContent.make(date: date, reckoning: .solar, language: .en, useGTM8: false))
+    let english = try #require(HexagramCardContent.make(date: date, reckoning: .solar, language: .en))
     #expect(english.name == "復")
     #expect(english.gloss == "Fù · Return")
     #expect(english.numberText == "Hexagram 24")
@@ -183,7 +196,7 @@ import Testing
 
   @Test func messageCarriesTheAppStoreLink() throws {
     let date = try localNoon(2026, 12, 7)
-    let card = ShareCard.today(.make(date: date, language: .zhHant, useGTM8: false))
+    let card = ShareCard.today(.make(date: date, language: .zhHant))
     #expect(card.message.contains("https://apps.apple.com/app/id1530596254"))
     #expect(card.message.contains("天干地支"))
   }

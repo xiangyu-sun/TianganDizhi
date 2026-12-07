@@ -47,7 +47,8 @@ struct JieqiListView: View {
   }
 
   #if os(iOS) || os(macOS)
-  /// The term the screen highlights: the one that began today, or the next to come.
+  /// The term the 時辰 tab shows (`displayedJieqi`): the one that began today, or the next
+  /// to come. It can differ from the row the list highlights, which is the term in effect.
   private var shareCard: ShareCard? {
     let now = Date()
     guard let occurrence = now.displayedJieqi else { return nil }

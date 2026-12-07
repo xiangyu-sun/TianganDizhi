@@ -99,13 +99,11 @@ struct TodayCardContent: Hashable, Sendable {
     String(localized: "今日天干地支", bundle: language.localizationBundle, comment: "Title of the share sheet's preview for the shareable card of today's 時辰")
   }
 
-  /// - Parameters:
-  ///   - useGTM8: Whether the lunar date follows China Standard Time (the 使用東八區
-  ///     setting). `nil` reads the setting.
-  static func make(date: Date, language: DisplayLanguage, useGTM8: Bool? = nil) -> TodayCardContent {
+  /// The lunar date uses device time, like the 時辰 screen's title; the 東八區 setting
+  /// only governs 節氣 and festivals.
+  static func make(date: Date, language: DisplayLanguage) -> TodayCardContent {
     let bundle = language.localizationBundle
-    let gtm8 = useGTM8 ?? (Constants.sharedUserDefault?.bool(forKey: Constants.useGTM8) == true)
-    let lunar = gtm8 ? date.lunarDateWithZodiacGTM8(language: language) : date.lunarDateWithZodiac(language: language)
+    let lunar = date.lunarDateWithZodiac(language: language)
 
     let glyph: String
     let name: String
@@ -153,8 +151,9 @@ struct TodayCardContent: Hashable, Sendable {
       alias: alias,
       festival: date.chineseFestival(timeZone: .solarTerm)?.localizedName(in: language),
       jieqi: date.jieQiDisplayText(language: language),
-      mansion: String(localized: "星象: \(mansion.fourSymbol.localizedName(in: language))", bundle: bundle)
-        + "  " + String(localized: "星宿: \(mansion.shortName(in: language))", bundle: bundle),
+      mansion: String(
+        localized: "星象：\(mansion.fourSymbol.localizedName(in: language))，星宿：\(mansion.shortName(in: language))",
+        bundle: bundle),
       almanac: almanac)
   }
 }
@@ -212,7 +211,10 @@ struct SpecialDayCardContent: Hashable, Sendable {
   /// A solar term, from the 節氣 list. `daysUntil` is 0 for the term that is current.
   static func make(jieqi: Jieqi, startDate: Date, daysUntil: Int, language: DisplayLanguage, timeZone: TimeZone = .solarTerm) -> SpecialDayCardContent {
     let bundle = language.localizationBundle
-    let chineseOnly = !language.isChinese && language != .es
+    // Spanish has translated solar-term notes; other non-Chinese languages get the
+    // Chinese health tip with a caption, as the 節氣 list shows it.
+    let spanishDetail = language == .es ? LocalizedJieqiContentProvider(language: language).detail(for: jieqi) : nil
+    let chineseOnly = !language.isChinese && spanishDetail == nil
     return SpecialDayCardContent(
       language: language,
       kind: .jieqi,
@@ -220,7 +222,7 @@ struct SpecialDayCardContent: Hashable, Sendable {
       category: String(localized: "節氣", bundle: bundle),
       dateText: longDate(startDate, language: language, timeZone: timeZone),
       daysText: daysUntil.daysUntilText(language: language),
-      detail: language.isChinese ? jieqi.healthTip.converted(to: language) : jieqi.healthTip,
+      detail: language.isChinese ? jieqi.healthTip.converted(to: language) : (spanishDetail ?? jieqi.healthTip),
       chineseOnlyNote: chineseOnly ? String(localized: "以下內容僅提供中文", bundle: bundle) : nil,
       pentad: jieqi.qishierHou.converted(to: language),
       artworkName: jieqi.imageName)
@@ -261,15 +263,16 @@ struct HexagramCardContent: Hashable, Sendable {
   ///
   /// The twelve start at 泰 (正月, February) and follow the months round, so a month
   /// number maps to `month - 1` for lunar months and `month - 2` (wrapping) for Gregorian ones.
-  static func make(date: Date, reckoning: Reckoning, language: DisplayLanguage, useGTM8: Bool? = nil) -> HexagramCardContent? {
+  static func make(date: Date, reckoning: Reckoning, language: DisplayLanguage) -> HexagramCardContent? {
     let bundle = language.localizationBundle
     let index: Int
     let monthText: String
     let caption: String
     switch reckoning {
     case .lunar:
-      let gtm8 = useGTM8 ?? (Constants.sharedUserDefault?.bool(forKey: Constants.useGTM8) == true)
-      guard let month = date.lunarDate(gtm8 ? .chineseCalendarGTM8 : .chineseCalendar)?.month else { return nil }
+      // Device-time lunar month, like the rest of the app's lunar dates. A leap month
+      // takes the 辟卦 of the month it repeats (閏六月 → 遯).
+      guard let month = date.lunarDate(.chineseCalendar)?.month else { return nil }
       index = month.number - 1
       monthText = month.localizedName(in: language)
       caption = String(localized: "陰曆十二辟卦", bundle: bundle)

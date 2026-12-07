@@ -134,7 +134,7 @@ struct MainView: View {
             // This tab has no navigation bar to hold a toolbar button (the tab
             // view is built in ContentView), so the share button sits on the
             // festival / 節氣 line.
-            ShareCardLink(card: .today(.make(date: date, language: displayLanguage, useGTM8: useGTM8)), language: displayLanguage)
+            ShareCardLink(card: .today(.make(date: date, language: displayLanguage)), language: displayLanguage)
               .labelStyle(.iconOnly)
               .font(footnote)
               .foregroundStyle(.secondary)
