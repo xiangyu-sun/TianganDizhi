@@ -47,6 +47,16 @@ Push a new release build to the Mac App Store
 
 ## iOS
 
+### ios app_event
+
+```sh
+[bundle exec] fastlane ios app_event
+```
+
+Create or update an In-App Event as a draft: fastlane ios app_event dir:lny2027 [apply:true] [submit:true]
+
+Without apply it is a read-only dry run. Folder: fastlane/creative_assets/events/<dir>
+
 ### ios tests
 
 ```sh
