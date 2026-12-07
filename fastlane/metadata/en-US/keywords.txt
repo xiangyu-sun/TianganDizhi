@@ -1,1 +1,1 @@
-lunar,zodiac,bazi,i ching,hexagram,bagua,solar term,almanac,wuxing,tcm,meridian,moon phase,widget
+zodiac,astrology,four pillars,hexagram,bagua,solar term,wuxing,tcm,meridian,moon phase,widget
