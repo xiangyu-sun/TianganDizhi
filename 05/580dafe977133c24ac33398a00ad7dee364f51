@@ -1,0 +1,19 @@
+fastlane/README.md
+  s_cd8760616896b7::t_451074222ae168 50-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "05580dafe977133c24ac33398a00ad7dee364f51",
+  "prompts": {},
+  "sessions": {
+    "s_cd8760616896b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "633745e8-7a66-4a26-a70c-2dc90f304012",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
