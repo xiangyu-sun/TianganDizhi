@@ -81,6 +81,12 @@ struct UpcomingFestivalsView: View {
       }
     }
     .navigationTitle("節日曆")
+    #if os(iOS) || os(macOS)
+    .toolbar {
+      // The first day on screen: today's festival or the next one coming.
+      ShareCardToolbarItem(card: visibleEvents.first.map(shareCard), language: displayLanguage)
+    }
+    #endif
     .onAppear {
       if events.isEmpty { rebuild() }
     }
@@ -103,6 +109,12 @@ struct UpcomingFestivalsView: View {
     events.filter { filter.includes($0.day.kind) }
   }
 
+  #if os(iOS) || os(macOS)
+  private func shareCard(_ item: Event) -> ShareCard {
+    .specialDay(.make(day: item.day, daysUntil: item.daysUntil, language: displayLanguage))
+  }
+  #endif
+
   private func row(_ item: Event) -> some View {
     VStack(alignment: .leading, spacing: 4) {
       HStack {
@@ -121,6 +133,16 @@ struct UpcomingFestivalsView: View {
           : Text(item.day.date, format: .dateTime.month(.abbreviated).day()))
           .font(bodyFont)
           .foregroundStyle(.secondary)
+        #if os(iOS) || os(macOS)
+        // One thumbnail per row would draw a card for every day in the list.
+        ShareCardLink(
+          card: shareCard(item),
+          language: displayLanguage,
+          showsThumbnail: false,
+          previewImage: Image(systemName: "calendar"))
+          .labelStyle(.iconOnly)
+          .buttonStyle(.borderless)
+        #endif
       }
       Text(item.daysUntil.daysUntilText(language: displayLanguage))
         .font(footnote)

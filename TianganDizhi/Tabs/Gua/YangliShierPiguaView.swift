@@ -106,6 +106,14 @@ struct YangliShierPiguaView: View {
     .edgesIgnoringSafeArea([.bottom, .leading, .trailing])
     #endif
     .navigationTitle("陽曆十二辟卦")
+    #if os(iOS) || os(macOS)
+    .toolbar {
+      // This month's 辟卦.
+      ShareCardToolbarItem(
+        card: HexagramCardContent.make(date: .now, reckoning: .solar, language: displayLanguage).map(ShareCard.hexagram),
+        language: displayLanguage)
+    }
+    #endif
   }
 
   var strokeLineWidth: Double {

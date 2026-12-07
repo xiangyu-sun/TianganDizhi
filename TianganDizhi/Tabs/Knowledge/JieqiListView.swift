@@ -39,7 +39,25 @@ struct JieqiListView: View {
         }
       }
     }
+    #if os(iOS) || os(macOS)
+    .toolbar {
+      ShareCardToolbarItem(card: shareCard, language: displayLanguage)
+    }
+    #endif
   }
+
+  #if os(iOS) || os(macOS)
+  /// The term the screen highlights: the one that began today, or the next to come.
+  private var shareCard: ShareCard? {
+    let now = Date()
+    guard let occurrence = now.displayedJieqi else { return nil }
+    return .specialDay(.make(
+      jieqi: occurrence.jieqi,
+      startDate: occurrence.startDate,
+      daysUntil: max(0, occurrence.days(from: now, calendar: .solarTerm)),
+      language: displayLanguage))
+  }
+  #endif
 }
 
 #Preview {

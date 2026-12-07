@@ -1,0 +1,226 @@
+//
+//  ShareCardTests.swift
+//  TianganDizhiTests
+//
+//  The shareable cards draw to a PNG of the promised size in Traditional Chinese and
+//  English, and say the right things. The test host runs in English, so every card is
+//  built with an explicit language. Set SHARE_CARD_SAMPLES_DIR (as
+//  TEST_RUNNER_SHARE_CARD_SAMPLES_DIR to xcodebuild) to keep the PNGs for a look.
+//
+
+import Bagua
+import ChineseAstrologyCalendar
+import Foundation
+import ImageIO
+import Testing
+@testable import TianganDizhi
+
+@MainActor
+@Suite struct ShareCardTests {
+
+  // MARK: Internal
+
+  // MARK: Rendering
+
+  @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
+  func todayCardRendersAPNG(_ language: DisplayLanguage) throws {
+    let date = try localNoon(2026, 12, 7)
+    try assertRenders(.today(.make(date: date, language: language, useGTM8: false)), named: "today-\(language.identifier)")
+  }
+
+  @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
+  func jieqiCardRendersAPNG(_ language: DisplayLanguage) throws {
+    // 2026-12-07 is 大雪.
+    let date = try localNoon(2026, 12, 7)
+    let card = try specialDayCard(on: date, language: language, kind: .jieqi)
+    try assertRenders(card, named: "jieqi-\(language.identifier)")
+  }
+
+  @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
+  func festivalCardRendersAPNG(_ language: DisplayLanguage) throws {
+    // 2027-02-06 is 春節.
+    let date = try localNoon(2027, 2, 6)
+    let card = try specialDayCard(on: date, language: language, kind: .festival)
+    try assertRenders(card, named: "festival-\(language.identifier)")
+  }
+
+  @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
+  func jieqiListCardRendersAPNG(_ language: DisplayLanguage) throws {
+    let date = try localNoon(2026, 12, 7)
+    let card = ShareCard.specialDay(.make(jieqi: .majorSnow, startDate: date, daysUntil: 0, language: language))
+    try assertRenders(card, named: "jieqi-list-\(language.identifier)")
+  }
+
+  @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
+  func hexagramCardRendersAPNG(_ language: DisplayLanguage) throws {
+    let date = try localNoon(2026, 12, 7)
+    for reckoning in [HexagramCardContent.Reckoning.lunar, .solar] {
+      let content = try #require(HexagramCardContent.make(date: date, reckoning: reckoning, language: language, useGTM8: false))
+      try assertRenders(.hexagram(content), named: "hexagram-\(reckoning)-\(language.identifier)")
+    }
+  }
+
+  @Test func renderedImageIs1080By1350() throws {
+    let date = try localNoon(2026, 12, 7)
+    let image = try #require(ShareCardRenderer.cgImage(for: .today(.make(date: date, language: .zhHant, useGTM8: false))))
+    #expect(image.width == 1080)
+    #expect(image.height == 1350)
+  }
+
+  @Test func transferableExportsPNG() async throws {
+    let date = try localNoon(2026, 12, 7)
+    let card = ShareCard.today(.make(date: date, language: .en, useGTM8: false))
+    // `exported(as:)` is new in iOS 18.2 / macOS 15.2; the app itself only needs ShareLink.
+    if #available(iOS 18.2, macOS 15.2, *) {
+      let data = try await ShareCardImage(card: card).exported(as: .png)
+      #expect(data.starts(with: pngSignature))
+    }
+  }
+
+  // MARK: Today card
+
+  @Test func todayCardInTraditionalChinese() throws {
+    // 2026-12-07 12:00 is 午時 (11:00-12:59), 大雪.
+    let date = try localNoon(2026, 12, 7)
+    let content = TodayCardContent.make(date: date, language: .zhHant, useGTM8: false)
+    #expect(content.heading == "今日")
+    #expect(content.shichenGlyph == "午")
+    #expect(content.shichenName == "午時")
+    #expect(content.lunarDate == date.lunarDateWithZodiac(language: .zhHant))
+    #expect(content.lunarDate.contains("年"))
+    #expect(content.jieqi == date.jieQiDisplayText(language: .zhHant))
+    #expect(content.almanac?.doLabel == "宜")
+    #expect(content.almanac?.dontLabel == "忌")
+    #expect(content.almanac?.chineseOnlyNote == nil)
+  }
+
+  @Test func todayCardInEnglishKeepsGlyphsAndNotesChineseOnlyText() throws {
+    let date = try localNoon(2026, 12, 7)
+    let content = TodayCardContent.make(date: date, language: .en, useGTM8: false)
+    #expect(content.shichenGlyph == "午")
+    #expect(content.shichenName == "Wǔ hour")
+    #expect(content.lunarDate == date.lunarDateWithZodiac(language: .en))
+    #expect(!content.lunarDate.contains("年"))
+    #expect(content.heading == "Today")
+    #expect(content.almanac?.doLabel == "Do")
+    #expect(content.almanac?.chineseOnlyNote == "Shown in Chinese")
+    #expect(content.previewTitle == "Today in TianganDizhi")
+  }
+
+  @Test func todayCardFollowsTheChinaTimeSetting() throws {
+    let date = try localNoon(2026, 12, 7)
+    #expect(TodayCardContent.make(date: date, language: .zhHant, useGTM8: true).lunarDate == date.lunarDateWithZodiacGTM8(language: .zhHant))
+    #expect(TodayCardContent.make(date: date, language: .zhHant, useGTM8: false).lunarDate == date.lunarDateWithZodiac(language: .zhHant))
+  }
+
+  // MARK: Special day card
+
+  @Test func jieqiCardHasArtworkAndPentad() throws {
+    let date = try localNoon(2026, 12, 7)
+    let chinese = try specialDayContent(on: date, language: .zhHant, kind: .jieqi)
+    #expect(chinese.name == "大雪")
+    #expect(chinese.artworkName == "daxue")
+    #expect(chinese.pentad?.isEmpty == false)
+    #expect(chinese.daysText == "今日")
+    #expect(chinese.chineseOnlyNote == nil)
+
+    let english = try specialDayContent(on: date, language: .en, kind: .jieqi)
+    #expect(english.name == "Major Snow")
+    #expect(english.daysText == "Today")
+    #expect(english.chineseOnlyNote == "Shown in Chinese")
+  }
+
+  @Test func festivalCardNamesTheFestival() throws {
+    let date = try localNoon(2027, 2, 6)
+    let chinese = try specialDayContent(on: date, language: .zhHant, kind: .festival)
+    #expect(chinese.name == "春節")
+    #expect(chinese.artworkName == nil)
+    let simplified = try specialDayContent(on: date, language: .zhHans, kind: .festival)
+    #expect(simplified.name == "春节")
+    let english = try specialDayContent(on: date, language: .en, kind: .festival)
+    #expect(!english.name.contains("春"))
+    #expect(english.chineseOnlyNote == nil)
+  }
+
+  // MARK: Hexagram card
+
+  @Test func sovereignHexagramLines() throws {
+    func lines(_ name: String) throws -> [Bool] {
+      let hexagram = try #require(ShierPiguas.first { $0.chineseCharacter == name })
+      return HexagramCardContent.lines(of: hexagram)
+    }
+    #expect(try lines("復") == [true, false, false, false, false, false])
+    #expect(try lines("泰") == [true, true, true, false, false, false])
+    #expect(try lines("乾") == Array(repeating: true, count: 6))
+    #expect(try lines("姤") == [false, true, true, true, true, true])
+    #expect(try lines("否") == [false, false, false, true, true, true])
+    #expect(try lines("坤") == Array(repeating: false, count: 6))
+    // Every one of the twelve has six lines.
+    for hexagram in ShierPiguas {
+      #expect(HexagramCardContent.lines(of: hexagram).count == 6)
+    }
+  }
+
+  @Test func hexagramForTheMonth() throws {
+    // 2026-12-07 is in the Gregorian December, 復; the lunar month is 十月 (坤).
+    let date = try localNoon(2026, 12, 7)
+    let solar = try #require(HexagramCardContent.make(date: date, reckoning: .solar, language: .zhHant, useGTM8: false))
+    #expect(solar.name == "復")
+    #expect(solar.number == 24)
+    #expect(solar.gloss.isEmpty)
+    let lunar = try #require(HexagramCardContent.make(date: date, reckoning: .lunar, language: .zhHant, useGTM8: false))
+    #expect(lunar.name == "坤")
+    #expect(lunar.monthText == "十月")
+
+    let english = try #require(HexagramCardContent.make(date: date, reckoning: .solar, language: .en, useGTM8: false))
+    #expect(english.name == "復")
+    #expect(english.gloss == "Fù · Return")
+    #expect(english.numberText == "Hexagram 24")
+    #expect(english.monthText == "December")
+  }
+
+  // MARK: Share text
+
+  @Test func messageCarriesTheAppStoreLink() throws {
+    let date = try localNoon(2026, 12, 7)
+    let card = ShareCard.today(.make(date: date, language: .zhHant, useGTM8: false))
+    #expect(card.message.contains("https://apps.apple.com/app/id1530596254"))
+    #expect(card.message.contains("天干地支"))
+  }
+
+  // MARK: Private
+
+  private let pngSignature: [UInt8] = [0x89, 0x50, 0x4E, 0x47]
+
+  private func localNoon(_ year: Int, _ month: Int, _ day: Int) throws -> Date {
+    let components = DateComponents(year: year, month: month, day: day, hour: 12)
+    return try #require(Calendar.current.date(from: components))
+  }
+
+  private func specialDayContent(on date: Date, language: DisplayLanguage, kind: SpecialDayKind) throws -> SpecialDayCardContent {
+    let sources = SpecialDayCatalog.sources(customHolidays: [], timeZone: .current, language: language)
+    let match = try #require(date.specialDays(sources: sources).first { $0.kind == kind })
+    return SpecialDayCardContent.make(day: match, daysUntil: 0, language: language, timeZone: .current)
+  }
+
+  private func specialDayCard(on date: Date, language: DisplayLanguage, kind: SpecialDayKind) throws -> ShareCard {
+    .specialDay(try specialDayContent(on: date, language: language, kind: kind))
+  }
+
+  /// The card draws to a non-empty PNG 1080 x 1350 pixels in size.
+  private func assertRenders(_ card: ShareCard, named name: String) throws {
+    let data = try #require(ShareCardRenderer.pngData(for: card))
+    #expect(!data.isEmpty)
+    #expect(data.starts(with: pngSignature))
+    let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
+    let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+    #expect(image.width == 1080)
+    #expect(image.height == 1350)
+
+    if let directory = ProcessInfo.processInfo.environment["SHARE_CARD_SAMPLES_DIR"], !directory.isEmpty {
+      let folder = URL(fileURLWithPath: directory, isDirectory: true)
+      try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+      try data.write(to: folder.appendingPathComponent("\(name).png"))
+    }
+  }
+}

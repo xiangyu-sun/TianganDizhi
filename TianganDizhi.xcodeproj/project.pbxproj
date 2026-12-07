@@ -199,6 +199,10 @@
 		996E54812E994497004CD36F /* TianGanDizhiIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 996E547F2E994413004CD36F /* TianGanDizhiIcon.icon */; };
 		996E548E2E996231004CD36F /* NavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996E548C2E996231004CD36F /* NavigationModels.swift */; };
 		996E548F2E996231004CD36F /* NavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996E548C2E996231004CD36F /* NavigationModels.swift */; };
+		9A5B00012FA000000000A001 /* ShareCardContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00022FA000000000A002 /* ShareCardContent.swift */; };
+		9A5B00032FA000000000A003 /* ShareCardViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00042FA000000000A004 /* ShareCardViews.swift */; };
+		9A5B00052FA000000000A005 /* ShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00062FA000000000A006 /* ShareCardRenderer.swift */; };
+		9A5B00072FA000000000A007 /* ShareCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00082FA000000000A008 /* ShareCardTests.swift */; };
 		997C684A2864CADE00B40D3F /* ShichenWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 997C68492864CADE00B40D3F /* ShichenWatchApp.swift */; };
 		997C684E2864CADF00B40D3F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 997C684D2864CADF00B40D3F /* Assets.xcassets */; };
 		997C68512864CADF00B40D3F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 997C68502864CADF00B40D3F /* Preview Assets.xcassets */; };
@@ -497,6 +501,10 @@
 		462A5F6F24FFE5F20032A125 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		46339FE525027DA8007D4137 /* ShichenHStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShichenHStackView.swift; sourceTree = "<group>"; };
 		46339FE825028279007D4137 /* KnowledgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnowledgeView.swift; sourceTree = "<group>"; };
+		9A5B00022FA000000000A002 /* ShareCardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardContent.swift; sourceTree = "<group>"; };
+		9A5B00042FA000000000A004 /* ShareCardViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardViews.swift; sourceTree = "<group>"; };
+		9A5B00062FA000000000A006 /* ShareCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardRenderer.swift; sourceTree = "<group>"; };
+		9A5B00082FA000000000A008 /* ShareCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardTests.swift; sourceTree = "<group>"; };
 		46339FEA25028DB5007D4137 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		46339FEC250296BF007D4137 /* ShiChenExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShiChenExtension.entitlements; sourceTree = "<group>"; };
 		46393EE62542F57900E40518 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.intentdefinition; name = Base; path = Base.lproj/ShiChen.intentdefinition; sourceTree = "<group>"; };
@@ -859,6 +867,7 @@
 				46AB55CE242B5EFD00F6604A /* ContentView.swift */,
 				991BC3A02FDF50DA00A861EC /* OnboardingView.swift */,
 				996E548D2E996231004CD36F /* Navigation */,
+				9A5B00092FA000000000A009 /* Sharing */,
 				992A7E5F2DB56A8100B372CA /* Date+Jieqi.swift */,
 				996D2C1A29A3DD97008DC1A9 /* Watch */,
 				994215E52965C0AB003C5CA1 /* Tabs */,
@@ -901,6 +910,7 @@
 				9924DB53304B6C5A00AAB710 /* MoonInformationViewTests.swift */,
 				9924DB54304B6C5A00AAB710 /* WeatherDataTests.swift */,
 				FF506E234D650F1A3086C9CA /* AppRouterTests.swift */,
+				9A5B00082FA000000000A008 /* ShareCardTests.swift */,
 				27FF0D2B2054D1A3C0DAF77D /* SpecialDayCatalogTests.swift */,
 				99A1C0062F9100000000A006 /* LocalizationCatalogTests.swift */,
 				99A1C0082F9100000000A008 /* SimplifiedGlyphTests.swift */,
@@ -1071,6 +1081,16 @@
 				996D2C1729A3DCBD008DC1A9 /* WatchMainView.swift */,
 			);
 			path = Watch;
+			sourceTree = "<group>";
+		};
+		9A5B00092FA000000000A009 /* Sharing */ = {
+			isa = PBXGroup;
+			children = (
+				9A5B00022FA000000000A002 /* ShareCardContent.swift */,
+				9A5B00042FA000000000A004 /* ShareCardViews.swift */,
+				9A5B00062FA000000000A006 /* ShareCardRenderer.swift */,
+			);
+			path = Sharing;
 			sourceTree = "<group>";
 		};
 		996E548D2E996231004CD36F /* Navigation */ = {
@@ -1659,6 +1679,9 @@
 				46EF7F8027107968007030CC /* JieqiCell.swift in Sources */,
 				99F0EF3529FFEF81008476B6 /* WuyinView.swift in Sources */,
 				996E548F2E996231004CD36F /* NavigationModels.swift in Sources */,
+				9A5B00012FA000000000A001 /* ShareCardContent.swift in Sources */,
+				9A5B00032FA000000000A003 /* ShareCardViews.swift in Sources */,
+				9A5B00052FA000000000A005 /* ShareCardRenderer.swift in Sources */,
 				99ECAED42A4798F0004997FD /* LiushisiGuaView.swift in Sources */,
 				996D2C1C29A3DEDE008DC1A9 /* MeasurmentFormatterManager.swift in Sources */,
 				46E055B824B065BD00AC2AE5 /* ShichenView.swift in Sources */,
@@ -1745,6 +1768,7 @@
 				9924DB5A304B6C5A00AAB710 /* WeatherDataTests.swift in Sources */,
 				69499F1EF165493183EFDA11 /* ShichenProgressTests.swift in Sources */,
 				9848AEE28455ABDFC03B58E0 /* AppRouterTests.swift in Sources */,
+				9A5B00072FA000000000A007 /* ShareCardTests.swift in Sources */,
 				9056E5ABE2945F754C91959D /* SpecialDayCatalogTests.swift in Sources */,
 				99A1C0052F9100000000A005 /* LocalizationCatalogTests.swift in Sources */,
 				99A1C0072F9100000000A007 /* SimplifiedGlyphTests.swift in Sources */,
