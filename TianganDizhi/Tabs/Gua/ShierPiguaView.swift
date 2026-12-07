@@ -106,6 +106,14 @@ struct ShierPiguaView: View {
     .edgesIgnoringSafeArea([.bottom, .leading, .trailing])
     #endif
     .navigationTitle("十二辟卦")
+    #if os(iOS) || os(macOS)
+    .toolbar {
+      // This month's 辟卦.
+      ShareCardToolbarItem(
+        card: HexagramCardContent.make(date: .now, reckoning: .lunar, language: displayLanguage).map(ShareCard.hexagram),
+        language: displayLanguage)
+    }
+    #endif
   }
 
   var strokeLineWidth: Double {

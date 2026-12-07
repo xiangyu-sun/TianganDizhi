@@ -35,6 +35,14 @@ enum Constants {
   static let appLanguage = "appLanguage"
   /// Set once `AppLanguage` has decided whether a returning user keeps Chinese.
   static let appLanguageMigrated = "appLanguageMigrated"
+  /// Review-prompt counters (`ReviewPrompter`): launches so far, the first launch's
+  /// date, and the app version the review prompt was last requested for.
+  static let reviewLaunchCount = "reviewLaunchCount"
+  static let reviewFirstLaunchDate = "reviewFirstLaunchDate"
+  static let reviewLastPromptedVersion = "reviewLastPromptedVersion"
+  /// The App Store listing, and the page that opens its review sheet.
+  static let appStoreURL = URL(string: "https://apps.apple.com/app/id1530596254")
+  static let appStoreReviewURL = URL(string: "https://apps.apple.com/app/id1530596254?action=write-review")
   // Same identifier on every platform — the team-ID association is handled
   // by provisioning, not by the suite string. This previously carried a
   // team ID on macOS that didn't even match this project's actual

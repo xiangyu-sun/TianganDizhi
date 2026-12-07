@@ -1,0 +1,54 @@
+{
+  "_notes": "Single source for the Lunar New Year 2027 In-App Event copy. Limits (Apple): name <= 30, short <= 50, long <= 120 characters. `tag` is the small decorative line on the event images. Verify with: python3 fastlane/creative_assets/events/check_event_copy.py",
+  "limits": { "name": 30, "short": 50, "long": 120 },
+  "locales": {
+    "zh-Hant": {
+      "name": "2027 農曆新年",
+      "short": "迎接丁未羊年，倒數春節",
+      "long": "從小年到元宵節，用節日曆與倒數小工具掌握農曆新年的每個節日，迎接丁未羊年。",
+      "tag": "歲次丁未"
+    },
+    "zh-Hans": {
+      "name": "2027 农历新年",
+      "short": "迎接丁未羊年，倒数春节",
+      "long": "从小年到元宵节，用节日历与倒数小组件掌握农历新年的每个节日，迎接丁未羊年。",
+      "tag": "岁次丁未"
+    },
+    "en-US": {
+      "name": "Lunar New Year 2027",
+      "short": "Count down to the Year of the Goat",
+      "long": "Follow Little New Year to the Lantern Festival with the festival calendar and countdown widget.",
+      "tag": "Year of the Goat"
+    },
+    "ja": {
+      "name": "2027年 旧正月・春節",
+      "short": "丁未（ひつじ年）の春節までカウントダウン",
+      "long": "小年から元宵節まで、節日カレンダーとカウントダウンウィジェットで旧正月の流れをチェック。",
+      "tag": "丁未・未年"
+    },
+    "ko": {
+      "name": "2027 음력 설 · 춘절",
+      "short": "정미년 춘절까지 카운트다운",
+      "long": "샤오녠부터 정월대보름까지, 명절 달력과 카운트다운 위젯으로 음력 설 일정을 확인하세요.",
+      "tag": "정미년 · 양의 해"
+    },
+    "vi": {
+      "name": "Tết Âm lịch 2027",
+      "short": "Đếm ngược đến Tết năm Đinh Mùi",
+      "long": "Theo dõi từ Tiểu niên đến Tết Nguyên tiêu với lịch lễ hội và tiện ích đếm ngược.",
+      "tag": "Năm Đinh Mùi"
+    },
+    "es-ES": {
+      "name": "Año Nuevo Chino 2027",
+      "short": "Cuenta atrás al Año de la Cabra",
+      "long": "Sigue desde el Pequeño Año Nuevo hasta el Festival de los Faroles con el calendario y el widget.",
+      "tag": "Año de la Cabra"
+    },
+    "fr-FR": {
+      "name": "Nouvel An chinois 2027",
+      "short": "Compte à rebours vers l’année de la Chèvre",
+      "long": "Suivez du Petit Nouvel An à la fête des Lanternes avec le calendrier des fêtes et le widget.",
+      "tag": "Année de la Chèvre"
+    }
+  }
+}

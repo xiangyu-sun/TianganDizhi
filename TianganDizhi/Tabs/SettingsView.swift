@@ -50,6 +50,18 @@ struct SettingsView: View {
           }
         }
       }
+      #if !os(watchOS)
+      if let reviewURL = Constants.appStoreReviewURL, let storeURL = Constants.appStoreURL {
+        Section {
+          Link(destination: reviewURL) {
+            Label("在 App Store 評分", systemImage: "star")
+          }
+          ShareLink(item: storeURL, message: Text("推薦「天干地支」：時辰、節氣與卦象的傳統曆法 App")) {
+            Label("分享此 App", systemImage: "heart")
+          }
+        }
+      }
+      #endif
       Section {
         Picker(selection: $appLanguage) {
           Text("跟隨系統").tag("")
