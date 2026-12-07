@@ -1,0 +1,19 @@
+{
+  "_notes": "App Store Connect setup for the Lunar New Year 2027 In-App Event, read by fastlane/app_event.rb together with copy.json (localized text) and <locale>/event_*.png (images). Times are UTC+8, as in docs/in-app-events.md. territories: \"ALL\" means every territory the API lists.",
+  "referenceName": "Lunar New Year 2027",
+  "badge": "SPECIAL_EVENT",
+  "purpose": "APPROPRIATE_FOR_ALL_USERS",
+  "priority": "NORMAL",
+  "primaryLocale": "zh-Hant",
+  "deepLink": "tiangandizhi://widget?kind=SpecialDay&family=appStoreEvent",
+  "schedule": {
+    "publishStart": "2027-01-09T00:00:00+08:00",
+    "eventStart": "2027-01-23T00:00:00+08:00",
+    "eventEnd": "2027-02-20T23:59:00+08:00",
+    "territories": "ALL"
+  },
+  "images": {
+    "EVENT_CARD": "event_card_1920x1080.png",
+    "EVENT_DETAILS_PAGE": "event_details_1080x1920.png"
+  }
+}

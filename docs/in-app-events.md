@@ -156,7 +156,17 @@ metadata). Before submitting:
 3. The old capture of the countdown widget (`9_APP_IPHONE_65_9.png`) reads 距離癸卯兔年, a
    year that has passed; it is not used.
 
-### Upload checklist (by hand)
+### Upload (automated)
+
+`fastlane ios app_event dir:lny2027` reads `event.json` (setup), `copy.json` (text) and the
+`<locale>/` images in `fastlane/creative_assets/events/lny2027/`, validates limits, image sizes and
+dates, and prints what it would change. It is read-only until `apply:true`, which creates or
+updates the event as a **draft** (found by reference name; text and images are only touched when
+they differ). `submit:true` also submits it for review, and refuses if another review submission
+is open. Run `ruby fastlane/app_event.rb <dir>` directly for the same flags (`--apply`,
+`--submit`). Still check the event preview in App Store Connect before submitting.
+
+### Upload checklist (by hand, if the lane can't be used)
 
 1. App Store Connect › the app › Distribution › In-App Events › + Create.
 2. Enter the reference name, badge, purpose, access, dates, territories and the deep link.

@@ -102,6 +102,16 @@ def newest_simulator_udid(family)
 end
 
 platform :ios do
+  desc "Create or update an In-App Event as a draft: fastlane ios app_event dir:lny2027 [apply:true] [submit:true]"
+  desc "Without apply it is a read-only dry run. Folder: fastlane/creative_assets/events/<dir>"
+  lane :app_event do |options|
+    dir = File.expand_path("creative_assets/events/#{options[:dir] || 'lny2027'}", __dir__)
+    flags = []
+    flags << "--apply" if options[:apply]
+    flags << "--submit" if options[:submit]
+    sh("ruby", File.expand_path("app_event.rb", __dir__), dir, *flags)
+  end
+
   desc "Test on the newest available iPhone and iPad simulators"
   lane :tests do
     # run_tests takes a single destination string, so the iPad rides along in xcargs.
