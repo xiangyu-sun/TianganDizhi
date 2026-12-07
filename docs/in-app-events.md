@@ -166,6 +166,10 @@ they differ). `submit:true` also submits it for review, and refuses if another r
 is open. Run `ruby fastlane/app_event.rb <dir>` directly for the same flags (`--apply`,
 `--submit`). Still check the event preview in App Store Connect before submitting.
 
+Status (2026-12-07): draft created in App Store Connect, event id **6844056674**, state DRAFT,
+Special Event, 175 territories, 8 localizations, all 16 images delivered. The images are still the
+2025 layout proofs: replace them and re-run with `apply:true` before submitting.
+
 ### Upload checklist (by hand, if the lane can't be used)
 
 1. App Store Connect › the app › Distribution › In-App Events › + Create.

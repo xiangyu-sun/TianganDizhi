@@ -166,7 +166,9 @@ copy.each do |loc, t|
     old = shots.find { |x| x["attributes"]["appEventAssetType"] == type }
     # The API doesn't return the checksum, so the uploaded file name carries an MD5 prefix;
     # name + size change whenever the image is rebuilt.
-    same = old && old["attributes"]["fileSize"] == bytes.bytesize && old["attributes"]["fileName"] == "#{md5[0, 8]}-#{file}"
+    # An upload that was never committed stays AWAITING_UPLOAD and must be replaced too.
+    delivered = %w[UPLOAD_COMPLETE COMPLETE].include?(old&.dig("attributes", "assetDeliveryState", "state"))
+    same = delivered && old["attributes"]["fileSize"] == bytes.bytesize && old["attributes"]["fileName"] == "#{md5[0, 8]}-#{file}"
     if same
       puts "  #{loc}: #{type} up to date"
       next
@@ -185,7 +187,7 @@ copy.each do |loc, t|
         abort("upload #{loc} #{type} -> #{r.code}") unless r.code.start_with?("2")
       end
       api(:patch, "/v1/appEventScreenshots/#{res['id']}", { data: { type: "appEventScreenshots", id: res["id"],
-                                                                    attributes: { uploaded: true, sourceFileChecksum: md5 } } })
+                                                                    attributes: { uploaded: true } } })
     end
   end
 end
