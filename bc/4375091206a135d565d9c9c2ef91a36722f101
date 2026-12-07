@@ -1,0 +1,79 @@
+fastlane/metadata/zh-Hant/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+TianganDizhi.xcodeproj/project.pbxproj
+  s_cd8760616896b7::t_0fef46cbfd3587 2068,2105,2292,2346,2492,2530,2651,2686,2722,2758
+CHANGELOG.md
+  s_cd8760616896b7::t_0c963b6eb7a2c8 5-23
+fastlane/metadata/th/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/es-MX/release_notes.txt
+  s_cd8760616896b7::t_85d280dfb32467 2
+  s_cd8760616896b7::t_0fef46cbfd3587 1
+fastlane/metadata/es-ES/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1
+  s_cd8760616896b7::t_85d280dfb32467 2
+fastlane/metadata/ko/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/zh-Hans/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/ko/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/ru/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/es-ES/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1
+  s_cd8760616896b7::t_85d280dfb32467 2
+fastlane/fastlane/metadata_mac/vi/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/ms/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/id/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/th/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/ru/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/fr-FR/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/en-US/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1
+  s_cd8760616896b7::t_85d280dfb32467 2
+fastlane/fastlane/metadata_mac/ms/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/zh-Hans/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/id/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/ja/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/es-MX/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1
+  s_cd8760616896b7::t_85d280dfb32467 2
+fastlane/metadata/vi/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/fr-FR/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/metadata/en-US/release_notes.txt
+  s_cd8760616896b7::t_85d280dfb32467 2
+  s_cd8760616896b7::t_0fef46cbfd3587 1
+fastlane/fastlane/metadata_mac/zh-Hant/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+fastlane/fastlane/metadata_mac/ja/release_notes.txt
+  s_cd8760616896b7::t_0fef46cbfd3587 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bc4375091206a135d565d9c9c2ef91a36722f101",
+  "prompts": {},
+  "sessions": {
+    "s_cd8760616896b7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "633745e8-7a66-4a26-a70c-2dc90f304012",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
