@@ -97,7 +97,7 @@ struct SpecialDayMediumView: View {
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
       .padding(.horizontal, 8)
-      .environment(\.locale, displayLanguage.isChinese ? Locale(identifier: "zh-Hant") : .autoupdatingCurrent)
+      .environment(\.locale, displayLanguage.isChinese ? Locale(identifier: displayLanguage.identifier) : .autoupdatingCurrent)
       .widgetAccentable()
       .containerBackground(for: .widget) {
         background(for: featured.day)

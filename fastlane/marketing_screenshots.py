@@ -54,6 +54,27 @@ Capturing (what makes the shots look right)
     strip, calendar widget; custom holidays (category reads 自訂); seasonal health and
     almanac widgets, Twelve Gods; on the watch, long navigation titles and Five Notes.
 
+iPhone Duo (--duo; Dec 2026, 2.85.0)
+  * Input fastlane/captures/<set>/duo/<shot>.png, 1398x2034 = the outer display, which a
+    freshly booted Duo simulator shows (the inner one needs Device Hub). Output goes to
+    fastlane/screenshots_duo/<locale>/, which deliver must never read (unknown size).
+  * Capture with a dedicated simulator (xcrun simctl create "Tiangan Duo"
+    com.apple.CoreSimulator.SimDeviceType.iPhone-Duo <iPhone19-4 runtime>) and
+    xcrun simctl io <udid> screenshot --display=primary. The status bar is in a side rail.
+  * iOS reads TZ=GMT+hhmm as UTC+hh:mm (not POSIX): for 09:41 when it is 15:26 UTC use
+    GMT-0545. Bazi again with TZ=GMT+0800. Language per launch:
+    -AppleLanguages "(zh-Hant)" -AppleLocale zh_TW.
+  * The Dec 2026 run opened each screen with a SHOT launch variable read by AppRouter,
+    GuaListView and BaziView in a throwaway copy (no XCUITest needed).
+  * Widgets shot: the widgets (large 時辰 dial, small 節氣, small 時辰) were placed by hand
+    on an empty third Home Screen page with the simulator panel's tap/swipe. Widgets use
+    the system language and time zone, so per language: simctl spawn defaults write -g
+    AppleLanguages/AppleLocale, then reboot with SIMCTL_CHILD_TZ=<offset> simctl boot,
+    swipe to page 3 and capture. Placement survives reboots.
+  * Upload: ~/.claude/skills/appstore-upload/scripts/replace_screenshot_set.rb
+    com.uriphium.TianganDizhi <version> IOS APP_IPHONE_DUO fastlane/screenshots_duo 5
+    (ONLY=en-US,zh-Hant,... limits it to the locales that have folders).
+
 Uploading is a separate, manual step that needs the owner's go-ahead. Back up first
 (fastlane deliver download_screenshots), and afterwards check sets, counts, delivery
 state and order with Spaceship: deliver has failed to reorder a set and to delete old
@@ -62,6 +83,7 @@ screenshots while reporting success.
 from __future__ import annotations
 
 import argparse
+import glob
 import sys
 from pathlib import Path
 
@@ -89,7 +111,46 @@ CAPTIONS = {
         "gua": "Sigue el I Ching\nmes a mes",
         "elements": "Entiende los\nCinco Elementos",
     },
+    # The en and zh wording follows the 2.83 store screenshots.
+    "en": {
+        "clock": "Know the shichen\nat a glance",
+        "widgets": "The Chinese hour,\non your Home Screen",
+        "festivals": "Festivals, solar terms\nand birthdays",
+        "bazi": "Four Pillars\nin seconds",
+        "gua": "The twelve\nsovereign hexagrams",
+        "elements": "The Five Elements\nin one chart",
+    },
+    "zh-Hant": {
+        "clock": "十二時辰",
+        "widgets": "時辰節氣",
+        "festivals": "節日、節氣、生日",
+        "bazi": "四柱八字",
+        "gua": "十二辟卦",
+        "elements": "五行相生相克",
+    },
+    "zh-Hans": {
+        "clock": "十二时辰",
+        "widgets": "时辰节气",
+        "festivals": "节日、节气、生日",
+        "bazi": "四柱八字",
+        "gua": "十二辟卦",
+        "elements": "五行相生相克",
+    },
 }
+
+# iPhone Duo (--duo). App Store Connect has a separate slot for it that fastlane deliver
+# can't upload, so these go to their own folder, which no deliver lane reads.
+# Store locale -> capture set.
+DUO_LOCALES = {
+    "en-US": "en",
+    "zh-Hant": "zh-Hant",
+    "zh-Hans": "zh-Hans",
+    "es-ES": "es-ES",
+    "es-MX": "es-ES",
+}
+DUO_SHOTS = ["clock", "widgets", "festivals", "bazi", "gua", "elements"]
+DUO = ("APP_IPHONE_DUO", (1398, 2034), 104)  # outer display, portrait
+DUO_OUT = HERE / "screenshots_duo"
 WATCH_SHOTS = ["clock", "pigua", "bagua", "knowledge", "gua", "chart"]
 
 # folder: (display type, pixel size, headline size)
@@ -105,9 +166,17 @@ PAPER_TOP, PAPER_BOTTOM = (246, 241, 230), (226, 215, 192)  # as in creative_ass
 BAND_RATIO = 0.18
 
 SF = "/System/Library/Fonts/SFNS.ttf"
+# SF has no CJK glyphs. PingFang ships as a downloaded font asset; the folder name is a hash.
+PINGFANG = "/System/Library/AssetsV2/com_apple_MobileAsset_Font*/*.asset/AssetData/PingFang.ttc"
+PINGFANG_SEMIBOLD = {"zh-Hant": 10, "zh-Hans": 11}  # face index: TC, SC
 
 
-def headline_font(size: int) -> ImageFont.FreeTypeFont:
+def headline_font(size: int, language: str = "") -> ImageFont.FreeTypeFont:
+    if language in PINGFANG_SEMIBOLD:
+        paths = glob.glob(PINGFANG)
+        if not paths:
+            sys.exit("PingFang.ttc not found under /System/Library/AssetsV2")
+        return ImageFont.truetype(paths[0], size, index=PINGFANG_SEMIBOLD[language])
     font = ImageFont.truetype(SF, size)
     # Axes in file order: width, optical size, grade, weight.
     font.set_variation_by_axes([100, 96, 400, 900])
@@ -128,7 +197,7 @@ def vertical_gradient(size, top, bottom) -> Image.Image:
     return Image.composite(Image.new("RGB", size, bottom), Image.new("RGB", size, top), ramp)
 
 
-def draw_band(canvas: Image.Image, caption: str, font_size: int) -> int:
+def draw_band(canvas: Image.Image, caption: str, font_size: int, language: str = "") -> int:
     width, height = canvas.size
     band_h = round(height * BAND_RATIO)
     radius = round(width * 0.045)
@@ -142,7 +211,7 @@ def draw_band(canvas: Image.Image, caption: str, font_size: int) -> int:
     pill_w, pill_h = round(font_size * 0.67), round(font_size * 0.155)
     gap = round(font_size * 0.42)
     while True:
-        font = headline_font(font_size)
+        font = headline_font(font_size, language)
         widest = max(draw.textlength(line, font=font) for line in lines)
         line_h = round(font_size * 1.14)
         block_h = pill_h + gap + line_h * len(lines)
@@ -160,10 +229,10 @@ def draw_band(canvas: Image.Image, caption: str, font_size: int) -> int:
     return band_h
 
 
-def compose(capture: Image.Image, caption: str, font_size: int) -> Image.Image:
+def compose(capture: Image.Image, caption: str, font_size: int, language: str = "") -> Image.Image:
     width, height = capture.size
     canvas = vertical_gradient((width, height), PAPER_TOP, PAPER_BOTTOM)
-    band_h = draw_band(canvas, caption, font_size)
+    band_h = draw_band(canvas, caption, font_size, language)
 
     margin = round(height * 0.022)
     shot_h = height - band_h - 2 * margin
@@ -213,8 +282,33 @@ def build(locale: str) -> tuple[list[Path], list[str]]:
     return written, missing
 
 
+def build_duo(locale: str) -> tuple[list[Path], list[str]]:
+    source = DUO_LOCALES[locale]
+    display_type, size, font_size = DUO
+    out_dir = DUO_OUT / locale
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.png"):
+        old.unlink()
+
+    written, missing = [], []
+    for name in DUO_SHOTS:
+        path = CAPTURES / source / "duo" / f"{name}.png"
+        if not path.exists():
+            missing.append(str(path.relative_to(HERE.parent)))
+            continue
+        capture = Image.open(path).convert("RGB")
+        if capture.size != size:
+            sys.exit(f"{path}: {capture.size}, expected {size} for {display_type}")
+        target = out_dir / f"{len(written)}_{display_type}_{len(written)}.png"
+        # A one-line CJK caption fills the band at a larger size than two Latin lines.
+        size_for_caption = round(font_size * 1.35) if source in PINGFANG_SEMIBOLD else font_size
+        compose(capture, CAPTIONS[source][name], size_for_caption, source).save(target, optimize=True)
+        written.append(target)
+    return written, missing
+
+
 def verify(paths: list[Path]) -> None:
-    sizes = {display_type: size for display_type, size, _ in DEVICES.values()}
+    sizes = {display_type: size for display_type, size, _ in [*DEVICES.values(), DUO]}
     for path in paths:
         display_type = path.stem.split("_", 1)[1].rsplit("_", 1)[0]
         with Image.open(path) as image:
@@ -243,18 +337,22 @@ def contact_sheet(paths: list[Path], out: Path, cell_h: int = 600) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("locales", nargs="*", choices=[[], *LOCALES], default=[])
+    parser.add_argument("locales", nargs="*", choices=[[], *LOCALES, *DUO_LOCALES], default=[])
+    parser.add_argument("--duo", action="store_true", help="build the iPhone Duo sets instead")
     parser.add_argument("--sheet", type=Path, help="write a contact sheet of the first locale")
     args = parser.parse_args()
 
-    locales = args.locales or list(LOCALES)
+    table, builder = (DUO_LOCALES, build_duo) if args.duo else (LOCALES, build)
+    locales = args.locales or list(table)
     for locale in locales:
-        written, missing = build(locale)
+        if locale not in table:
+            sys.exit(f"{locale}: not in {'DUO_LOCALES' if args.duo else 'LOCALES'}")
+        written, missing = builder(locale)
         verify(written)
         for path in missing:
             print(f"missing capture: {path}", file=sys.stderr)
         if not written:
-            sys.exit(f"{locale}: no captures found under {CAPTURES / LOCALES[locale]}")
+            sys.exit(f"{locale}: no captures found under {CAPTURES / table[locale]}")
         if args.sheet and locale == locales[0]:
             contact_sheet(written, args.sheet)
             print(f"contact sheet: {args.sheet}")

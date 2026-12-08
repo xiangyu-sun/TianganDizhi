@@ -95,9 +95,9 @@ struct JieqiWidget: Widget {
     .supportedFamilies(iosSupportedFamilies)
   }
 
-  /// Traditional Chinese for Chinese, the device's locale otherwise.
+  /// The display language's own script for Chinese (週 or 周), the device's locale otherwise.
   private static func locale(_ language: DisplayLanguage) -> Locale {
-    language.isChinese ? Locale(identifier: "zh-Hant") : .autoupdatingCurrent
+    language.isChinese ? Locale(identifier: language.identifier) : .autoupdatingCurrent
   }
 
   /// e.g. "10月14日 週三".

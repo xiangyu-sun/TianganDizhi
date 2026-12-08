@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+## [2.85.1]
+
+### Layout
+- iPhone Duo: the 時辰 tab keeps room at the top (the status bar moves into the side rail
+  there), and in short windows the dial shrinks instead of the date and weather lines being
+  squeezed or cut off. Also fixes the small date header on short iPhones.
+- Simplified Chinese: the 節氣, festival and special-day widgets wrote dates with Traditional
+  characters (12月7日週一); they now follow the display language (12月7日 周一).
+- English: the 五行相生相克 screen's title is now "Five Phase Cycles", which fits the
+  navigation bar.
+- Apple Watch (reported on Series 11 42mm): the 時辰 screen's centre text no longer runs
+  into the dial's glyphs. In English the date sits on one line with the moon as an icon,
+  so the dial keeps its full size, and the organ name ("Triple Burner") sits under the dial.
+- Apple Watch complications: the corner complication's lunar day is no longer cut to "…";
+  the English rectangular complication puts the hour, date and 節氣/god on their own lines
+  instead of overflowing; the 時辰 stack keeps each English organ name inside its column.
+
 ## [2.85.0]
 
 ### Sharing
@@ -17,6 +34,8 @@
   once per version.
 
 ### Marketing material (repo only)
+- iPhone Duo App Store screenshots (`fastlane/marketing_screenshots.py --duo`, output in
+  `fastlane/screenshots_duo/`, uploaded separately: fastlane deliver has no Duo slot).
 - `docs/marketing-plan.md`, a Lunar New Year 2027 In-App Event plan with event images
   (`docs/in-app-events.md`, `fastlane/creative_assets/events/`), Custom Product Page briefs
   and a press kit (`docs/presskit/`).

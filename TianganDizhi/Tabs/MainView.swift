@@ -63,6 +63,9 @@ struct MainView: View {
   /// pile up in the middle. The screen scrolls instead of squeezing the clock;
   /// macOS enforces the same floor with `minHeight` on the content.
   private static let minimumContentHeight: CGFloat = 600
+
+  /// Top room the content keeps when the scene's own top inset is smaller.
+  private static let minimumTopInset: CGFloat = 20
   #endif
 
   var body: some View {
@@ -72,6 +75,10 @@ struct MainView: View {
     GeometryReader { proxy in
       ScrollView {
         content
+          // This tab has no navigation bar. On iPhone Duo the status bar moves
+          // into the side rail, leaving no top inset, so the lunar date line sat
+          // flush against the top edge. Add room only when the system gives none.
+          .padding(.top, proxy.safeAreaInsets.top < Self.minimumTopInset ? Self.minimumTopInset : 0)
           .frame(width: proxy.size.width, height: max(proxy.size.height, Self.minimumContentHeight))
       }
       .scrollBounceBehavior(.basedOnSize)
@@ -175,6 +182,7 @@ struct MainView: View {
             }
           }
         }
+        .layoutPriority(2)
 
         if let shichen = date.shichen {
           #if os(macOS)
@@ -182,8 +190,12 @@ struct MainView: View {
             .frame(minWidth: 640)
           #else
           if horizontalSizeClass == .compact {
+            // Square, and after the text in priority: when the window is short
+            // (iPhone Duo's outer display, Split View) the dial shrinks rather
+            // than the date and weather lines being squeezed into truncation.
             CircularContainerView(currentShichen: shichen.dizhi, padding: shouldScaleFont ? 0 : -10) { clockCentre(shichen) }
-              .fixedSize(horizontal: false, vertical: true)
+              .aspectRatio(1, contentMode: .fit)
+              .layoutPriority(1)
           } else {
             CircularContainerView(currentShichen: shichen.dizhi, padding: shouldScaleFont ? 0 : -10) { clockCentre(shichen) }
           }
@@ -204,6 +216,7 @@ struct MainView: View {
         .font(calloutFont)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("星象：\(mansion.fourSymbol.localizedName(in: displayLanguage))，星宿：\(mansion.shortName(in: displayLanguage))")
+        .layoutPriority(2)
 
         if let value = weatherData.forcastedWeather {
           VStack {
@@ -237,6 +250,7 @@ struct MainView: View {
             }
           }
           .padding(.bottom)
+          .layoutPriority(2)
         }
 
         #endif

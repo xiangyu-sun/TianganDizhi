@@ -85,9 +85,9 @@ struct SpecialDayWidgetView: View {
           .multilineTextAlignment(.center)
       }
     }
-    // One locale for every date on the widget, matching the app's
-    // Traditional Chinese UI.
-    .environment(\.locale, displayLanguage.isChinese ? Locale(identifier: "zh-Hant") : .autoupdatingCurrent)
+    // One locale for every date on the widget, in the display language's
+    // script (週 or 周).
+    .environment(\.locale, displayLanguage.isChinese ? Locale(identifier: displayLanguage.identifier) : .autoupdatingCurrent)
     .widgetAccentable()
     .frame(maxWidth: .infinity)
     .materialBackgroundWidget(with: Image("background"))
