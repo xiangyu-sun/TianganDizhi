@@ -40,19 +40,39 @@ struct RetangularWidgetView: View {
   var body: some View {
     let shichen = date.shichen
 
-    HStack {
-     
-      Text(date.compactLunarDate(language: displayLanguage) + (date.nextJieJiWithinOneDay.map { (displayLanguage.isChinese ? "·" : " · ") + $0 } ?? "") + god)
-        .font(.body)
-        .englishFit(displayLanguage, lines: 3, minimumScale: 0.7)
-      
-      VStack() {
-        Text(shichen?.dizhi.localizedHourName(in: displayLanguage) ?? "" )
-        //Text("\(NumberFormatter.tranditionalChineseNunmberFormatter.string(from: NSNumber(value: shichen?.currentKe ?? 0)) ?? "")刻")
+    if displayLanguage.isChinese {
+      HStack {
+        Text(date.compactLunarDate(language: displayLanguage) + (date.nextJieJiWithinOneDay.map { "·" + $0 } ?? "") + god)
+          .font(.body)
+
+        VStack() {
+          Text(shichen?.dizhi.localizedHourName(in: displayLanguage) ?? "" )
+        }
+          .font(.headline)
       }
-        .font(.headline)
+      .widgetAccentable()
+    } else {
+      // English names are several times wider than the glyphs. Side by side they wrapped
+      // to three lines and ran past the slot on 40–42mm watches, so each part gets its
+      // own line: the hour as the heading, then the date, then 節氣 and the day's god.
+      VStack(alignment: .leading, spacing: 0) {
+        Text(shichen?.dizhi.localizedHourName(in: displayLanguage) ?? "")
+          .font(.headline)
+          .widgetAccentable()
+        Text(date.compactLunarDate(language: displayLanguage))
+        let details = [date.nextJieJiWithinOneDay, date.twelveGod().map { $0.localizedName(in: displayLanguage) }]
+          .compactMap { $0 }
+          .joined(separator: " · ")
+        if !details.isEmpty {
+          Text(details)
+            .foregroundStyle(.secondary)
+        }
+      }
+      .font(.body)
+      .lineLimit(1)
+      .minimumScaleFactor(0.6)
+      .frame(maxWidth: .infinity, alignment: .leading)
     }
-    .widgetAccentable()
   }
 }
 

@@ -19,6 +19,9 @@ struct CornerView: View {
     ZStack {
       Text(date.lunarDayText)
         .font(.largeTitle)
+        // The corner slot is about 40pt wide: 三十 or "30th" at full size was cut to "…".
+        .lineLimit(1)
+        .minimumScaleFactor(0.4)
     }
     .widgetLabel {
       if let shichen = date.shichen {
