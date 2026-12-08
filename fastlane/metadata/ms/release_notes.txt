@@ -1,2 +1,3 @@
-- Kongsi sebagai imej: kongsi jam Cina dan almanak hari ini, perayaan atau musim suria, atau heksagram bulan ini sebagai kad bergambar.
-- Tetapan kini mempunyai “Nilai di App Store” dan “Kongsi App Ini”.
+- Apple Watch: teks pada skrin jam Cina dan komplikasi tidak lagi bertindih atau terpotong pada jam yang lebih kecil, dan susun atur bahasa Inggeris lebih kemas.
+- iPhone Duo dan skrin rendah: tab jam Cina mengekalkan tarikh dan cuaca supaya mudah dibaca; kini dail yang mengecil.
+- Cina Ringkas: widget terma suria, perayaan dan hari istimewa kini memaparkan tarikh dalam Cina Ringkas.

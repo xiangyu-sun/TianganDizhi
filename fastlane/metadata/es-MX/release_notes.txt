@@ -1,2 +1,3 @@
-- Compartir como imagen: comparte la hora china y el almanaque de hoy, una festividad o término solar, o el hexagrama soberano del mes como tarjeta ilustrada.
-- Ajustes incluye ahora «Valorar en la App Store» y «Compartir esta app».
+- Apple Watch: el texto de la pantalla de la hora china y de las complicaciones ya no se encima ni se corta en los relojes más pequeños, y el diseño en inglés es más claro.
+- iPhone Duo y pantallas bajas: la pestaña de la hora china mantiene legibles la fecha y el clima; ahora se reduce la carátula.
+- Chino simplificado: los widgets de términos solares, festividades y días especiales muestran las fechas en chino simplificado.

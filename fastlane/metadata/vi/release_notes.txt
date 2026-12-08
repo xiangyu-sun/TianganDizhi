@@ -1,2 +1,3 @@
-- Chia sẻ dạng ảnh: chia sẻ giờ âm lịch và lịch vạn sự hôm nay, ngày lễ hoặc tiết khí, hay quẻ tích của tháng dưới dạng thẻ ảnh.
-- Cài đặt có thêm “Đánh giá trên App Store” và “Chia sẻ ứng dụng này”.
+- Apple Watch: chữ trên màn hình giờ Trung Hoa và các tiện ích mặt đồng hồ không còn chồng lên nhau hay bị cắt trên đồng hồ cỡ nhỏ; bố cục tiếng Anh gọn gàng hơn.
+- iPhone Duo và màn hình thấp: tab giờ Trung Hoa giữ ngày và thời tiết dễ đọc; mặt đồng hồ sẽ thu nhỏ thay vào đó.
+- Tiếng Trung giản thể: các widget tiết khí, lễ hội và ngày đặc biệt nay hiển thị ngày bằng chữ giản thể.

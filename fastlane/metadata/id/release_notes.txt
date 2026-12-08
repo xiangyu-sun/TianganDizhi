@@ -1,2 +1,3 @@
-- Bagikan sebagai gambar: bagikan jam Tionghoa dan almanak hari ini, hari raya atau musim matahari, atau heksagram bulan ini sebagai kartu gambar.
-- Pengaturan kini memiliki “Beri Nilai di App Store” dan “Bagikan App Ini”.
+- Apple Watch: teks di layar jam Tionghoa dan komplikasi tidak lagi bertumpuk atau terpotong pada jam yang lebih kecil, dan tata letak bahasa Inggris lebih rapi.
+- iPhone Duo dan layar pendek: tab jam Tionghoa menjaga tanggal dan cuaca tetap terbaca; kini piringannya yang mengecil.
+- Mandarin Sederhana: widget musim surya, hari raya, dan hari istimewa kini menampilkan tanggal dalam Mandarin Sederhana.
