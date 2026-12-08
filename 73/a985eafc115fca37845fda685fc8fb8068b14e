@@ -1,0 +1,38 @@
+TianganDizhi/Watch/WatchMainView.swift
+  s_d4460f30a45248::t_0f6ad195ca4d41 44-46,83-85,94-95
+  s_d4460f30a45248::t_c943b04b5fdb1e 25-28,31-35,38-41,47-82,86-90,92-93,97
+ShiChen/Shared/Widget/RetangularWidgetView.swift
+  s_d4460f30a45248::t_c8a2b3c1e2d27d 43-69,71-74
+ShichenWatch/CornerView.swift
+  s_d4460f30a45248::t_c8a2b3c1e2d27d 22-24
+TianganDizhi/AppWidgetShared/ShiChenClock/CircularContainerView.swift
+  s_d4460f30a45248::t_750dce97d5ab1e 18-22,45
+ShichenWatch/Stack/WatchStackView.swift
+  s_b19d161a37ee64::t_8ae96bb70a32e0 32,35
+  s_b19d161a37ee64::t_fad358fb9de581 86-87,89-91
+  s_b19d161a37ee64::t_47c34c23b87d66 20-31,33,36-40,50-67,77-85,88,92,94-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "73a985eafc115fca37845fda685fc8fb8068b14e",
+  "prompts": {},
+  "sessions": {
+    "s_b19d161a37ee64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "132069c7-572a-4b3d-83c5-b4b7cd41456f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    },
+    "s_d4460f30a45248": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9a12d81-5959-4a73-911c-ad289a56f89d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
