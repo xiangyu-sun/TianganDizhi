@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocationUsageDescription" : {
+      "comment" : "Privacy - Location Usage Description, shown when a widget asks for location",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TianganDizhi uses your location to show local weather, sunrise and sunset, and moon information in the app and widgets."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TianganDizhi usa tu ubicación para mostrar el tiempo local, el amanecer, el atardecer y la información lunar en la app y los widgets."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天干地支会使用您的位置，在 App 和小组件中显示当地天气、日出日落与月亮信息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天干地支會使用您的位置，在 App 及小組件中顯示當地天氣、日出日落與月亮資訊。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

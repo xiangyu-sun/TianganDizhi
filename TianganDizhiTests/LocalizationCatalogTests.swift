@@ -22,6 +22,21 @@ import Testing
     #expect(missing.isEmpty, "Keys without a zh-Hant value in \(path): \(missing)")
   }
 
+  /// Keys and zh-Hant values are Traditional Chinese, so a Simplified-only character
+  /// there shows up as mixed script on Traditional devices (it once did in the widget gallery).
+  @Test(.enabled(if: sourcesAvailable, "Reads the catalogs from the source checkout"), arguments: spanishCatalogPaths)
+  func traditionalChineseHasNoSimplifiedOnlyCharacters(_ path: String) throws {
+    for (key, entry) in try entries(in: path) where entry.shouldTranslate != false {
+      let traditional = entry.localizations?["zh-Hant"]
+      let forms = (traditional?.pluralForms ?? []) + [traditional?.variations?.device].compactMap { $0 }
+      let values = [traditional?.stringUnit?.value] + forms.flatMap { $0.values.map(\.stringUnit?.value) }
+      for text in [key] + values.compactMap({ $0 }) {
+        let simplified = text.filter { Self.simplifiedOnlyCharacters.contains($0) }
+        #expect(simplified.isEmpty, "\(path): \"\(text)\" uses Simplified \(simplified)")
+      }
+    }
+  }
+
   @Test(.enabled(if: sourcesAvailable, "Reads the catalogs from the source checkout"), arguments: spanishCatalogPaths)
   func everyKeyHasSpanish(_ path: String) throws {
     let missing = try entries(in: path)
@@ -140,7 +155,14 @@ import Testing
     "ShiChen/ShiChen.xcstrings",
   ]
 
-  private static let spanishCatalogPaths = catalogPaths + ["TianganDizhi/InfoPlist.xcstrings"]
+  private static let spanishCatalogPaths = catalogPaths + [
+    "TianganDizhi/InfoPlist.xcstrings",
+    "ShiChen/InfoPlist.xcstrings",
+  ]
+
+  /// Common characters that only exist in Simplified Chinese. 冲 and 后 are left out:
+  /// both are also valid Traditional characters.
+  private static let simplifiedOnlyCharacters = Set("时为频钟脏历们这节气农设运动阳阴东鸡龙马鸟见说读语门问间关开长车书变应")
 
   /// The format specifiers of a string with positions dropped, sorted by
   /// position: `距離%1$@還有 %2$lld 分鐘` and `距離%@還有 %lld 分鐘` both give `[@, lld]`.

@@ -102,9 +102,9 @@ import Testing
     #expect(content.lunarDate == date.lunarDateWithZodiac(language: .en))
     #expect(!content.lunarDate.contains("年"))
     #expect(content.heading == "Today")
-    #expect(content.almanac?.doLabel == "Do")
+    #expect(content.almanac?.doLabel == "Good for")
     #expect(content.almanac?.chineseOnlyNote == "Shown in Chinese")
-    #expect(content.previewTitle == "Today in TianganDizhi")
+    #expect(content.previewTitle == "Today's Stems & Branches")
   }
 
   /// Like the 時辰 screen's title, the card's lunar date uses device time; the 東八區

@@ -25,8 +25,8 @@ struct HourlyWidget: Widget {
       ShiChenEntryView(entry: entry)
         .widgetDeepLink(kind: kind)
     }
-    .configurationDisplayName("十二时辰")
-    .description("十二地支为名的十二时辰組件，更新频率为十五分鐘。")
+    .configurationDisplayName("十二時辰")
+    .description("十二地支為名的十二時辰組件，更新頻率為十五分鐘。")
     .supportedFamilies(supportedFamilies)
   }
 }

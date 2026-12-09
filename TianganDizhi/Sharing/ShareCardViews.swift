@@ -285,7 +285,7 @@ struct TodayCardView: View {
         .foregroundStyle(ShareCardPalette.paper)
         .lineLimit(1)
         .fixedSize()
-        .frame(width: content.language.isChinese ? 34 : 70)
+        .frame(width: content.language.isChinese ? 34 : 90)
         .padding(.horizontal, 4)
         .padding(.vertical, 2)
         .background(color, in: RoundedRectangle(cornerRadius: 4))

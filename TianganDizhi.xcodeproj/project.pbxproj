@@ -243,6 +243,7 @@
 		997F2AC9294B304C00E038BA /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 996321492911B8E4000C4A2B /* Shared.xcassets */; };
 		9987646B2F660830000D71DC /* JieqiWidgetDisplayDateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9987646A2F660830000D71DC /* JieqiWidgetDisplayDateTests.swift */; };
 		998898DF2A74514200A4E48C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 998898DE2A74514200A4E48C /* InfoPlist.xcstrings */; };
+		BDE979B45A780A1EEFFB321E /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = BE07CE6A80BB9824DD62891B /* InfoPlist.xcstrings */; };
 		998898E12A74514300A4E48C /* ShiChen.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 998898E02A74514200A4E48C /* ShiChen.xcstrings */; };
 		998898E22A74514300A4E48C /* ShiChen.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 998898E02A74514200A4E48C /* ShiChen.xcstrings */; };
 		998898E32A74514300A4E48C /* ShiChen.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 998898E02A74514200A4E48C /* ShiChen.xcstrings */; };
@@ -622,6 +623,7 @@
 		997CD1192954FDB600BECF31 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		9987646A2F660830000D71DC /* JieqiWidgetDisplayDateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiWidgetDisplayDateTests.swift; sourceTree = "<group>"; };
 		998898DE2A74514200A4E48C /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		BE07CE6A80BB9824DD62891B /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		998898E02A74514200A4E48C /* ShiChen.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = ShiChen.xcstrings; sourceTree = "<group>"; };
 		998F9E802F36367200650E5E /* ShichenLockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShichenLockScreenView.swift; sourceTree = "<group>"; };
 		998F9E892F36373100650E5E /* ShichenActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShichenActivityAttributes.swift; sourceTree = "<group>"; };
@@ -809,6 +811,7 @@
 				997C68762864CB8F00B40D3F /* AllWidgets.swift */,
 				99A0B7A62DB59093000F2AD7 /* JieqiWidget.xcassets */,
 				998898E02A74514200A4E48C /* ShiChen.xcstrings */,
+				BE07CE6A80BB9824DD62891B /* InfoPlist.xcstrings */,
 				997CD1102954C92000BECF31 /* MaterialBackground.swift */,
 				997C68932868A75300B40D3F /* Shared */,
 				46393EE72542F57900E40518 /* ShiChen.intentdefinition */,
@@ -1508,6 +1511,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BDE979B45A780A1EEFFB321E /* InfoPlist.xcstrings in Resources */,
 				A92BAFD257D0DC1D6454D4F0 /* PrivacyInfo.xcprivacy in Resources */,
 				99A1F0012F7A000000000011 /* LXGWWenKaiTC-Medium.ttf in Resources */,
 				462A5F6E24FFE5F20032A125 /* Assets.xcassets in Resources */,

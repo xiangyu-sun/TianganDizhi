@@ -2,8 +2,8 @@
 
 TianganDizhi (天干地支) is a SwiftUI Chinese calendar/astrology app for iOS, macOS (incl. a menu
 bar extra) and watchOS: 時辰 clock, 節氣/festivals, moon phase, WeatherKit sun times, 天干地支
-knowledge, I Ching, charts, and many widgets. The UI is Traditional Chinese, Simplified Chinese
-and English (`docs/localization-roadmap.md`). App Store metadata lives in `fastlane/metadata`.
+knowledge, I Ching, charts, and many widgets. The UI is Traditional Chinese, Simplified Chinese,
+English and Spanish (`docs/localization-roadmap.md`). App Store metadata lives in `fastlane/metadata`.
 
 ## Build and test
 ```bash
@@ -97,5 +97,6 @@ Core logic comes from the author's packages `ChineseAstrologyCalendar`, `Bagua`,
 - `docs/dependencies.md`: package pins and how to ship a fix in `ChineseTranditionalCalendarUI`.
 - `docs/fonts.md`: Weibei licensing, widget font rules and why.
 - `docs/localization-roadmap.md`: what gets translated, phases, dependency gaps.
+- `TRANSLATION.md`: glossary, tone and never-translate list. Read it before translating strings.
 - `CHANGELOG.md`: user-visible changes; `PLAN_TEST_COVERAGE.md`: test-coverage plan.
 - `fastlane/README.md`: lanes and metadata/screenshot tooling.

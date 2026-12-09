@@ -7,7 +7,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更新时辰"
+            "value" : "Update Shichen"
           }
         },
         "es" : {
@@ -28,7 +28,8 @@
             "value" : "更新時辰"
           }
         }
-      }
+      },
+      "comment" : "Title of the widget configuration intent"
     },
     "tVvJ9c" : {
       "extractionState" : "manual",
@@ -36,7 +37,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新时辰到"
+            "value" : "New Shichen"
           }
         },
         "es" : {
@@ -57,7 +58,8 @@
             "value" : "新時辰到"
           }
         }
-      }
+      },
+      "comment" : "Description of the widget configuration intent"
     }
   },
   "version" : "1.0"

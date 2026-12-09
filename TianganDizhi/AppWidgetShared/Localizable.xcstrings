@@ -32,21 +32,7 @@
         }
       }
     },
-    "(%@)" : {
-      "shouldTranslate" : false
-    },
     "%@" : {
-      "shouldTranslate" : false
-    },
-    "%@ · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
-          }
-        }
-      },
       "shouldTranslate" : false
     },
     "%@ %@" : {
@@ -55,6 +41,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
           }
         }
       },
@@ -88,181 +85,11 @@
         }
       }
     },
-    "%@, %@, %@" : {
+    "%@%@%@" : {
       "shouldTranslate" : false
     },
-    "%@，%@，宜：%@，忌：%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@, %2$@, auspicious: %3$@, avoid: %4$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@, %2$@, favorable: %3$@, evitar: %4$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@，%2$@，宜：%3$@，忌：%4$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@，%2$@，宜：%3$@，忌：%4$@"
-          }
-        }
-      }
-    },
-    "%@，年柱" : {
-      "comment" : "Accessibility: a 干支 marked as the year pillar",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, year pillar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, pilar del año"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，年柱"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，年柱"
-          }
-        }
-      }
-    },
-    "%@，日柱" : {
-      "comment" : "Accessibility: a 干支 marked as the day pillar",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, day pillar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, pilar del día"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，日柱"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，日柱"
-          }
-        }
-      }
-    },
-    "%@，時柱" : {
-      "comment" : "Accessibility: a 干支 marked as the hour pillar",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, hour pillar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, pilar de la hora"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，时柱"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，時柱"
-          }
-        }
-      }
-    },
-    "%@，月柱" : {
-      "comment" : "Accessibility: a 干支 marked as the month pillar",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, month pillar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, pilar del mes"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，月柱"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，月柱"
-          }
-        }
-      }
-    },
-    "%@，每年重複。" : {
-      "comment" : "Custom holiday footer; %@ is the date, e.g. 農曆八月十五",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, every year."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, cada año."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，每年重复。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@，每年重複。"
-          }
-        }
-      }
+    "%@, %@, %@" : {
+      "shouldTranslate" : false
     },
     "%@、%@，%@" : {
       "localizations" : {
@@ -273,9 +100,6 @@
           }
         }
       },
-      "shouldTranslate" : false
-    },
-    "%@%@%@" : {
       "shouldTranslate" : false
     },
     "%@克%@" : {
@@ -398,7 +222,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, element %2$@, stems %3$@%4$@"
+            "value" : "%1$@, %2$@ phase, stems %3$@%4$@"
           }
         },
         "es" : {
@@ -589,6 +413,179 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@節"
+          }
+        }
+      }
+    },
+    "%@，%@，宜：%@，忌：%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, good for: %3$@, avoid: %4$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, favorable: %3$@, evitar: %4$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，%2$@，宜：%3$@，忌：%4$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，%2$@，宜：%3$@，忌：%4$@"
+          }
+        }
+      }
+    },
+    "%@，年柱" : {
+      "comment" : "Accessibility: a 干支 marked as the year pillar",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, year pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, pilar del año"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，年柱"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，年柱"
+          }
+        }
+      }
+    },
+    "%@，日柱" : {
+      "comment" : "Accessibility: a 干支 marked as the day pillar",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, day pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, pilar del día"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，日柱"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，日柱"
+          }
+        }
+      }
+    },
+    "%@，時柱" : {
+      "comment" : "Accessibility: a 干支 marked as the hour pillar",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, hour pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, pilar de la hora"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，时柱"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，時柱"
+          }
+        }
+      }
+    },
+    "%@，月柱" : {
+      "comment" : "Accessibility: a 干支 marked as the month pillar",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, month pillar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, pilar del mes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，月柱"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，月柱"
+          }
+        }
+      }
+    },
+    "%@，每年重複。" : {
+      "comment" : "Custom holiday footer; %@ is the date, e.g. 農曆八月十五",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, every year."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, cada año."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，每年重复。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，每年重複。"
           }
         }
       }
@@ -809,16 +806,7 @@
         }
       }
     },
-    "⌘," : {
-      "shouldTranslate" : false
-    },
-    "⌘C" : {
-      "shouldTranslate" : false
-    },
-    "⌘O" : {
-      "shouldTranslate" : false
-    },
-    "⌘Q" : {
+    "(%@)" : {
       "shouldTranslate" : false
     },
     "App及小組件使用的語言" : {
@@ -960,6 +948,18 @@
           }
         }
       }
+    },
+    "⌘," : {
+      "shouldTranslate" : false
+    },
+    "⌘C" : {
+      "shouldTranslate" : false
+    },
+    "⌘O" : {
+      "shouldTranslate" : false
+    },
+    "⌘Q" : {
+      "shouldTranslate" : false
     },
     "一年內沒有節日" : {
       "localizations" : {
@@ -1227,40 +1227,12 @@
         }
       }
     },
-    "五行：%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phase: %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elemento: %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "五行：%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "五行：%@"
-          }
-        }
-      }
-    },
     "五行以及衍生" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Five Phases and correspondences"
+            "value" : "Five Phases and Correspondences"
           }
         },
         "es" : {
@@ -1300,7 +1272,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Five Phases balance"
+            "value" : "Five Phase Balance"
           }
         },
         "es" : {
@@ -1328,7 +1300,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Five Phases attributes"
+            "value" : "Five Phase Attributes"
           }
         },
         "es" : {
@@ -1391,6 +1363,34 @@
         }
       }
     },
+    "五行：%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phase: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elemento: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "五行：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "五行：%@"
+          }
+        }
+      }
+    },
     "五音" : {
       "localizations" : {
         "en" : {
@@ -1420,6 +1420,7 @@
       }
     },
     "今日" : {
+      "comment" : "Badge marking today's row in a list (today's festival or Day Officer).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1453,7 +1454,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Today in TianganDizhi"
+            "value" : "Today's Stems & Branches"
           }
         },
         "es" : {
@@ -1472,35 +1473,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日天干地支"
-          }
-        }
-      }
-    },
-    "今日：%@" : {
-      "comment" : "Share text line",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today: %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoy: %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日：%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日：%@"
           }
         }
       }
@@ -1651,6 +1623,35 @@
         }
       }
     },
+    "今日：%@" : {
+      "comment" : "Share text line",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日：%@"
+          }
+        }
+      }
+    },
     "以下內容僅提供中文" : {
       "comment" : "Caption above almanac text that exists only in Chinese",
       "localizations" : {
@@ -1713,7 +1714,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See today in the traditional Chinese calendar: the twelve double hours, the 24 solar terms, the stems and branches, the sky and the weather."
+            "value" : "See today in the traditional Chinese calendar: the twelve shichen (double hours), the 24 solar terms, the stems and branches, the sky and the weather."
           }
         },
         "es" : {
@@ -1933,6 +1934,7 @@
       }
     },
     "克" : {
+      "comment" : "Five Phases relationship arrow label: one phase overcomes (restrains) the next. Verb, keep very short.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1961,6 +1963,7 @@
       }
     },
     "克我" : {
+      "comment" : "Five Phases relation of the selected phase: the phase that overcomes it.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1989,6 +1992,7 @@
       }
     },
     "全部" : {
+      "comment" : "Filter option in the Festival Calendar: show every kind of day.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2045,6 +2049,7 @@
       }
     },
     "公曆" : {
+      "comment" : "Calendar picker option when editing a custom holiday: the Gregorian calendar.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2281,149 +2286,8 @@
         }
       }
     },
-    "分享圖片" : {
-      "comment" : "Label of the button that shares a card as a picture (square.and.arrow.up). Also its accessibility label.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share as Image"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartir como imagen"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分享图片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分享圖片"
-          }
-        }
-      }
-    },
-    "分享此 App" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share This App"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartir esta app"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分享此 App"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分享此 App"
-          }
-        }
-      }
-    },
-    "在 App Store 評分" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rate on the App Store"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valorar en la App Store"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 App Store 评分"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 App Store 評分"
-          }
-        }
-      }
-    },
-    "推薦「天干地支」：時辰、節氣與卦象的傳統曆法 App" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try TianganDizhi: a traditional Chinese calendar app with shichen, solar terms and hexagrams."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prueba TianganDizhi: una app del calendario tradicional chino con shichen, términos solares e hexagramas."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推荐“天干地支”：时辰、节气与卦象的传统历法 App"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推薦「天干地支」：時辰、節氣與卦象的傳統曆法 App"
-          }
-        }
-      }
-    },
-    "最高%@最低%@" : {
-      "comment" : "Today's temperature range; %1$@ high, %2$@ low",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "H %1$@ L %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máx. %1$@ Mín. %2$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最高%1$@最低%2$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最高%1$@最低%2$@"
-          }
-        }
-      }
-    },
     "冲" : {
+      "comment" : "Short badge between two Earthly Branches that clash (六冲). Keep very short.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2563,7 +2427,65 @@
         }
       }
     },
+    "分享圖片" : {
+      "comment" : "Label of the button that shares a card as a picture (square.and.arrow.up). Also its accessibility label.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share as Image"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir como imagen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享图片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享圖片"
+          }
+        }
+      }
+    },
+    "分享此 App" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share This App"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir esta app"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享此 App"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享此 App"
+          }
+        }
+      }
+    },
     "別名" : {
+      "comment" : "Menu bar label introducing the traditional alias of the current shichen.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2715,12 +2637,12 @@
         }
       }
     },
-    "十二地支为名的十二时辰組件，更新频率为十五分鐘。" : {
+    "十二地支為名的十二時辰組件，更新頻率為十五分鐘。" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The twelve double hours, named by the Earthly Branches. Updates every 15 minutes."
+            "value" : "The twelve shichen (double hours), named after the Earthly Branches. Updates every 15 minutes."
           }
         },
         "es" : {
@@ -2738,7 +2660,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "十二地支为名的十二时辰組件，更新频率为十五分鐘。"
+            "value" : "十二地支為名的十二時辰組件，更新頻率為十五分鐘。"
           }
         }
       }
@@ -2799,7 +2721,7 @@
         }
       }
     },
-    "十二时辰" : {
+    "十二時辰" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2822,7 +2744,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "十二时辰"
+            "value" : "十二時辰"
           }
         }
       }
@@ -2908,6 +2830,7 @@
       }
     },
     "十二神" : {
+      "comment" : "Menu bar label for today's Day Officer (one of the twelve 建除 gods).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3044,6 +2967,7 @@
       }
     },
     "卦" : {
+      "comment" : "Navigation title of the I Ching hexagram list (the 64 gua).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3072,6 +2996,7 @@
       }
     },
     "參考" : {
+      "comment" : "Section header in the Knowledge tab for reference material.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3156,6 +3081,7 @@
       }
     },
     "合" : {
+      "comment" : "Short badge between two Earthly Branches that combine (六合). Keep very short.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3268,6 +3194,7 @@
       }
     },
     "四季" : {
+      "comment" : "Five Phases topic label: the season associated with a phase.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3363,6 +3290,34 @@
         }
       }
     },
+    "在 App Store 評分" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate on the App Store"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valorar en la App Store"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App Store 评分"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App Store 評分"
+          }
+        }
+      }
+    },
     "地區與日曆" : {
       "localizations" : {
         "en" : {
@@ -3415,74 +3370,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "地支"
-          }
-        }
-      }
-    },
-    "地支，十二律呂，西洋調名" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Branches, the 12 pitch pipes and Western pitches"
-          }
-        },
-        "es" : {
-          "variations" : {
-            "device" : {
-              "applewatch" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Escalas"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ramas y escalas"
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "地支，十二律吕，西洋调名"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "地支，十二律呂，西洋調名"
-          }
-        }
-      }
-    },
-    "地支：" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Branches:"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ramas:"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "地支："
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "地支："
           }
         }
       }
@@ -3567,6 +3454,74 @@
         }
       }
     },
+    "地支，十二律呂，西洋調名" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branches, the 12 pitch pipes and Western pitches"
+          }
+        },
+        "es" : {
+          "variations" : {
+            "device" : {
+              "applewatch" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Escalas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ramas y escalas"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地支，十二律吕，西洋调名"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地支，十二律呂，西洋調名"
+          }
+        }
+      }
+    },
+    "地支：" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branches:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ramas:"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地支："
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地支："
+          }
+        }
+      }
+    },
     "夜間深色模式下組件文字顯示為黑色" : {
       "localizations" : {
         "en" : {
@@ -3596,6 +3551,7 @@
       }
     },
     "大理石" : {
+      "comment" : "Settings: background style option, marble texture.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3679,35 +3635,8 @@
         }
       }
     },
-    "天干：%@%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stems: %1$@%2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Troncos: %1$@%2$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天干：%1$@%2$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "天干：%1$@%2$@"
-          }
-        }
-      }
-    },
     "天干地支" : {
+      "comment" : "Tab title for the Knowledge tab about Heavenly Stems and Earthly Branches. Not the app name here.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3803,6 +3732,34 @@
         }
       }
     },
+    "天干：%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stems: %1$@%2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troncos: %1$@%2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天干：%1$@%2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天干：%1$@%2$@"
+          }
+        }
+      }
+    },
     "天氣以及日月信息來自(" : {
       "localizations" : {
         "en" : {
@@ -3832,6 +3789,7 @@
       }
     },
     "女" : {
+      "comment" : "Bazi calculator sex picker option: female. Used to compute Luck Pillar direction.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3906,7 +3864,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do"
+            "value" : "Good for"
           }
         },
         "es" : {
@@ -3935,7 +3893,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do: %@"
+            "value" : "Good for: %@"
           }
         },
         "es" : {
@@ -3959,6 +3917,7 @@
       }
     },
     "宣紙" : {
+      "comment" : "Settings: background style option, rice (xuan) paper texture.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4015,6 +3974,7 @@
       }
     },
     "害" : {
+      "comment" : "Short badge between two Earthly Branches that harm each other (六害). Keep very short.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4186,6 +4146,7 @@
       "shouldTranslate" : false
     },
     "年柱" : {
+      "comment" : "Column header in the Four Pillars chart: the year pillar.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4329,6 +4290,7 @@
       }
     },
     "性別" : {
+      "comment" : "Bazi calculator picker label for sex (male/female), used to compute Luck Pillar direction.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4385,6 +4347,7 @@
       }
     },
     "我克" : {
+      "comment" : "Five Phases relation of the selected phase: the phase it overcomes.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4413,6 +4376,7 @@
       }
     },
     "我生" : {
+      "comment" : "Five Phases relation of the selected phase: the phase it generates.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4469,6 +4433,7 @@
       }
     },
     "推算" : {
+      "comment" : "Section header in the Knowledge tab grouping calculators (Bazi, Luck Pillars).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4492,6 +4457,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "推算"
+          }
+        }
+      }
+    },
+    "推薦「天干地支」：時辰、節氣與卦象的傳統曆法 App" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try TianganDizhi: a traditional Chinese calendar app with shichen, solar terms and hexagrams."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba TianganDizhi: una app del calendario tradicional chino con shichen, términos solares e hexagramas."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐“天干地支”：时辰、节气与卦象的传统历法 App"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推薦「天干地支」：時辰、節氣與卦象的傳統曆法 App"
           }
         }
       }
@@ -4593,6 +4586,7 @@
       }
     },
     "方位" : {
+      "comment" : "Five Phases topic label: the compass direction associated with a phase.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4621,6 +4615,7 @@
       }
     },
     "日" : {
+      "comment" : "Picker label for the day of the month when editing a custom holiday. Noun.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4649,6 +4644,7 @@
       }
     },
     "日主：" : {
+      "comment" : "Bazi term: the Day Master (day stem) label, followed by the stem.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4762,6 +4758,7 @@
       }
     },
     "日柱" : {
+      "comment" : "Column header in the Four Pillars chart: the day pillar.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4846,6 +4843,7 @@
       }
     },
     "旺" : {
+      "comment" : "Bazi Five Phases balance: label for the strongest phase. Adjective, keep short.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4929,34 +4927,6 @@
         }
       }
     },
-    "星象：%@，星宿：%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Symbol: %1$@, mansion: %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Símbolo: %1$@, mansión: %2$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "星象：%1$@，星宿：%2$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "星象：%1$@，星宿：%2$@"
-          }
-        }
-      }
-    },
     "星象：%@·%@" : {
       "comment" : "Share text line",
       "localizations" : {
@@ -4982,6 +4952,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "星象：%1$@·%2$@"
+          }
+        }
+      }
+    },
+    "星象：%@，星宿：%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbol: %1$@, mansion: %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Símbolo: %1$@, mansión: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星象：%1$@，星宿：%2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星象：%1$@，星宿：%2$@"
           }
         }
       }
@@ -5043,6 +5041,7 @@
       }
     },
     "時柱" : {
+      "comment" : "Column header in the Four Pillars chart: the hour pillar.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5071,6 +5070,7 @@
       }
     },
     "時辰" : {
+      "comment" : "Tab title for the main clock screen: the twelve two-hour periods (shichen).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5103,7 +5103,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See the Shichen, solar term and lunar date without opening the app. Right-click the desktop, choose “Edit Widgets”, and search for “TianganDizhi”."
+            "value" : "See the current shichen, solar term and lunar date without opening the app. Right-click the desktop, choose “Edit Widgets”, and search for “TianganDizhi”."
           }
         },
         "es" : {
@@ -5131,7 +5131,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See the Shichen, solar term and lunar date without opening the app. Touch and hold an empty area of the Home Screen, tap Edit → Add Widget, and search for “TianganDizhi”. It works on the Lock Screen too."
+            "value" : "See the current shichen, solar term and lunar date without opening the app. Touch and hold an empty area of the Home Screen, tap Edit → Add Widget, and search for “TianganDizhi”. It works on the Lock Screen too."
           }
         },
         "es" : {
@@ -5150,35 +5150,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "時辰、節氣、農曆無需打開App，一眼可見。長按主畫面空白處，點「編輯」→「加入小工具」，搜尋「天干地支」即可加入；鎖定畫面同樣適用。"
-          }
-        }
-      }
-    },
-    "時辰：%@（%@）" : {
-      "comment" : "Share text line",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shichen: %1$@ (%2$@)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shichen: %1$@ (%2$@)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "时辰：%1$@（%2$@）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時辰：%1$@（%2$@）"
           }
         }
       }
@@ -5291,7 +5262,37 @@
         }
       }
     },
+    "時辰：%@（%@）" : {
+      "comment" : "Share text line",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shichen: %1$@ (%2$@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shichen: %1$@ (%2$@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时辰：%1$@（%2$@）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時辰：%1$@（%2$@）"
+          }
+        }
+      }
+    },
     "曆法" : {
+      "comment" : "Picker label for which calendar a custom holiday follows (lunar or Gregorian).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5319,7 +5320,37 @@
         }
       }
     },
+    "最高%@最低%@" : {
+      "comment" : "Today's temperature range; %1$@ high, %2$@ low",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "H %1$@ L %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máx. %1$@ Mín. %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高%1$@最低%2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高%1$@最低%2$@"
+          }
+        }
+      }
+    },
     "月" : {
+      "comment" : "Picker label for the month when editing a custom holiday. Noun.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5405,34 +5436,6 @@
         }
       }
     },
-    "月曆，點擊查看" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calendar, tap to open"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calendario, toca para abrir"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月历，点击查看"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月曆，點擊查看"
-          }
-        }
-      }
-    },
     "月曆配置" : {
       "localizations" : {
         "en" : {
@@ -5461,7 +5464,36 @@
         }
       }
     },
+    "月曆，點擊查看" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar, tap to open"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendario, toca para abrir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月历，点击查看"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月曆，點擊查看"
+          }
+        }
+      }
+    },
     "月柱" : {
+      "comment" : "Column header in the Four Pillars chart: the month pillar.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5518,6 +5550,7 @@
       }
     },
     "模式" : {
+      "comment" : "Picker label for the display mode of an Earthly Branch detail screen.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5603,34 +5636,6 @@
         }
       }
     },
-    "海外用戶：節日與節氣以東八區時間（UTC+8）計算" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outside China: date festivals and solar terms by China time (UTC+8)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fuera de China: calcula las festividades y los términos solares según la hora de China (UTC+8)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "海外用户：节日与节气以东八区时间（UTC+8）计算"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "海外用戶：節日與節氣以東八區時間（UTC+8）計算"
-          }
-        }
-      }
-    },
     "海外用戶開啟後節日與節氣以中國標準時間計算" : {
       "localizations" : {
         "en" : {
@@ -5655,6 +5660,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "海外用戶開啟後節日與節氣以中國標準時間計算"
+          }
+        }
+      }
+    },
+    "海外用戶：節日與節氣以東八區時間（UTC+8）計算" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outside China: date festivals and solar terms by China time (UTC+8)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuera de China: calcula las festividades y los términos solares según la hora de China (UTC+8)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海外用户：节日与节气以东八区时间（UTC+8）计算"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海外用戶：節日與節氣以東八區時間（UTC+8）計算"
           }
         }
       }
@@ -5800,6 +5833,7 @@
       }
     },
     "生" : {
+      "comment" : "Five Phases relationship arrow label: one phase generates (nourishes) the next. Verb, keep very short.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5828,6 +5862,7 @@
       }
     },
     "生我" : {
+      "comment" : "Five Phases relation of the selected phase: the phase that generates it.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5856,11 +5891,12 @@
       }
     },
     "用神" : {
+      "comment" : "Bazi term: the 'useful god', the phase that balances the chart. Section label.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Useful element"
+            "value" : "Favorable Phase"
           }
         },
         "es" : {
@@ -5884,6 +5920,7 @@
       }
     },
     "男" : {
+      "comment" : "Bazi calculator sex picker option: male. Used to compute Luck Pillar direction.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5912,6 +5949,7 @@
       }
     },
     "當前" : {
+      "comment" : "Badge marking the solar term currently in effect.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5935,6 +5973,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "當前"
+          }
+        }
+      }
+    },
+    "當前時辰%@" : {
+      "comment" : "Widget suggestion; %@ is the current 時辰 (子)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Shichen %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shichen actual %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前时辰%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當前時辰%@"
           }
         }
       }
@@ -5969,36 +6036,8 @@
         }
       }
     },
-    "當前時辰%@" : {
-      "comment" : "Widget suggestion; %@ is the current 時辰 (子)",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current Shichen %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shichen actual %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当前时辰%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當前時辰%@"
-          }
-        }
-      }
-    },
     "相克" : {
+      "comment" : "Column header in the Five Phases table: the overcoming cycle.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6027,6 +6066,7 @@
       }
     },
     "相生" : {
+      "comment" : "Column header in the Five Phases table: the generating cycle.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6083,7 +6123,36 @@
         }
       }
     },
+    "管理自訂節日" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Your Days"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar tus días"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理自定义节日"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理自訂節日"
+          }
+        }
+      }
+    },
     "節日" : {
+      "comment" : "Filter option in the Festival Calendar: traditional festivals.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6208,6 +6277,7 @@
       }
     },
     "節氣" : {
+      "comment" : "Filter option in the Festival Calendar: the 24 solar terms.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6231,35 +6301,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "節氣"
-          }
-        }
-      }
-    },
-    "節氣：%@" : {
-      "comment" : "Share text line",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solar term: %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Término solar: %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "节气：%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "節氣：%@"
           }
         }
       }
@@ -6352,30 +6393,31 @@
         }
       }
     },
-    "管理自訂節日" : {
+    "節氣：%@" : {
+      "comment" : "Share text line",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manage Your Days"
+            "value" : "Solar term: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestionar tus días"
+            "value" : "Término solar: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "管理自定义节日"
+            "value" : "节气：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "管理自訂節日"
+            "value" : "節氣：%@"
           }
         }
       }
@@ -6521,6 +6563,7 @@
       }
     },
     "缺" : {
+      "comment" : "Bazi Five Phases balance: shown instead of a count when a phase is missing (count is zero).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6553,7 +6596,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Missing phases"
+            "value" : "Missing Phases"
           }
         },
         "es" : {
@@ -6633,6 +6676,7 @@
       }
     },
     "自訂" : {
+      "comment" : "Filter option in the Festival Calendar: the user's own custom days.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6656,6 +6700,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自訂"
+          }
+        }
+      }
+    },
+    "自訂節日" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Days"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus días"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义节日"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂節日"
           }
         }
       }
@@ -6689,35 +6761,8 @@
         }
       }
     },
-    "自訂節日" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Days"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus días"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自定义节日"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自訂節日"
-          }
-        }
-      }
-    },
     "色彩" : {
+      "comment" : "Five Phases topic label: the color associated with a phase.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7057,6 +7102,7 @@
       }
     },
     "農曆" : {
+      "comment" : "Calendar picker option when editing a custom holiday: the Chinese lunisolar calendar.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7141,7 +7187,7 @@
         }
       }
     },
-    "農曆年月日以及十二时辰，臟器，月相" : {
+    "農曆年月日以及十二時辰，臟器，月相" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7164,7 +7210,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "農曆年月日以及十二时辰，臟器，月相"
+            "value" : "農曆年月日以及十二時辰，臟器，月相"
           }
         }
       }
@@ -7226,6 +7272,7 @@
       }
     },
     "退出" : {
+      "comment" : "macOS menu bar extra button that quits the app.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7277,34 +7324,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新開啟App後生效"
-          }
-        }
-      }
-    },
-    "開始使用" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get Started"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开始使用"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開始使用"
           }
         }
       }
@@ -7505,7 +7524,36 @@
         }
       }
     },
+    "開始使用" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始使用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始使用"
+          }
+        }
+      }
+    },
     "陰" : {
+      "comment" : "Yin, as a property of a Heavenly Stem. Shown in a small label.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7602,6 +7650,7 @@
       }
     },
     "陽" : {
+      "comment" : "Yang, as a property of a Heavenly Stem. Shown in a small label.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7788,7 +7837,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Today's day officer, what to do and avoid, and the day's clash"
+            "value" : "Today's day officer, what the day is good for and what to avoid, and the day's clash"
           }
         },
         "es" : {
@@ -7818,7 +7867,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Today's day officer and what to do and avoid"
+            "value" : "Today's day officer, what the day is good for and what to avoid"
           }
         },
         "es" : {
@@ -7846,7 +7895,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The lunar year, month and day named by the Earthly Branches, with the hour's other name and organ. To configure, touch and hold the widget."
+            "value" : "The lunar year, month and day named after the Earthly Branches, with the hour's other name and organ. To configure, touch and hold the widget."
           }
         },
         "es" : {
@@ -7897,6 +7946,34 @@
         }
       }
     },
+    "顯示十二地支為命名基礎的農曆年，月，日以及時辰的小組件。桌面組件需要您在鎖屏介面長按屏幕來配置。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The lunar year, month, day and hour named after the Earthly Branches. To configure, touch and hold the widget."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El año, mes, día y hora lunares con nombres de las Ramas Terrestres. Para configurarlo, mantén pulsado el widget."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示十二地支为命名基础的农历年，月，日以及时辰的小组件。桌面组件需要您在锁屏界面长按屏幕来配置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示十二地支為命名基礎的農曆年，月，日以及時辰的小組件。桌面組件需要您在鎖屏介面長按屏幕來配置。"
+          }
+        }
+      }
+    },
     "顯示最近的節氣、傳統節日或自訂節日，以及距今天數" : {
       "comment" : "Text displayed in a calendar widget that shows the next lunar festival, traditional festival, or custom festival, as well as the number of days from today.",
       "isCommentAutoGenerated" : true,
@@ -7923,34 +8000,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "顯示最近的節氣、傳統節日或自訂節日，以及距今天數"
-          }
-        }
-      }
-    },
-    "顯示十二地支為命名基礎的農曆年，月，日以及時辰的小組件。桌面組件需要您在鎖屏介面長按屏幕來配置。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The lunar year, month, day and hour named by the Earthly Branches. To configure, touch and hold the widget."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El año, mes, día y hora lunares con nombres de las Ramas Terrestres. Para configurarlo, mantén pulsado el widget."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示十二地支为命名基础的农历年，月，日以及时辰的小组件。桌面组件需要您在锁屏界面长按屏幕来配置。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示十二地支為命名基礎的農曆年，月，日以及時辰的小組件。桌面組件需要您在鎖屏介面長按屏幕來配置。"
           }
         }
       }

@@ -21,6 +21,11 @@ What this means for users:
 
 ## Dependencies: what's ready, what isn't
 
+> **Status 2026-12-09:** this table describes 2026-11-01. Since then `ChineseTranditionalCalendarUI`
+> has `defaultLocalization: "en"`, its own processed `Localizable.xcstrings` (zh-Hant, zh-Hans, en,
+> es) and `\.calendarLanguage`, and `ChineseTranditionalMusicCore` 1.1.0 has zh-Hans, pinyin and es
+> names. Neither blocks a phase any more. Glossary and never-translate rules: `TRANSLATION.md`.
+
 | Package (pinned) | Ready | Gap |
 |---|---|---|
 | `ChineseAstrologyCalendar` 4.2.0 (latest tag, already pinned) | ✅ `DisplayLanguage` (`zhHant`, `zhHans`, `en`, `ru`, `es`; a struct, so more can be added in minor releases). `localizedName(in:)` on Tiangan, Dizhi (+ `localizedHourName`), Ganzhi, Nayin, Wuxing, Zodiac, Jieqi, ChineseFestival, TwelveGods, LunarMansion, FourSymbol, FangWei, Season, MoonPhase, LunarMonth, DizhiRelationship, Day, Shichen ke. `LunarDate.formatted(_:in:)`, `ChineseAlmanac`/`AlmanacText`, `Localized{Jieqi,Festival}ContentProvider`. ru/es exist only for festivals and 節氣; other types fall back to English. | (a) **Prose is zh-Hant only on purpose**: `Jieqi.healthTip`, `seasonalFoods`, `TwelveGods.meaning/do/dontDo`, `ChineseFestival.meaning`. (b) **Chinese-only helpers the app relies on**: `Dizhi.aliasName`, `organReference`, `displayHourText`, `chineseName`. A `localizedAliasName(in:)` would be a small minor-release addition. (c) **No `ja`/`ko`/`vi`/`fr`** (needed for Phase 3). (d) The local clone is 1 commit ahead of origin (docs only). Not a blocker. |
