@@ -1,3 +1,3 @@
-- Apple Watch: el texto de la pantalla de la hora china y de las complicaciones ya no se superpone ni se corta en los relojes más pequeños, y el diseño en inglés es más claro.
-- iPhone Duo y pantallas bajas: la pestaña de la hora china mantiene legibles la fecha y el tiempo; ahora se reduce la esfera.
-- Chino simplificado: los widgets de términos solares, festividades y días especiales muestran las fechas en chino simplificado.
+- Chino tradicional: los nombres y descripciones de los widgets ya no mezclan caracteres simplificados.
+- El aviso de permiso de ubicación del widget ahora está traducido.
+- Textos más claros en inglés y español.

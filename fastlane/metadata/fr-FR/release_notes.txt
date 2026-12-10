@@ -1,3 +1,3 @@
-- Apple Watch : sur les petits modèles, le texte de l’écran de l’heure chinoise et des complications ne se chevauche plus et n’est plus tronqué ; la mise en page en anglais est plus claire.
-- iPhone Duo et écrans peu hauts : l’onglet de l’heure chinoise garde la date et la météo lisibles ; c’est le cadran qui se réduit.
-- Chinois simplifié : les widgets des termes solaires, fêtes et jours spéciaux affichent les dates en chinois simplifié.
+- Chinois traditionnel : les noms et descriptions des widgets ne mélangent plus de caractères simplifiés.
+- La demande d'autorisation de localisation du widget est désormais traduite.
+- Formulations anglaises plus claires.

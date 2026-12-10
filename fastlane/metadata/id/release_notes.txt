@@ -1,3 +1,3 @@
-- Apple Watch: teks di layar jam Tionghoa dan komplikasi tidak lagi bertumpuk atau terpotong pada jam yang lebih kecil, dan tata letak bahasa Inggris lebih rapi.
-- iPhone Duo dan layar pendek: tab jam Tionghoa menjaga tanggal dan cuaca tetap terbaca; kini piringannya yang mengecil.
-- Mandarin Sederhana: widget musim surya, hari raya, dan hari istimewa kini menampilkan tanggal dalam Mandarin Sederhana.
+- Tionghoa Tradisional: nama dan deskripsi widget tidak lagi bercampur dengan karakter Sederhana.
+- Permintaan izin lokasi widget kini diterjemahkan.
+- Kata-kata bahasa Inggris yang lebih jelas.

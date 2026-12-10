@@ -1,3 +1,3 @@
-- Apple Watch: text on the Chinese-hour screen and complications no longer overlaps or gets cut off on smaller watches, and English has a cleaner layout.
-- iPhone Duo and short screens: the Chinese-hour tab keeps its date and weather lines readable; the dial shrinks instead.
-- Simplified Chinese: solar-term, festival and special-day widgets now show dates in Simplified Chinese.
+- Traditional Chinese: widget names and descriptions no longer mix in Simplified characters.
+- The widget's location permission prompt is now translated.
+- Clearer English wording, such as "Good for" and "Avoid" in the almanac and Five Phases throughout.
