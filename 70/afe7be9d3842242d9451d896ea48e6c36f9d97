@@ -1,0 +1,47 @@
+fastlane/metadata/fr-FR/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/th/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/ru/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/zh-Hant/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/id/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/es-MX/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/es-ES/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/ja/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/Deliverfile
+  s_e64b400beda875::t_5f295f6464eb55 6
+fastlane/metadata/ko/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/en-US/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/vi/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+TianganDizhi.xcodeproj/project.pbxproj
+  s_e64b400beda875::t_5f295f6464eb55 2072,2109,2296,2350,2496,2534,2655,2690,2726,2762
+fastlane/metadata/ms/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+fastlane/metadata/zh-Hans/release_notes.txt
+  s_e64b400beda875::t_5f295f6464eb55 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "70afe7be9d3842242d9451d896ea48e6c36f9d97",
+  "prompts": {},
+  "sessions": {
+    "s_e64b400beda875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b752224c-016f-4101-b86f-1275e09986ad",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
