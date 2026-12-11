@@ -1,0 +1,43 @@
+fastlane/fastlane/metadata_mac/ru/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/en-US/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/fr-FR/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/ko/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/th/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/ja/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/zh-Hant/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/es-ES/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/es-MX/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/vi/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/zh-Hans/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/id/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+fastlane/fastlane/metadata_mac/ms/release_notes.txt
+  s_e64b400beda875::t_265cd8bb5cb146 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9e68b10b310921ffd6a55f0f9d1161d0cea86b65",
+  "prompts": {},
+  "sessions": {
+    "s_e64b400beda875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b752224c-016f-4101-b86f-1275e09986ad",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
