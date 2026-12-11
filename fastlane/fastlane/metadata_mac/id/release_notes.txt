@@ -1,2 +1,2 @@
-- Bagikan sebagai gambar: bagikan jam Tionghoa dan almanak hari ini, hari raya atau musim matahari, atau heksagram bulan ini sebagai kartu gambar.
-- Pengaturan kini memiliki “Beri Nilai di App Store” dan “Bagikan App Ini”.
+- Tionghoa Tradisional: nama dan deskripsi widget tidak lagi bercampur dengan karakter Sederhana.
+- Kata-kata bahasa Inggris yang lebih jelas.

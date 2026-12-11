@@ -1,2 +1,2 @@
-- Share as an image: share today’s Chinese hour and almanac, a festival or solar term, or this month’s sovereign hexagram as a picture card.
-- Settings now has “Rate on the App Store” and “Share This App”.
+- Traditional Chinese: widget names and descriptions no longer mix in Simplified characters.
+- Clearer English wording, such as "Good for" and "Avoid" in the almanac and Five Phases throughout.

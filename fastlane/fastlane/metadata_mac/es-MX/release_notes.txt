@@ -1,2 +1,2 @@
-- Compartir como imagen: comparte la hora china y el almanaque de hoy, una festividad o término solar, o el hexagrama soberano del mes como tarjeta ilustrada.
-- Ajustes incluye ahora «Valorar en la App Store» y «Compartir esta app».
+- Chino tradicional: los nombres y descripciones de los widgets ya no mezclan caracteres simplificados.
+- Textos más claros en inglés y español.

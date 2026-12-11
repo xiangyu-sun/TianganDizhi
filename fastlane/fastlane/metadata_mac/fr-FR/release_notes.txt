@@ -1,2 +1,2 @@
-- Partage en image : partagez l’heure chinoise et l’almanach du jour, une fête ou un terme solaire, ou l’hexagramme souverain du mois sous forme de carte illustrée.
-- Les réglages proposent désormais « Noter sur l’App Store » et « Partager cette app ».
+- Chinois traditionnel : les noms et descriptions des widgets ne mélangent plus de caractères simplifiés.
+- Formulations anglaises plus claires.

@@ -1,2 +1,2 @@
-- Kongsi sebagai imej: kongsi jam Cina dan almanak hari ini, perayaan atau musim suria, atau heksagram bulan ini sebagai kad bergambar.
-- Tetapan kini mempunyai “Nilai di App Store” dan “Kongsi App Ini”.
+- Cina Tradisional: nama dan penerangan widget tidak lagi bercampur dengan aksara Ringkas.
+- Perkataan bahasa Inggeris yang lebih jelas.
