@@ -1,0 +1,73 @@
+TianganDizhi/AppWidgetShared/SpecialDayCatalog.swift
+  s_8b090b8f872d35::t_8d4274734b443f 18-44
+TianganDizhi/ContentView.swift
+  s_8b090b8f872d35::t_344286f1555435 31-32,110-112
+  s_8b090b8f872d35::t_d609568bb6d541 28,34,107,118,134,138
+  s_8b090b8f872d35::t_2e3f2aac9e9d41 29-30,33,35,108-109,113-117,135-137
+  s_8b090b8f872d35::t_06078ac07c6a9c 139
+TianganDizhi/Utilities/CustomHolidayReminderScheduler.swift
+  s_8b090b8f872d35::t_246e9716dba36f 1-16,18,23-38,40-74,90-92
+  s_8b090b8f872d35::t_57b3f075cb0002 17,19-22,39,75-89
+TianganDizhi/AppWidgetShared/LocationManager.swift
+  s_8b090b8f872d35::t_9a8552383f391e 73,75-77
+TianganDizhi/AppWidgetShared/WeatherData.swift
+  s_8b090b8f872d35::t_8d4274734b443f 102-107
+  s_8b090b8f872d35::t_9a8552383f391e 108-117,171
+TianganDizhi/Tabs/Knowledge/TwelveGodsListView.swift
+  s_8b090b8f872d35::t_9a8552383f391e 15-16,18,62,65-67,69
+  s_8b090b8f872d35::t_b7f5b893a60029 64,68,70-75
+  s_8b090b8f872d35::t_baf34550ffb94a 63
+  s_8b090b8f872d35::t_4fd4237efe1d0f 21,23-25,27-38,40-42,45-56,58-59
+TianganDizhi/AppWidgetShared/Localizable.xcstrings
+  s_591f785b8fbc96::t_73b5402c2ef148 8207-8454
+  s_591f785b8fbc96::t_b5bc67b7cf811d 8206
+  s_591f785b8fbc96::t_f2215b3bd8a332 8455-8457
+TianganDizhi/Tabs/Knowledge/CustomHolidaysView.swift
+  s_8b090b8f872d35::t_4f87e4d13e6f2d 249-250,252-255
+  s_8b090b8f872d35::t_04a91fad64de46 167-178,180,192-196,222,241-248,251,256-268
+  s_8b090b8f872d35::t_baf34550ffb94a 166,179,191,197,221,223,240,269
+  s_8b090b8f872d35::t_05eeab7f3dd202 270
+CHANGELOG.md
+  s_8b090b8f872d35::t_cfe5997ed19793 9
+  s_8b090b8f872d35::t_ff1d45fc70cbee 5-8,10-19
+TianganDizhi/Tabs/Knowledge/JieqiListView.swift
+  s_8b090b8f872d35::t_9a8552383f391e 15-16,20-22,35,40,47-52,66
+  s_8b090b8f872d35::t_4f87e4d13e6f2d 17,53
+  s_8b090b8f872d35::t_b7f5b893a60029 41-43
+TianganDizhi/Tabs/Chart/JiaziView.swift
+  s_8b090b8f872d35::t_9a8552383f391e 33-37,98-103
+TianganDizhi/Tabs/MainView.swift
+  s_8b090b8f872d35::t_2e3f2aac9e9d41 150
+  s_8b090b8f872d35::t_9a8552383f391e 363-368,376,386-387
+  s_8b090b8f872d35::t_cfe5997ed19793 369-375,377-385
+  s_8b090b8f872d35::t_344286f1555435 93
+  s_8b090b8f872d35::t_9d789f87d6b8ff 388-389
+TianganDizhiTests/LocationManagerTests.swift
+  s_8b090b8f872d35::t_b7f5b893a60029 30
+TianganDizhi.xcodeproj/project.pbxproj
+  s_8b090b8f872d35::t_1d020fea454faf 90,373-378,382,649,661-667,975,1220-1229,1729,2076,2113,2300,2354,2500,2538,2659,2694,2730,2766
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5d02bad9bdd400f4314d81d2423e2d0aa2120665",
+  "prompts": {},
+  "sessions": {
+    "s_591f785b8fbc96": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2769f-1715-7e23-8283-422551508349",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    },
+    "s_8b090b8f872d35": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27693-8a05-7663-9ea8-653ee67757a8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
