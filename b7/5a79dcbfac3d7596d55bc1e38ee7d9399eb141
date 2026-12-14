@@ -1,0 +1,21 @@
+.claude/settings.local.json
+  s_d4460f30a45248::t_ba51aba9f7b38e 77-79
+fastlane/report.xml
+  s_d4460f30a45248::t_d8571319889d50 8,13-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b75a79dcbfac3d7596d55bc1e38ee7d9399eb141",
+  "prompts": {},
+  "sessions": {
+    "s_d4460f30a45248": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9a12d81-5959-4a73-911c-ad289a56f89d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
