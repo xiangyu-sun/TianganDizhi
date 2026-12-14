@@ -99,6 +99,22 @@ final class WeatherData: ObservableObject {
       }
     }
 
+    if let inFlightForecast {
+      if inFlightForecast.location.distance(from: location) < 1000 {
+        return try await inFlightForecast.task.value
+      }
+      _ = try? await inFlightForecast.task.value
+      return try await dailyForecast(for: location)
+    }
+
+    let task = Task { try await self.fetchDailyForecast(for: location) }
+    inFlightForecast = (location, task)
+    defer { inFlightForecast = nil }
+    return try await task.value
+  }
+
+  private func fetchDailyForecast(for location: CLLocation) async throws -> Information? {
+
     let dayWeather: Forecast<DayWeather> = try await WeatherService.shared.weather(
       for: location,
       including: .daily)
@@ -152,5 +168,6 @@ final class WeatherData: ObservableObject {
 
   private var lastUpdatedLocation: CLLocation?
   private var lastUpdatedDate: Date?
+  private var inFlightForecast: (location: CLLocation, task: Task<Information?, Error>)?
 
 }

@@ -30,9 +30,11 @@ struct JiaziView: View {
     GridItem(.flexible(), spacing: 0),
   ]
 
-  // Cached at view init time — not recomputed on every body call
-  let components: DateComponents = Date().dateComponentsFromChineseCalendar()
-  let normalCompoenent: DateComponents = Date().dateComponentsFromCurrentCalendar
+  @Environment(\.scenePhase) private var scenePhase
+  @State private var currentDate = Date.now
+
+  private var components: DateComponents { currentDate.dateComponentsFromChineseCalendar() }
+  private var normalCompoenent: DateComponents { currentDate.dateComponentsFromCurrentCalendar }
 
   var body: some View {
     let nian = components.nian
@@ -93,6 +95,12 @@ struct JiaziView: View {
       .padding()
     }
     .navigationTitle("六十甲子")
+    .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+      currentDate = .now
+    }
+    .onChange(of: scenePhase) { _, phase in
+      if phase == .active { currentDate = .now }
+    }
   }
 }
 

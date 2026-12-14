@@ -70,8 +70,11 @@ final class LocationManager: NSObject, @MainActor CLLocationManagerDelegate {
     try await withCheckedThrowingContinuation { [unowned self] continuation in
       switch service.authorizationStatus {
       case .authorizedAlways, .authorizedWhenInUse:
+        let shouldStartUpdates = locationContinuations.isEmpty
         locationContinuations.append(continuation)
-        service.startUpdatingLocation()
+        if shouldStartUpdates {
+          service.startUpdatingLocation()
+        }
 
       case .notDetermined:
         locationContinuations.append(continuation)

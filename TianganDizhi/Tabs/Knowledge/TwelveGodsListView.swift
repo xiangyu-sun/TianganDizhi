@@ -12,54 +12,67 @@ import SwiftUI
 struct TwelveGodsListView: View {
   let twelveGods = TwelveGods.allCases
   @State private var currentPage: TwelveGods = .establish
+  @State private var currentDate = Date.now
+  @Environment(\.scenePhase) private var scenePhase
 
-  private var todayGod: TwelveGods? { Date().twelveGod() }
+  private var todayGod: TwelveGods? { currentDate.twelveGod() }
 
   var body: some View {
+    Group {
 #if os(watchOS)
-    List(twelveGods, id: \.self) {
-      TwelveGodCell(god: $0, isToday: $0 == todayGod)
-    }
+      List(twelveGods, id: \.self) {
+        TwelveGodCell(god: $0, isToday: $0 == todayGod)
+      }
 #elseif os(iOS)
-    TabView(selection: $currentPage) {
-      ForEach(twelveGods, id: \.self) { god in
-        Image(god.pinYinWithoutAccent)
-          .resizable()
-          .scaledToFit()
-          .ignoresSafeArea()
-          .accessibilityHidden(true)
-          .tag(god)
-          .overlay(
-            TwelveGodCell(god: god, isToday: god == todayGod)
-          )
+      TabView(selection: $currentPage) {
+        ForEach(twelveGods, id: \.self) { god in
+          Image(god.pinYinWithoutAccent)
+            .resizable()
+            .scaledToFit()
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+            .tag(god)
+            .overlay(
+              TwelveGodCell(god: god, isToday: god == todayGod)
+            )
+        }
       }
-    }
-    .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always))
-    .onAppear {
-      if let today = todayGod {
-        currentPage = today
+      .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always))
+      .onAppear {
+        refreshCurrentDate()
       }
-    }
 #else
-    TabView(selection: $currentPage) {
-      ForEach(twelveGods, id: \.self) { god in
-        Image(god.pinYinWithoutAccent)
-          .resizable()
-          .scaledToFit()
-          .ignoresSafeArea()
-          .accessibilityHidden(true)
-          .tag(god)
-          .overlay(
-            TwelveGodCell(god: god, isToday: god == todayGod)
-          )
+      TabView(selection: $currentPage) {
+        ForEach(twelveGods, id: \.self) { god in
+          Image(god.pinYinWithoutAccent)
+            .resizable()
+            .scaledToFit()
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+            .tag(god)
+            .overlay(
+              TwelveGodCell(god: god, isToday: god == todayGod)
+            )
+        }
       }
-    }
-    .onAppear {
-      if let today = todayGod {
-        currentPage = today
+      .onAppear {
+        refreshCurrentDate()
       }
-    }
 #endif
+    }
+    .onReceive(NotificationCenter.default.publisher(for: Notification.Name.NSCalendarDayChanged)) { _ in
+      refreshCurrentDate()
+    }
+    .onChange(of: scenePhase) { _, phase in
+      guard phase == .active else { return }
+      refreshCurrentDate()
+    }
+  }
+
+  private func refreshCurrentDate() {
+    let now = Date.now
+    currentDate = now
+    if let today = now.twelveGod() { currentPage = today }
   }
 }
 

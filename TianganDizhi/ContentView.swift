@@ -26,6 +26,14 @@ struct ContentView: View {
   var hasCompletedOnboarding = false
 
   #if !os(watchOS)
+  @AppStorage(Constants.customHolidays, store: Constants.sharedUserDefault)
+  private var customHolidayData = Data()
+  @AppStorage(Constants.useGTM8, store: Constants.sharedUserDefault)
+  private var useGTM8 = false
+  @Environment(\.scenePhase) private var scenePhase
+  #endif
+
+  #if !os(watchOS)
   @Environment(\.requestReview) private var requestReview
   #endif
 
@@ -96,6 +104,18 @@ struct ContentView: View {
     #if !os(watchOS)
     .task(id: onboardingSettled) { await askForReviewIfDue() }
     #endif
+    #if !os(watchOS)
+    .task { await refreshHolidayReminders() }
+    .onChange(of: customHolidayData) { _, _ in
+      Task { await refreshHolidayReminders() }
+    }
+    .onChange(of: useGTM8) { _, _ in
+      Task { await refreshHolidayReminders() }
+    }
+    .onChange(of: scenePhase) { _, phase in
+      if phase == .active { Task { await refreshHolidayReminders() } }
+    }
+    #endif
     #if os(iOS)
     .fullScreenCover(
       isPresented: Binding(
@@ -110,6 +130,12 @@ struct ContentView: View {
   }
 
   // MARK: Private
+
+  #if !os(watchOS)
+  private func refreshHolidayReminders() async {
+    await CustomHolidayReminderScheduler.reschedule(CustomHolidayStore.decode(customHolidayData))
+  }
+  #endif
 
   #if !os(watchOS)
   /// How long the app stays up before it may ask for a review, so the prompt

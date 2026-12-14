@@ -27,7 +27,7 @@ import Testing
 
     // Give both continuations a chance to register before the location arrives.
     try await Task.sleep(nanoseconds: 100_000_000)
-    #expect(service.startCount == 2)
+    #expect(service.startCount == 1, "concurrent callers should share one location request")
     manager.locationManager(CLLocationManager(), didUpdateLocations: [sample])
 
     let (firstResult, secondResult) = try await (first, second)

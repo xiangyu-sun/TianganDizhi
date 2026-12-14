@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+## [2.86.0]
+
+### New Feature
+- **Custom holiday reminders** — choose a local notification on the day, one hour before,
+  or one day before. Up to four upcoming yearly occurrences are queued, and reminders follow
+  the calendar's local / 東八區 setting.
+
+### Performance and Fixes
+- The 時辰 screen updates at 刻 boundaries instead of every minute.
+- Concurrent location requests share one Core Location update and overlapping weather fetches
+  share one WeatherKit request.
+- Solar-term, 建除神 and 六十甲子 reference views refresh their current-day highlights after
+  the calendar day changes or the app returns to the foreground.
+- Custom holiday rows use distinct identities even when two holidays share a name.
+
 ## [2.85.1]
 
 ### Layout

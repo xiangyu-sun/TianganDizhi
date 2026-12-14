@@ -15,6 +15,33 @@ import Foundation
 struct CustomHoliday: Codable, Hashable, Identifiable, Sendable {
   var id = UUID()
   var day: RecurringDay
+  var reminderMinutesBefore: Int? = nil
+
+  private enum CodingKeys: String, CodingKey {
+    case id
+    case day
+    case reminderMinutesBefore
+  }
+
+  init(id: UUID = UUID(), day: RecurringDay, reminderMinutesBefore: Int? = nil) {
+    self.id = id
+    self.day = day
+    self.reminderMinutesBefore = reminderMinutesBefore
+  }
+
+  init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    id = try container.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+    day = try container.decode(RecurringDay.self, forKey: .day)
+    reminderMinutesBefore = try container.decodeIfPresent(Int.self, forKey: .reminderMinutesBefore)
+  }
+
+  func encode(to encoder: Encoder) throws {
+    var container = encoder.container(keyedBy: CodingKeys.self)
+    try container.encode(id, forKey: .id)
+    try container.encode(day, forKey: .day)
+    try container.encodeIfPresent(reminderMinutesBefore, forKey: .reminderMinutesBefore)
+  }
 }
 
 // MARK: - CustomHolidayStore

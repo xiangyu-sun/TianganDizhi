@@ -90,7 +90,7 @@ struct MainView: View {
   }
 
   private var content: some View {
-    TimelineView(.everyMinute) { context in
+    TimelineView(ShichenBoundarySchedule()) { context in
       let date = context.date
       VStack {
         #if os(watchOS)
@@ -147,7 +147,7 @@ struct MainView: View {
               .foregroundStyle(.secondary)
           }
 
-          ForEach(SpecialDayCatalog.customHolidays(on: date), id: \.name) { holiday in
+          ForEach(Array(SpecialDayCatalog.customHolidays(on: date).enumerated()), id: \.offset) { _, holiday in
             Text(holiday.name)
               .font(bodyFont)
               .foregroundStyle(.orange)
@@ -358,6 +358,33 @@ struct MainView: View {
     }
   }
 
+}
+
+/// Refreshes the main clock at the next 刻 boundary instead of every minute.
+/// The clock centre changes at quarter-hour boundaries; the rest of the date
+/// content changes by day and does not need a minute-by-minute body evaluation.
+private struct ShichenBoundarySchedule: TimelineSchedule {
+  func entries(from startDate: Date, mode _: Mode) -> AnySequence<Date> {
+    AnySequence(sequence(first: startDate) { date in
+      let nextKeBoundary: Date
+      if let shichen = date.shichen {
+        let elapsed = date.timeIntervalSince(shichen.startDate)
+        let nextBoundary = floor(elapsed / Shichen.keLength) + 1
+        nextKeBoundary = shichen.startDate.addingTimeInterval(nextBoundary * Shichen.keLength)
+      } else {
+        nextKeBoundary = date.addingTimeInterval(Shichen.keLength)
+      }
+
+      let localCalendar = Calendar.current
+      let solarCalendar = Calendar.solarTerm
+      let nextLocalDay = localCalendar.date(byAdding: .day, value: 1, to: localCalendar.startOfDay(for: date))
+      let nextSolarDay = solarCalendar.date(byAdding: .day, value: 1, to: solarCalendar.startOfDay(for: date))
+      return [nextKeBoundary, nextLocalDay, nextSolarDay]
+        .compactMap { $0 }
+        .filter { $0 > date }
+        .min() ?? date.addingTimeInterval(Shichen.keLength)
+    })
+  }
 }
 
 // MARK: - Shichen share text

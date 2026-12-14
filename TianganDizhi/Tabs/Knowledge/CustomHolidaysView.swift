@@ -163,6 +163,21 @@ struct CustomHolidayEditor: View {
         Text(footerText)
       }
 
+      #if !os(watchOS)
+      Section {
+        Toggle("提醒我", isOn: reminderEnabled)
+        if draft.reminderMinutesBefore != nil {
+          Picker("提醒時間", selection: reminderLeadTime) {
+            Text("當天").tag(0)
+            Text("提前一小時").tag(60)
+            Text("提前一天").tag(1_440)
+          }
+        }
+      } footer: {
+        Text("啟用後會在下一次日期前發送通知。")
+      }
+      #endif
+
       if !isNew {
         Section {
           Button("刪除", role: .destructive) {
@@ -173,6 +188,13 @@ struct CustomHolidayEditor: View {
       }
     }
     .navigationTitle(isNew ? Text("添加自訂節日") : Text("編輯自訂節日"))
+    #if !os(watchOS)
+    .alert("通知權限未開啟", isPresented: $showingNotificationAlert) {
+      Button("好", role: .cancel) { }
+    } message: {
+      Text("請在系統設置中允許天干地支傳送通知。")
+    }
+    #endif
     .onChange(of: draft.day.reckoning) { _, _ in
       draft.day.day = min(draft.day.day, maxDay)
     }
@@ -196,6 +218,9 @@ struct CustomHolidayEditor: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.displayLanguage) private var displayLanguage
   @State private var draft: CustomHoliday
+  #if !os(watchOS)
+  @State private var showingNotificationAlert = false
+  #endif
   private let isNew: Bool
   private let onSave: (CustomHoliday) -> Void
   private let onDelete: () -> Void
@@ -211,6 +236,37 @@ struct CustomHolidayEditor: View {
   private var footerText: String {
     Self.footerText(for: draft.day, language: displayLanguage)
   }
+
+  #if !os(watchOS)
+  private var reminderEnabled: Binding<Bool> {
+    Binding(
+      get: { draft.reminderMinutesBefore != nil },
+      set: { enabled in
+        guard enabled else {
+          draft.reminderMinutesBefore = nil
+          return
+        }
+        draft.reminderMinutesBefore = draft.reminderMinutesBefore ?? 0
+        let holidayID = draft.id
+        Task {
+          let authorized = await CustomHolidayReminderScheduler.requestAuthorization()
+          guard draft.id == holidayID, draft.reminderMinutesBefore != nil else { return }
+          if !authorized {
+            draft.reminderMinutesBefore = nil
+            showingNotificationAlert = true
+          }
+        }
+      }
+    )
+  }
+
+  private var reminderLeadTime: Binding<Int> {
+    Binding(
+      get: { draft.reminderMinutesBefore ?? 0 },
+      set: { draft.reminderMinutesBefore = $0 }
+    )
+  }
+  #endif
 
   /// The footer under the date pickers. The next date is written in
   /// Traditional Chinese for Chinese and in the current locale otherwise.
