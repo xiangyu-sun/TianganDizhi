@@ -7215,6 +7215,62 @@
         }
       }
     },
+    "當前時辰" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Shichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shichen actual"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前时辰"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當前時辰"
+          }
+        }
+      }
+    },
+    "待機畫面小尺寸組件，以大字顯示當前時辰及今日農曆日期" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A small StandBy widget with the current Shichen in large type and today's lunar date."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un widget pequeño para StandBy con el Shichen actual en grande y la fecha lunar de hoy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待机小组件，以大字显示当前时辰和今天的农历日期。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待機畫面小尺寸組件，以大字顯示當前時辰及今日農曆日期"
+          }
+        }
+      }
+    },
     "農曆新年倒數組件" : {
       "localizations" : {
         "en" : {

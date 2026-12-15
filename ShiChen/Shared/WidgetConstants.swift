@@ -31,5 +31,7 @@ enum WidgetConstants {
 
   static let calendarWidgetTitle: LocalizedStringKey = "月曆"
   static let calendarWidgetDescription: LocalizedStringKey = "顯示農曆月曆，含節氣、傳統節日、自訂節日與農曆日名的大尺寸組件"
+  static let standByWidgetTitle: LocalizedStringKey = "當前時辰"
+  static let standByWidgetDescription: LocalizedStringKey = "待機畫面小尺寸組件，以大字顯示當前時辰及今日農曆日期"
 
 }

@@ -159,6 +159,7 @@
 		9963214C2911B8F3000C4A2B /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 996321492911B8E4000C4A2B /* Shared.xcassets */; };
 		9968961D2DB550AE0082B667 /* Nongli.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9968961C2DB550AE0082B667 /* Nongli.swift */; };
 		9968961F2DB550D50082B667 /* HourlyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9968961E2DB550D50082B667 /* HourlyWidget.swift */; };
+		99689EBB30D0A87700FFFFFF /* StandByShichenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996B290230D0A87600FFFFFF /* StandByShichenWidget.swift */; };
 		9968B2C32F80019E005E242A /* DizhiRelationshipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9968B2C22F80019E005E242A /* DizhiRelationshipView.swift */; };
 		9968B2C42F80019E005E242A /* DizhiRelationshipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9968B2C22F80019E005E242A /* DizhiRelationshipView.swift */; };
 		9968B2C62F8001E1005E242A /* NayinListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9968B2C52F8001E1005E242A /* NayinListView.swift */; };
@@ -589,6 +590,7 @@
 		9968B3202F910000005E242A /* LuckWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuckWidget.swift; sourceTree = "<group>"; };
 		9968B3212F910000005E242A /* LuckRectangularWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuckRectangularWidgetView.swift; sourceTree = "<group>"; };
 		9968B3282F920000005E242A /* LuckMediumWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuckMediumWidgetView.swift; sourceTree = "<group>"; };
+		996B290230D0A87600FFFFFF /* StandByShichenWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandByShichenWidget.swift; sourceTree = "<group>"; };
 		996C53192B1FC68000AC832F /* BaguaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaguaView.swift; sourceTree = "<group>"; };
 		996C531B2B1FCFAD00AC832F /* GuaListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuaListView.swift; sourceTree = "<group>"; };
 		996D2C1529A3DB33008DC1A9 /* SunInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunInformationView.swift; sourceTree = "<group>"; };
@@ -822,6 +824,7 @@
 				9968B2D12F8062E2005E242A /* JieqiHealthWidget.swift */,
 				CA1E0000000000000000FEF1 /* CalendarWidget.swift */,
 				99A036472FB09A5D008764DA /* ChineseFestivalWidget.swift */,
+				996B290230D0A87600FFFFFF /* StandByShichenWidget.swift */,
 			);
 			path = ShiChen;
 			sourceTree = "<group>";
@@ -1619,6 +1622,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				99689EBB30D0A87700FFFFFF /* StandByShichenWidget.swift in Sources */,
 				997C68A52868A8E900B40D3F /* SimpleEntry.swift in Sources */,
 				994D37542864C05200A9C99E /* FullDateTitleView.swift in Sources */,
 				462A5F6B24FFE5F20032A125 /* ShiChen.swift in Sources */,

@@ -22,6 +22,7 @@ struct AllWidgets: WidgetBundle {
   @WidgetBundleBuilder
   var body: some Widget {
     ShiChen()
+    StandByShichenWidget()
     JieqiWidget()
     HourlyWidget()
     JieqiHealthWidget()
