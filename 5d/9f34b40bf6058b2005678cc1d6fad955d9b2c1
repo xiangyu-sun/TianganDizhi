@@ -1,0 +1,28 @@
+TianganDizhi/Watch/WatchMainView.swift
+  s_6980cf16ab5b0c::t_15496aa68bd315 56-59,64,66-67
+  s_8b090b8f872d35::t_b3eb26ac6ec475 60-63,65,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5d9f34b40bf6058b2005678cc1d6fad955d9b2c1",
+  "prompts": {},
+  "sessions": {
+    "s_6980cf16ab5b0c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a276aa-a11e-7020-b8fe-b41559865a76",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    },
+    "s_8b090b8f872d35": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27693-8a05-7663-9ea8-653ee67757a8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
