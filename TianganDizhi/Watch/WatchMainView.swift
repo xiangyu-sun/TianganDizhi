@@ -53,6 +53,19 @@ struct WatchMainView: View {
             .lineLimit(1)
             .minimumScaleFactor(0.7)
         }
+        HStack(spacing: 5) {
+          Text(shichen.dizhi.next.localizedHourName(in: displayLanguage.glyphLanguage))
+          Text(date.nextShichenTime, style: .relative)
+        }
+          .font(footnote)
+          .fontWeight(.medium)
+          .foregroundStyle(.secondary)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+          .padding(.horizontal, 4)
+          .accessibilityElement(children: .ignore)
+          .accessibilityLabel(date.nextShichenCountdown(language: displayLanguage))
+          .accessibilityAddTraits(.updatesFrequently)
       }
     }
   }
