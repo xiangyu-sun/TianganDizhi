@@ -1,0 +1,37 @@
+ShiChen/StandByShichenWidget.swift
+  s_591f785b8fbc96::t_bacd6255113687 15-20,56-58
+  s_591f785b8fbc96::t_af7d429d4a1a80 1-14,21-55,59-64
+TianganDizhi.xcodeproj/project.pbxproj
+  s_8b090b8f872d35::t_311e1a5f9cae4e 162,593
+  s_8b090b8f872d35::t_e5e77efbb1a7a4 827,1625
+ShiChen/Shared/WidgetConstants.swift
+  s_8b090b8f872d35::t_b3eb26ac6ec475 34-35
+ShiChen/AllWidgets.swift
+  s_8b090b8f872d35::t_b3eb26ac6ec475 25
+TianganDizhi/AppWidgetShared/Localizable.xcstrings
+  s_8b090b8f872d35::t_b3eb26ac6ec475 7218-7273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6d70cc7261a44fd017b2a03c1965d8858b665540",
+  "prompts": {},
+  "sessions": {
+    "s_591f785b8fbc96": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2769f-1715-7e23-8283-422551508349",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    },
+    "s_8b090b8f872d35": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27693-8a05-7663-9ea8-653ee67757a8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
