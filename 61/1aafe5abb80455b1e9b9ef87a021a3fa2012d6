@@ -1,0 +1,24 @@
+TianganDizhi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+  s_abb6dc2b8c7605::t_297388a72141af 36-37
+docs/dependencies.md
+  s_abb6dc2b8c7605::t_b416a3a92f13b6 7
+TianganDizhi.xcodeproj/project.pbxproj
+  s_abb6dc2b8c7605::t_77cce4f1a7d7a4 56,198,315,330,341,687,700,729,755,766,1253,1284,1346,1404,1427,1496,2904-2911,2949,2951,2973-2977,3033-3037,3046,3051
+  s_abb6dc2b8c7605::t_bc8067adcacbaa 3043-3045,3047-3050,3052
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "611aafe5abb80455b1e9b9ef87a021a3fa2012d6",
+  "prompts": {},
+  "sessions": {
+    "s_abb6dc2b8c7605": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27899-3592-79d1-8bbf-bef7270d05eb",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
