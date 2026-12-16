@@ -1,3 +1,5 @@
-- Tionghoa Tradisional: nama dan deskripsi widget tidak lagi bercampur dengan karakter Sederhana.
-- Permintaan izin lokasi widget kini diterjemahkan.
-- Kata-kata bahasa Inggris yang lebih jelas.
+- Pengingat untuk “Your Days”: notifikasi pada hari itu, satu jam sebelumnya, atau sehari sebelumnya.
+- Widget StandBy baru “Current Shichen”: Shichen saat ini dalam huruf besar beserta tanggal lunar hari ini saat iPhone Anda sedang diisi daya.
+- Kartu “Share as Image” kini mengikuti musim: kertas xuan, gunung berdakwat air, motif untuk setiap musim menurut istilah surya, bingkai emas, dan segel merah.
+- Apple Watch: layar Shichen menampilkan Shichen berikutnya dengan hitung mundur langsung.
+- Lebih lancar dan ringan: layar Shichen diperbarui setiap kuarter (ke), dan permintaan lokasi serta cuaca kini dibagikan.

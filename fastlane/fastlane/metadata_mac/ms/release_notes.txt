@@ -1,2 +1,3 @@
-- Cina Tradisional: nama dan penerangan widget tidak lagi bercampur dengan aksara Ringkas.
-- Perkataan bahasa Inggeris yang lebih jelas.
+- Peringatan untuk “Your Days”: terima pemberitahuan pada hari itu, sejam sebelum, atau sehari sebelum.
+- Kad “Share as Image” kini mengikut musim: kertas xuan, lukisan gunung berdakwat air, motif untuk setiap musim mengikut istilah solar, bingkai emas dan cop merah.
+- Lebih lancar dan ringan: skrin Shichen dikemas kini pada setiap suku (ke), dan permintaan lokasi serta cuaca dikongsi.

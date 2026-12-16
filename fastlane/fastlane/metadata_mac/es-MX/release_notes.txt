@@ -1,2 +1,3 @@
-- Chino tradicional: los nombres y descripciones de los widgets ya no mezclan caracteres simplificados.
-- Textos más claros en inglés y español.
+- Recordatorios para Tus días: recibe un aviso el mismo día, una hora antes o un día antes.
+- Las tarjetas de «Compartir como imagen» cambian con las estaciones: papel xuan, montañas a la tinta, un motivo para cada estación según los términos solares, marco dorado y sello rojo.
+- Más fluida y ligera: la pantalla del Shichen se actualiza en cada cuarto (ke) y las peticiones de ubicación y clima se comparten.

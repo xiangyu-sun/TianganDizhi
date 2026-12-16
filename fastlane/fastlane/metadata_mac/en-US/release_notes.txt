@@ -1,2 +1,3 @@
-- Traditional Chinese: widget names and descriptions no longer mix in Simplified characters.
-- Clearer English wording, such as "Good for" and "Avoid" in the almanac and Five Phases throughout.
+- Reminders for Your Days: get a notification on the day, an hour before, or a day before.
+- Share as Image cards now follow the seasons: xuan paper, ink-wash mountains, a motif for each season by the solar terms, a gold border and a red seal.
+- Smoother and lighter: the Shichen screen updates at each quarter (ke), and location and weather requests are shared.

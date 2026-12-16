@@ -1,3 +1,5 @@
-- Cina Tradisional: nama dan penerangan widget tidak lagi bercampur dengan aksara Ringkas.
-- Gesaan kebenaran lokasi widget kini diterjemahkan.
-- Perkataan bahasa Inggeris yang lebih jelas.
+- Peringatan untuk “Your Days”: terima pemberitahuan pada hari itu, sejam sebelum, atau sehari sebelum.
+- Widget StandBy baharu “Current Shichen”: Shichen semasa dalam taip besar serta tarikh lunar hari ini semasa iPhone anda dicas.
+- Kad “Share as Image” kini mengikut musim: kertas xuan, lukisan gunung berdakwat air, motif untuk setiap musim mengikut istilah solar, bingkai emas dan cop merah.
+- Apple Watch: skrin Shichen memaparkan Shichen seterusnya dengan kiraan detik langsung.
+- Lebih lancar dan ringan: skrin Shichen dikemas kini pada setiap suku (ke), dan permintaan lokasi serta cuaca dikongsi.

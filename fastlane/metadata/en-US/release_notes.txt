@@ -1,3 +1,5 @@
-- Traditional Chinese: widget names and descriptions no longer mix in Simplified characters.
-- The widget's location permission prompt is now translated.
-- Clearer English wording, such as "Good for" and "Avoid" in the almanac and Five Phases throughout.
+- Reminders for Your Days: get a notification on the day, an hour before, or a day before.
+- New "Current Shichen" StandBy widget: the current Shichen in large type with today's lunar date while your iPhone charges.
+- Share as Image cards now follow the seasons: xuan paper, ink-wash mountains, a motif for each season by the solar terms, a gold border and a red seal.
+- Apple Watch: the Shichen screen shows the next Shichen with a live countdown.
+- Smoother and lighter: the Shichen screen updates at each quarter (ke), and location and weather requests are shared.

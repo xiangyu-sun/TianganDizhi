@@ -1,3 +1,5 @@
-- Tiếng Trung Phồn thể: tên và mô tả tiện ích không còn lẫn chữ Giản thể.
-- Lời nhắc cấp quyền vị trí cho tiện ích nay đã được dịch.
-- Cách diễn đạt tiếng Anh rõ ràng hơn.
+- Nhắc nhở cho “Your Days”: nhận thông báo đúng ngày, trước một giờ hoặc trước một ngày.
+- Widget StandBy mới “Current Shichen”: hiển thị Shichen hiện tại bằng chữ lớn cùng ngày âm lịch hôm nay khi iPhone đang sạc.
+- Thẻ “Share as Image” nay theo mùa: giấy Tuyên Thành, núi vẽ bằng mực loang, hoa văn cho từng mùa theo tiết khí, viền vàng và con dấu đỏ.
+- Apple Watch: màn hình Shichen hiển thị Shichen tiếp theo với đếm ngược trực tiếp.
+- Mượt hơn và nhẹ hơn: màn hình Shichen cập nhật theo mỗi khắc (ke), và các yêu cầu vị trí và thời tiết được dùng chung.

@@ -1,2 +1,3 @@
-- Chinois traditionnel : les noms et descriptions des widgets ne mélangent plus de caractères simplifiés.
-- Formulations anglaises plus claires.
+- Rappels pour « Your Days » : une notification le jour même, une heure avant ou la veille.
+- Les cartes « Share as Image » suivent désormais les saisons : papier xuan, montagnes au lavis d'encre, un motif pour chaque saison selon les termes solaires, un cadre doré et un sceau rouge.
+- Plus fluide et plus léger : l'écran Shichen se met à jour à chaque quart (ke), et les demandes de localisation et de météo sont partagées.

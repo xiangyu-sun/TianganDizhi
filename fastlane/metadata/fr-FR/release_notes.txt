@@ -1,3 +1,5 @@
-- Chinois traditionnel : les noms et descriptions des widgets ne mélangent plus de caractères simplifiés.
-- La demande d'autorisation de localisation du widget est désormais traduite.
-- Formulations anglaises plus claires.
+- Rappels pour « Your Days » : une notification le jour même, une heure avant ou la veille.
+- Nouveau widget StandBy « Current Shichen » : le Shichen actuel en gros caractères, avec la date lunaire du jour, pendant la charge de votre iPhone.
+- Les cartes « Share as Image » suivent désormais les saisons : papier xuan, montagnes au lavis d'encre, un motif pour chaque saison selon les termes solaires, un cadre doré et un sceau rouge.
+- Apple Watch : l'écran Shichen affiche le Shichen suivant avec un compte à rebours en direct.
+- Plus fluide et plus léger : l'écran Shichen se met à jour à chaque quart (ke), et les demandes de localisation et de météo sont partagées.
