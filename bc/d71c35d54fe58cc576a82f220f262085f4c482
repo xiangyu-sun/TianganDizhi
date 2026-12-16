@@ -1,0 +1,19 @@
+TianganDizhi.xcodeproj/project.pbxproj
+  s_8b090b8f872d35::t_311e1a5f9cae4e 651
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bcd71c35d54fe58cc576a82f220f262085f4c482",
+  "prompts": {},
+  "sessions": {
+    "s_8b090b8f872d35": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27693-8a05-7663-9ea8-653ee67757a8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
