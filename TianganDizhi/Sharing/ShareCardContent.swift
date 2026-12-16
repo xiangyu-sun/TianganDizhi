@@ -30,6 +30,15 @@ enum ShareCard: Hashable, Sendable {
 
   /// The text that travels with the picture: the app's name and its App Store link,
   /// so a card posted to WeChat, 小紅書 or Instagram points back to the app.
+  /// The season the card's background is painted for.
+  var season: ShareCardSeason {
+    switch self {
+    case .today(let content): content.season
+    case .specialDay(let content): content.season
+    case .hexagram(let content): content.season
+    }
+  }
+
   var message: String {
     "TianganDizhi · 天干地支\n\(ShareCardLinks.appStore.absoluteString)"
   }
@@ -40,6 +49,46 @@ enum ShareCard: Hashable, Sendable {
 enum ShareCardLinks {
   /// The App Store page of the app.
   static let appStore = URL(string: "https://apps.apple.com/app/id1530596254")!
+}
+
+// MARK: - ShareCardSeason
+
+/// The season a card is painted for: its background tint and motif. Seasons follow
+/// the 節氣, so spring starts at 立春 (not the equinox), and the 春節 days get the
+/// red-and-gold New Year paper.
+enum ShareCardSeason: Hashable, Sendable, CaseIterable {
+  case spring
+  case summer
+  case autumn
+  case winter
+  /// 春節 and 元宵: the New Year paper.
+  case newYear
+
+  /// The season of the 節氣 period `jieqi` belongs to: 立春–驚蟄 is spring, and so on.
+  init(jieqi: Jieqi) {
+    // 立春 has raw value 21; shifting by 3 puts 立春, 立夏, 立秋, 立冬 at 0, 6, 12, 18.
+    switch ((jieqi.rawValue + 3) % 24) / 6 {
+    case 0: self = .spring
+    case 1: self = .summer
+    case 2: self = .autumn
+    default: self = .winter
+    }
+  }
+
+  /// The season of `date` in `timeZone`, with the New Year paper on 春節 and 元宵.
+  init(date: Date, timeZone: TimeZone) {
+    switch date.chineseFestival(timeZone: timeZone) {
+    case .springFestival, .lanternFestival:
+      self = .newYear
+    default:
+      self = date.jieqi(in: timeZone).map(ShareCardSeason.init(jieqi:)) ?? .winter
+    }
+  }
+
+  /// The season of a lunar month, 1 (正月) to 12: three months to a season.
+  init(lunarMonth: Int) {
+    self = [.spring, .summer, .autumn, .winter][((lunarMonth - 1) % 12 + 12) % 12 / 3]
+  }
 }
 
 // MARK: - Text helpers
@@ -94,6 +143,8 @@ struct TodayCardContent: Hashable, Sendable {
   /// "星象: 星宿" line.
   let mansion: String
   let almanac: Almanac?
+  /// The season the card's background is painted for.
+  let season: ShareCardSeason
 
   var previewTitle: String {
     String(localized: "今日天干地支", bundle: language.localizationBundle, comment: "Title of the share sheet's preview for the shareable card of today's 時辰")
@@ -154,7 +205,8 @@ struct TodayCardContent: Hashable, Sendable {
       mansion: String(
         localized: "星象：\(mansion.fourSymbol.localizedName(in: language))，星宿：\(mansion.shortName(in: language))",
         bundle: bundle),
-      almanac: almanac)
+      almanac: almanac,
+      season: ShareCardSeason(date: date, timeZone: .solarTerm))
   }
 }
 
@@ -185,6 +237,8 @@ struct SpecialDayCardContent: Hashable, Sendable {
   let pentad: String?
   /// For a 節氣 card: the name of the term's artwork in the asset catalog.
   let artworkName: String?
+  /// The season the card's background is painted for.
+  let season: ShareCardSeason
 
   /// A day from ``SpecialDayCatalog``, `daysUntil` days away.
   static func make(day: SpecialDay, daysUntil: Int, language: DisplayLanguage, timeZone: TimeZone = .solarTerm) -> SpecialDayCardContent {
@@ -205,7 +259,8 @@ struct SpecialDayCardContent: Hashable, Sendable {
       chineseOnlyNote: kind == .jieqi && SpecialDayCatalog.solarTermNotesNeedCaption(in: language)
         ? String(localized: "以下內容僅提供中文", bundle: language.localizationBundle) : nil,
       pentad: term?.qishierHou.converted(to: language),
-      artworkName: term?.imageName)
+      artworkName: term?.imageName,
+      season: ShareCardSeason(date: day.date, timeZone: timeZone))
   }
 
   /// A solar term, from the 節氣 list. `daysUntil` is 0 for the term that is current.
@@ -225,7 +280,8 @@ struct SpecialDayCardContent: Hashable, Sendable {
       detail: language.isChinese ? jieqi.healthTip.converted(to: language) : (spanishDetail ?? jieqi.healthTip),
       chineseOnlyNote: chineseOnly ? String(localized: "以下內容僅提供中文", bundle: bundle) : nil,
       pentad: jieqi.qishierHou.converted(to: language),
-      artworkName: jieqi.imageName)
+      artworkName: jieqi.imageName,
+      season: ShareCardSeason(jieqi: jieqi))
   }
 }
 
@@ -258,6 +314,9 @@ struct HexagramCardContent: Hashable, Sendable {
   let monthText: String
   /// "陰曆十二辟卦" / "Sovereign Hexagrams by Lunar Month".
   let caption: String
+  /// The season the card's background is painted for: the season of the hexagram's
+  /// month (泰, 大壯, 夬 rule spring).
+  let season: ShareCardSeason
 
   /// The 辟卦 for `date`.
   ///
@@ -304,7 +363,16 @@ struct HexagramCardContent: Hashable, Sendable {
       number: number,
       numberText: String(localized: "第\(number)卦", bundle: language.localizationBundle, comment: "A hexagram's place in the King Wen sequence; %lld is 1 to 64"),
       monthText: monthText,
-      caption: caption)
+      caption: caption,
+      season: season(of: hexagram))
+  }
+
+  /// The twelve 辟卦 start at 泰 for 正月; any other hexagram gets winter's quiet paper.
+  private static func season(of hexagram: Hexagram) -> ShareCardSeason {
+    guard let index = ShierPiguas.firstIndex(where: { $0.chineseCharacter == hexagram.chineseCharacter }) else {
+      return .winter
+    }
+    return ShareCardSeason(lunarMonth: index + 1)
   }
 
   /// The six lines of one of the twelve 辟卦, bottom to top: they are the sun's

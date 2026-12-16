@@ -8,6 +8,12 @@
 - **Custom holiday reminders** — choose a local notification on the day, one hour before,
   or one day before. Up to four upcoming yearly occurrences are queued, and reminders follow
   the calendar's local / 東八區 setting.
+- **StandBy 時辰 widget** — a small widget built for StandBy on a charging iPhone.
+- **Seasonal share cards** — shared pictures now sit on 宣紙 with paper grain and fibres,
+  ink-wash mountains and a motif for the season by the 節氣 (willow, lotus, moon and geese,
+  plum blossom; red-and-gold paper for 春節 and 元宵), inside a gold 回紋 frame with a
+  朱印 seal. The motif fades behind text so cards stay easy to read.
+- Apple Watch: the 時辰 screen shows the next 時辰 and a live countdown to it.
 
 ### Performance and Fixes
 - The 時辰 screen updates at 刻 boundaries instead of every minute.

@@ -60,6 +60,45 @@ import Testing
     }
   }
 
+  @Test(arguments: [(2026, 4, 20), (2026, 7, 20), (2026, 10, 10), (2026, 12, 15), (2027, 2, 6)])
+  func todayCardRendersInEverySeason(_ day: (Int, Int, Int)) throws {
+    let date = try localNoon(day.0, day.1, day.2)
+    let card = ShareCard.today(.make(date: date, language: .zhHant))
+    try assertRenders(card, named: "season-\(card.season)-\(day.0)-\(day.1)-\(day.2)")
+  }
+
+  // MARK: Seasons
+
+  @Test func seasonsStartAtTheFourLi() {
+    #expect(ShareCardSeason(jieqi: .startOfSpring) == .spring)
+    #expect(ShareCardSeason(jieqi: .awakeningOfInsects) == .spring)
+    #expect(ShareCardSeason(jieqi: .grainRain) == .spring)
+    #expect(ShareCardSeason(jieqi: .startOfSummer) == .summer)
+    #expect(ShareCardSeason(jieqi: .majorHeat) == .summer)
+    #expect(ShareCardSeason(jieqi: .startOfAutumn) == .autumn)
+    #expect(ShareCardSeason(jieqi: .frostDescent) == .autumn)
+    #expect(ShareCardSeason(jieqi: .startOfWinter) == .winter)
+    #expect(ShareCardSeason(jieqi: .majorCold) == .winter)
+  }
+
+  @Test func springFestivalGetsTheNewYearPaper() throws {
+    let date = try chinaNoon(2027, 2, 6)
+    #expect(ShareCardSeason(date: date, timeZone: .chinaStandardTime) == .newYear)
+    let card = try specialDayCard(on: date, language: .zhHant, kind: .festival)
+    #expect(card.season == .newYear)
+  }
+
+  @Test func hexagramSeasonFollowsItsMonth() {
+    #expect(ShareCardSeason(lunarMonth: 1) == .spring)
+    #expect(ShareCardSeason(lunarMonth: 6) == .summer)
+    #expect(ShareCardSeason(lunarMonth: 9) == .autumn)
+    #expect(ShareCardSeason(lunarMonth: 12) == .winter)
+    let tai = HexagramCardContent.make(hexagram: ShierPiguas[0], monthText: "", caption: "", language: .zhHant)
+    #expect(tai.season == .spring)
+    let kun = HexagramCardContent.make(hexagram: ShierPiguas[9], monthText: "", caption: "", language: .zhHant)
+    #expect(kun.season == .winter)
+  }
+
   @Test func renderedImageIs1080By1350() throws {
     let date = try localNoon(2026, 12, 7)
     let image = try #require(ShareCardRenderer.cgImage(for: .today(.make(date: date, language: .zhHant))))
