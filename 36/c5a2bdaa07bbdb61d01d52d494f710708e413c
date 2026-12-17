@@ -1,0 +1,24 @@
+TianganDizhiTests/JieqiYearTests.swift
+  s_b09fe387594ee4::t_2e59894c381560 1-130
+TianganDizhi/Tabs/Knowledge/Jieqi/JieqiYear.swift
+  s_b09fe387594ee4::t_1fc1a96a19aab1 73
+  s_b09fe387594ee4::t_9c4f507151be63 1-72,74-165
+TianganDizhi.xcodeproj/project.pbxproj
+  s_b09fe387594ee4::t_b4af2b768433e3 377-379,669-670,806,928,1240-1247,1711,1800,1849
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "36c5a2bdaa07bbdb61d01d52d494f710708e413c",
+  "prompts": {},
+  "sessions": {
+    "s_b09fe387594ee4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5568d29-484d-4d79-814e-20b79008f32f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
