@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### New Feature
+- **二十四節氣 gallery** — the solar terms are now a gallery of their illustrations grouped by
+  season, starting at 立春, with a switch back to the list. Each term has its own page: start
+  day (in the 東八區 setting), 節/氣, 月建, 黃經, the three 候 with the current one marked,
+  the health tip and seasonal foods. Swipe through all 24 terms; on the Mac use the arrow keys.
+- Tapping a 節氣 widget or the Mac menu bar's 節氣 line opens that term's page.
+
 ## [2.86.0]
 
 ### New Feature
