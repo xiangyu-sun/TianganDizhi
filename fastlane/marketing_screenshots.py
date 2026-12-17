@@ -50,6 +50,8 @@ Capturing (what makes the shots look right)
     group.uriphium.tiangandizhi) set analyticsEnabled NO with simctl spawn defaults write.
   * Navigation: simctl cannot tap. The Oct 2026 and Nov 2026 captures drove a throwaway
     copy of the project (an XCUITest for iPhone and iPad, launch variables for the watch).
+    From 2.87.0 that XCUITest is kept in fastlane/screenshot_capture/ (copy it over
+    ScreenTests.swift in the throwaway copy); plan: docs/screenshot-plan-2.87.0.md.
   * Skip screens that cut Spanish or show Chinese prose (as of 2.83.0): month grid, week
     strip, calendar widget; custom holidays (category reads 自訂); seasonal health and
     almanac widgets, Twelve Gods; on the watch, long navigation titles and Five Notes.
@@ -95,13 +97,18 @@ OUT = HERE / "screenshots_marketing"
 
 # Store locale -> capture set (and caption language). es-MX reuses the es-ES set.
 LOCALES = {
+    "en-US": "en",
+    "zh-Hant": "zh-Hant",
+    "zh-Hans": "zh-Hans",
     "es-ES": "es-ES",
     "es-MX": "es-ES",
 }
 
 # Shot order is the order on the store page: hook, then depth. Captions lead with the
 # benefit, in about five words, and "\n" fixes the line break.
-SHOTS = ["clock", "widgets", "bazi", "festivals", "gua", "elements"]
+# 2.87.0 (docs/screenshot-plan-2.87.0.md): sharing moves up to slot 2, the 節氣 gallery
+# and term page replace the reference charts ("elements" is now only in the Duo set).
+SHOTS = ["clock", "share", "widgets", "jieqi_gallery", "jieqi_page", "festivals", "bazi", "gua"]
 CAPTIONS = {
     "es-ES": {
         "clock": "La hora china,\nde un vistazo",
@@ -110,6 +117,9 @@ CAPTIONS = {
         "festivals": "No te pierdas\nninguna fiesta",
         "gua": "Sigue el I Ching\nmes a mes",
         "elements": "Entiende los\nCinco Elementos",
+        "share": "Comparte el día\nen una tarjeta",
+        "jieqi_gallery": "Los 24 términos\nsolares, ilustrados",
+        "jieqi_page": "72 pentadas,\ntérmino a término",
     },
     # The en and zh wording follows the 2.83 store screenshots.
     "en": {
@@ -119,6 +129,9 @@ CAPTIONS = {
         "bazi": "Four Pillars\nin seconds",
         "gua": "The twelve\nsovereign hexagrams",
         "elements": "The Five Elements\nin one chart",
+        "share": "Share the day\nas a picture card",
+        "jieqi_gallery": "24 solar terms,\npainted by season",
+        "jieqi_page": "72 pentads,\nterm by term",
     },
     "zh-Hant": {
         "clock": "十二時辰",
@@ -127,6 +140,10 @@ CAPTIONS = {
         "bazi": "四柱八字",
         "gua": "十二辟卦",
         "elements": "五行相生相克",
+        # Two-line captions for the 2.87.0 iPhone/iPad sets (as on the 2.83 store page).
+        "share": "今日宜忌\n分享成一張圖",
+        "jieqi_gallery": "二十四節氣\n一節一幅畫",
+        "jieqi_page": "七十二候\n順應四季養生",
     },
     "zh-Hans": {
         "clock": "十二时辰",
@@ -135,8 +152,35 @@ CAPTIONS = {
         "bazi": "四柱八字",
         "gua": "十二辟卦",
         "elements": "五行相生相克",
+        "share": "今日宜忌\n分享成一张图",
+        "jieqi_gallery": "二十四节气\n一节一幅画",
+        "jieqi_page": "七十二候\n顺应四季养生",
     },
 }
+
+# iPhone/iPad captions that differ from the Duo ones above: Chinese gets the two-line,
+# benefit-led wording of the 2.83 store page (the Duo set keeps its one-line captions).
+IPHONE_IPAD_CAPTIONS = {
+    "zh-Hant": {
+        "clock": "十二時辰\n此刻一目了然",
+        "widgets": "時辰節氣\n主畫面一眼可見",
+        "festivals": "節日、節氣、生日\n一起倒數",
+        "bazi": "四柱八字\n五行一目了然",
+        "gua": "十二辟卦\n易經配月令",
+    },
+    "zh-Hans": {
+        "clock": "十二时辰\n此刻一目了然",
+        "widgets": "时辰节气\n主屏幕一眼可见",
+        "festivals": "节日、节气、生日\n一起倒数",
+        "bazi": "四柱八字\n五行一目了然",
+        "gua": "十二辟卦\n易经配月令",
+    },
+}
+
+
+def caption(source: str, name: str) -> str:
+    """The iPhone/iPad caption for a shot."""
+    return IPHONE_IPAD_CAPTIONS.get(source, {}).get(name) or CAPTIONS[source][name]
 
 # iPhone Duo (--duo). App Store Connect has a separate slot for it that fastlane deliver
 # can't upload, so these go to their own folder, which no deliver lane reads.
@@ -274,7 +318,12 @@ def build(locale: str) -> tuple[list[Path], list[str]]:
             capture = Image.open(path).convert("RGB")
             if capture.size != size:
                 sys.exit(f"{path}: {capture.size}, expected {size} for {display_type}")
-            image = capture if font_size is None else compose(capture, CAPTIONS[source][name], font_size)
+            if font_size is None:
+                image = capture
+            else:
+                # PingFang for Chinese (SF has no CJK glyphs); draw_band shrinks to fit.
+                size_for_caption = round(font_size * 1.2) if source in PINGFANG_SEMIBOLD else font_size
+                image = compose(capture, caption(source, name), size_for_caption, source)
             target = out_dir / f"{index}_{display_type}_{index}.png"
             image.save(target, optimize=True)
             written.append(target)

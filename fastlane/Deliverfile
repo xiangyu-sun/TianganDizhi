@@ -7,7 +7,7 @@ app_version "2.87.0"
 
 # modify the following parameter for different purpose
 skip_app_version_update true
-skip_screenshots false
+skip_screenshots true
 skip_binary_upload false
 skip_metadata false
 overwrite_screenshots false
