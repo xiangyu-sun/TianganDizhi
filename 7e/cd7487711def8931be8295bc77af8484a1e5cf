@@ -1,0 +1,23 @@
+ShiChen/JieqiWidget.swift
+  s_b09fe387594ee4::t_4012216d70f4e5 91
+TianganDizhi/MenuBarContentView.swift
+  s_b09fe387594ee4::t_4012216d70f4e5 131-143
+ShiChen/JieqiHealthWidget.swift
+  s_b09fe387594ee4::t_4012216d70f4e5 62,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7ecd7487711def8931be8295bc77af8484a1e5cf",
+  "prompts": {},
+  "sessions": {
+    "s_b09fe387594ee4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5568d29-484d-4d79-814e-20b79008f32f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
