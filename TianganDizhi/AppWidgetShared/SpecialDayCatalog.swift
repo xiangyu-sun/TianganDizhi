@@ -205,12 +205,13 @@ extension Int {
   }
 
   /// ``daysUntilText`` in `language`. Chinese spells the count out; other
-  /// languages pass the `Int` to a plural-aware format ("In 15 days").
+  /// languages pass the `Int` to a plural-aware format ("In 15 days"), picking
+  /// the plural rule from `language` rather than the device locale.
   func daysUntilText(language: DisplayLanguage) -> String {
     let bundle = language.localizationBundle
     guard self > 0 else { return String(localized: "今日", bundle: bundle) }
     guard language.isChinese else {
-      return String(localized: "\(self)日後", bundle: bundle, comment: "Days until an event outside Chinese; %lld is the count. Needs plural variants.")
+      return String(localized: "\(self)日後", bundle: bundle, locale: Locale(identifier: language.identifier), comment: "Days until an event outside Chinese; %lld is the count. Needs plural variants.")
     }
     let spelled = Date.jieqiCountdownFormatter.string(from: NSNumber(value: self)) ?? "\(self)"
     return String(localized: "\(spelled)日後", bundle: bundle, comment: "Days until an event; %@ is the count spelled out (十五)")

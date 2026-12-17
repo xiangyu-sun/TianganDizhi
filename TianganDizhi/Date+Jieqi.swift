@@ -85,7 +85,7 @@ extension Date {
           let daysString = Self.jieqiCountdownFormatter.string(from: NSNumber(value: days)) ?? "\(days)"
           return String(localized: "\(daysString)日後\(name)", bundle: bundle, comment: "Countdown to the next solar term; %1$@ is the day count spelled out (十五), %2$@ the term with its 節/氣 suffix")
         }
-        return String(localized: "\(days)日後\(name)", bundle: bundle, comment: "Countdown to the next solar term outside Chinese; %1$lld is the day count, %2$@ the term name. Needs plural variants.")
+        return String(localized: "\(days)日後\(name)", bundle: bundle, locale: Locale(identifier: language.identifier), comment: "Countdown to the next solar term outside Chinese; %1$lld is the day count, %2$@ the term name. Needs plural variants.")
       }
     }
 
