@@ -1,0 +1,24 @@
+docs/jieqi-explorer.md
+  s_b09fe387594ee4::t_95d078cc2d8333 258-263,281,298-301
+  s_b09fe387594ee4::t_d768b3fe3d9220 79-80
+  s_b09fe387594ee4::t_ae791ec25506a7 1-2,4-78,81-184
+  s_b09fe387594ee4::t_6aa4e636f2d5f1 310-337
+  s_b09fe387594ee4::t_a4a648ccda57e5 3,185-257,264-280,282-297,302-309
+  s_b09fe387594ee4::t_8b918e91180c37 338-354
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb0e4b988565419b129552f67476d68688fbb6a0",
+  "prompts": {},
+  "sessions": {
+    "s_b09fe387594ee4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5568d29-484d-4d79-814e-20b79008f32f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
