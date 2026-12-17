@@ -1,5 +1,3 @@
-- Reminders for Your Days: get a notification on the day, an hour before, or a day before.
-- New "Current Shichen" StandBy widget: the current Shichen in large type with today's lunar date while your iPhone charges.
-- Share as Image cards now follow the seasons: xuan paper, ink-wash mountains, a motif for each season by the solar terms, a gold border and a red seal.
-- Apple Watch: the Shichen screen shows the next Shichen with a live countdown.
-- Smoother and lighter: the Shichen screen updates at each quarter (ke), and location and weather requests are shared.
+- 24 Solar Terms Gallery: the solar term illustrations grouped by season, with a page for each term: start day, health tip and seasonal foods. Swipe through all 24. Tapping a Solar Terms widget opens that term's page.
+- On the Shichen screen, tap today's Day Officer or the solar term line to see its picture.
+- Share as Image: pick a Today, Day Officer or Solar Terms card before you share.

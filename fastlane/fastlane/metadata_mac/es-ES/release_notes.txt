@@ -1,3 +1,3 @@
-- Recordatorios para Tus días: recibe un aviso el mismo día, una hora antes o un día antes.
-- Las tarjetas de «Compartir como imagen» cambian con las estaciones: papel xuan, montañas a la tinta, un motivo para cada estación según los términos solares, marco dorado y sello rojo.
-- Más fluida y ligera: la pantalla del Shichen se actualiza en cada cuarto (ke) y las peticiones de ubicación y tiempo se comparten.
+- Galería de los 24 Términos Solares: las ilustraciones agrupadas por estación, con una página para cada término: día de inicio, consejo de salud y alimentos de temporada. Desliza para recorrer los 24. Usa las flechas del teclado para moverte entre términos; la línea del término solar de la barra de menús y el widget de términos solares abren la página de ese término.
+- En la pantalla del Shichen, haz clic en el «Dios del día» o la línea del término solar para ver su imagen.
+- Compartir como imagen: elige la tarjeta «Hoy», «Dios del día» o «Términos» antes de compartir.

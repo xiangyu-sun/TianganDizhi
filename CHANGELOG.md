@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [2.87.0]
 
 ### New Feature
 - **二十四節氣 gallery** — the solar terms are now a gallery of their illustrations grouped by
@@ -8,6 +8,13 @@
   day (in the 東八區 setting), 節/氣, 月建, 黃經, the three 候 with the current one marked,
   the health tip and seasonal foods. Swipe through all 24 terms; on the Mac use the arrow keys.
 - Tapping a 節氣 widget or the Mac menu bar's 節氣 line opens that term's page.
+
+### Sharing
+- The 時辰 screen's share sheet has a style picker: choose the 今日, 建除 or 節氣 card and
+  see it as it will be posted. The 建除 card carries the day's god with its art, meaning
+  and 宜忌.
+- Tapping the day's 建除 god or the 節氣 line on the 時辰 screen opens its picture, with a
+  share button and a link to the full list.
 
 ## [2.86.0]
 

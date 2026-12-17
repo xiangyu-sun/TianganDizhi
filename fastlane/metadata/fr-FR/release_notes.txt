@@ -1,5 +1,3 @@
-- Rappels pour « Your Days » : une notification le jour même, une heure avant ou la veille.
-- Nouveau widget StandBy « Current Shichen » : le Shichen actuel en gros caractères, avec la date lunaire du jour, pendant la charge de votre iPhone.
-- Les cartes « Share as Image » suivent désormais les saisons : papier xuan, montagnes au lavis d'encre, un motif pour chaque saison selon les termes solaires, un cadre doré et un sceau rouge.
-- Apple Watch : l'écran Shichen affiche le Shichen suivant avec un compte à rebours en direct.
-- Plus fluide et plus léger : l'écran Shichen se met à jour à chaque quart (ke), et les demandes de localisation et de météo sont partagées.
+- Galerie « 24 Solar Terms » : les illustrations des termes solaires regroupées par saison, avec une page par terme : jour de début, conseil santé et aliments de saison. Faites défiler les 24. Toucher un widget de termes solaires ouvre la page du terme.
+- Sur l'écran Shichen, touchez le « Day Officer » du jour ou la ligne du terme solaire pour voir son illustration.
+- « Share as Image » : choisissez une carte « Today », « Day Officer » ou « Solar Terms » avant de partager.

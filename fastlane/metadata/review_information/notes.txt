@@ -7,10 +7,9 @@ LANGUAGES
 The app is available in English, Spanish, and Traditional and Simplified Chinese. It follows the device language. To choose one in the app, open the Settings tab, then Language, pick a language (for example "Español"), and reopen the app. Users upgrading from an older version who used the app in Traditional Chinese stay in Chinese until they choose another language there. Chinese characters on the dials, and some classical texts such as solar-term health tips and almanac guidance, are shown in Chinese by design.
 
 NEW IN THIS VERSION
-- Reminders for your own days: Stems & Branches tab > Festival Calendar > "Manage Your Days" > "Add a Day" (or tap an existing day), then turn on "Remind me" and choose a "Reminder time" (on the day, one hour before, or one day before). The app asks for notification permission only when you turn a reminder on; if you decline, the day is still saved, just without a notification.
-- Share cards: the picture made by the share buttons below now has a seasonal paper background.
-- StandBy widget: add the small "Current Shichen" widget from the Home Screen widget gallery (search "TianganDizhi"); it is designed for StandBy while the iPhone charges on its side.
-- Apple Watch: the double-hour screen now shows the next double hour and a live countdown to it.
+- 24 Solar Terms gallery: Stems & Branches tab > "24 Solar Terms" now shows the 24 term illustrations grouped by season, with a switch back to the list. Open one for that term's page (start day, health tip, seasonal foods) and swipe left or right to move between terms. Tapping a Solar Terms widget opens that term's page.
+- Main double-hour screen: tap the day's Day Officer (shown after the lunar date) or the solar-term line to see its picture, with a share button.
+- Share as an image: the share button on the main screen now opens a picker with Today, Day Officer and Solar Terms cards.
 
 SHARE AS AN IMAGE
 Share buttons (square-and-arrow icon) create a picture card and open the system share sheet: on the main double-hour screen next to the solar-term/festival line; in the festival calendar (toolbar and each row) and the solar-term list (toolbar); and on the two monthly sovereign-hexagram screens (toolbar). The Settings tab also has "Rate on the App Store" and "Share This App". The app may show Apple's standard rating prompt after several launches; it never appears on first launch.
