@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_b09fe387594ee4::t_5e4065e418257f 5-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cb9ff205e4b0f683cf1b0a63f339074c9208d915",
+  "prompts": {},
+  "sessions": {
+    "s_b09fe387594ee4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5568d29-484d-4d79-814e-20b79008f32f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
