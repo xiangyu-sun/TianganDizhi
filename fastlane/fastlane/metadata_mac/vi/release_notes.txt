@@ -1,3 +1,0 @@
-- Thư viện “24 Solar Terms”: tranh minh họa các tiết khí xếp theo mùa, mỗi tiết khí có một trang riêng với ngày bắt đầu, mẹo sức khỏe và món ăn theo mùa. Vuốt để xem cả 24 tiết khí. Dùng phím mũi tên để chuyển giữa các tiết khí; dòng tiết khí trên thanh menu và widget tiết khí sẽ mở trang của tiết khí đó.
-- Trên màn hình Shichen, nhấp vào “Day Officer” của hôm nay hoặc dòng tiết khí để xem hình.
-- “Share as Image”: chọn thẻ “Today”, “Day Officer” hoặc “Solar Terms” trước khi chia sẻ.

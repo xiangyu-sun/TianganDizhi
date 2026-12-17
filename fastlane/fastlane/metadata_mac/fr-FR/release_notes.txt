@@ -1,3 +1,0 @@
-- Galerie « 24 Solar Terms » : les illustrations des termes solaires regroupées par saison, avec une page par terme : jour de début, conseil santé et aliments de saison. Faites défiler les 24. Utilisez les flèches du clavier pour passer d'un terme à l'autre ; la ligne du terme solaire dans la barre des menus et le widget de termes solaires ouvrent la page du terme.
-- Sur l'écran Shichen, cliquez sur le « Day Officer » du jour ou la ligne du terme solaire pour voir son illustration.
-- « Share as Image » : choisissez une carte « Today », « Day Officer » ou « Solar Terms » avant de partager.

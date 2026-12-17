@@ -1,3 +1,0 @@
-- Galeri “24 Solar Terms”: ilustrasi istilah surya dikelompokkan per musim, dengan satu halaman untuk setiap istilah: hari mulai, tips kesehatan, dan makanan musiman. Geser untuk menjelajahi ke-24 istilah. Gunakan tombol panah untuk berpindah antar istilah; baris istilah surya di bilah menu dan widget istilah surya membuka halaman istilah tersebut.
-- Di layar Shichen, klik “Day Officer” hari ini atau baris istilah surya untuk melihat gambarnya.
-- “Share as Image”: pilih kartu “Today”, “Day Officer”, atau “Solar Terms” sebelum membagikan.
