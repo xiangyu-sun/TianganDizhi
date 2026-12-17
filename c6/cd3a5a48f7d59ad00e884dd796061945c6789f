@@ -1,0 +1,21 @@
+TianganDizhi/AppWidgetShared/SpecialDayCatalog.swift
+  s_b09fe387594ee4::t_c639b8926d0868 208-209,214
+TianganDizhi/Date+Jieqi.swift
+  s_b09fe387594ee4::t_c639b8926d0868 88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c6cd3a5a48f7d59ad00e884dd796061945c6789f",
+  "prompts": {},
+  "sessions": {
+    "s_b09fe387594ee4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5568d29-484d-4d79-814e-20b79008f32f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
