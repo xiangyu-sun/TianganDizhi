@@ -1,0 +1,64 @@
+TianganDizhi/AppWidgetShared/Localizable.xcstrings
+  s_b09fe387594ee4::t_4601fb956e0060 5980-6356
+TianganDizhi/Tabs/Knowledge/JieqiListView.swift
+  s_b09fe387594ee4::t_d8681fb824ee28 12-21,24-25,27,29-31,34-66,74-81,85-86,97,109-111
+TianganDizhi/Tabs/Knowledge/Jieqi/JieqiPage.swift
+  s_b09fe387594ee4::t_a53cc17a35235a 69
+  s_b09fe387594ee4::t_ac589947372c37 1-68,70-208
+TianganDizhi/Tabs/Knowledge/KnowledgeView.swift
+  s_b09fe387594ee4::t_38b769e50fdd2d 86-87,103,108-109,111-114
+TianganDizhi/Navigation/AppRouter.swift
+  s_b09fe387594ee4::t_5743e1e9113974 9
+  s_b09fe387594ee4::t_46989e030093a1 31-42,60-68
+  s_8102375ba18cbd::t_276a39b16c78b8 69
+TianganDizhi/Tabs/Knowledge/JieqiCell.swift
+  s_b09fe387594ee4::t_5cfc5ac13388d7 22-23,55-56,58-60,62,73,75,77,90-94
+  s_b09fe387594ee4::t_cb047f0ad9ca02 95
+TianganDizhi/AppWidgetShared/WidgetDeepLink.swift
+  s_b09fe387594ee4::t_cfd9fff398b0bd 9,47-49,53,57-60,64-67,77-78,86,96,103-106
+TianganDizhi/AppWidgetShared/Constants.swift
+  s_b09fe387594ee4::t_21058eec3f9260 33-34
+TianganDizhi/Navigation/NavigationModels.swift
+  s_b09fe387594ee4::t_6f047edfa9d23f 25-26
+TianganDizhi.xcodeproj/project.pbxproj
+  s_b09fe387594ee4::t_b4af2b768433e3 379-385,677-681,819,942,1262-1272,1737
+  s_b09fe387594ee4::t_8aa66782dabae5 1738-1740,1830,1880-1881
+TRANSLATION.md
+  s_b09fe387594ee4::t_f7c137a8074cab 30-32
+TianganDizhi/Tabs/Knowledge/Jieqi/JieqiPager.swift
+  s_b09fe387594ee4::t_0887c99fafb115 1-187
+TianganDizhiTests/AppRouterTests.swift
+  s_b09fe387594ee4::t_9bd71a8e8eeb45 4
+  s_b09fe387594ee4::t_317f5c862b1fc3 1-2,31-114,116
+TianganDizhi/AppWidgetShared/Jieqi+Image.swift
+  s_b09fe387594ee4::t_cfd9fff398b0bd 52-60
+TianganDizhi/TianganDizhiApp.swift
+  s_b09fe387594ee4::t_cfd9fff398b0bd 66
+TianganDizhi/Tabs/Knowledge/Jieqi/JieqiGalleryView.swift
+  s_b09fe387594ee4::t_754d04a2fa284c 1-21,29-30,38,41-46,49-70,73-187
+  s_b09fe387594ee4::t_cbf65d73a7e4ba 22-28,31-37,39-40,47-48,71-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "146e944191091d9c665e4fb35ec576d2fe86c02b",
+  "prompts": {},
+  "sessions": {
+    "s_8102375ba18cbd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb4b9464-00bf-4448-8f8b-ea0014147748",
+        "model": "unknown"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    },
+    "s_b09fe387594ee4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5568d29-484d-4d79-814e-20b79008f32f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
