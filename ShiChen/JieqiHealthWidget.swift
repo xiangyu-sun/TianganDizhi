@@ -59,8 +59,9 @@ struct JieqiHealthWidget: Widget {
       intent: JieqiHealthConfigurationIntent.self,
       provider: JieqiHealthTimelineProvider())
     { entry in
+      // The term the card shows, so the tap opens its page.
       JieqiHealthMediumView(date: entry.date)
-        .widgetDeepLink(kind: kind)
+        .widgetDeepLink(kind: kind, term: entry.date.displayedJieqi?.jieqi ?? entry.date.jieqiDayAligned)
     }
     .configurationDisplayName(WidgetConstants.jieqiHealthWidgetTitle)
     .description(WidgetConstants.jieqiHealthWidgetDescription)

@@ -88,7 +88,7 @@ struct JieqiWidget: Widget {
           EmptyView()
         }
       }
-      .widgetDeepLink(kind: kind)
+      .widgetDeepLink(kind: kind, term: jieqi)
     }
     .configurationDisplayName(WidgetConstants.jieqiWidgetTitle)
     .description(WidgetConstants.jieqiWidgetDescription)

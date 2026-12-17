@@ -128,9 +128,19 @@ struct MenuBarContentView: View {
       HStack {
         Image(systemName: "calendar")
           .foregroundStyle(Color.accentColor)
-        Text(date.jieQiDisplayText(language: displayLanguage))
-          .font(.subheadline)
-          .lineLimit(2)
+        // A tap opens the term's page in the main window.
+        Button {
+          if let term = date.displayedJieqi?.jieqi {
+            router.pendingKnowledgeRoutes = [.jieqiList, .jieqiDetail(term)]
+            router.selectedTab = .knowledge
+            openMainWindow()
+          }
+        } label: {
+          Text(date.jieQiDisplayText(language: displayLanguage))
+            .font(.subheadline)
+            .lineLimit(2)
+        }
+        .buttonStyle(.plain)
       }
 
       if displayMoonPhase, let moonphase = date.chineseDay()?.moonPhase {
