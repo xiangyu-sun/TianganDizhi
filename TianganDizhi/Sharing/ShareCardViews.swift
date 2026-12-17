@@ -53,6 +53,7 @@ struct ShareCardView: View {
       case .today(let content): TodayCardView(content: content)
       case .specialDay(let content): SpecialDayCardView(content: content)
       case .hexagram(let content): HexagramCardView(content: content)
+      case .twelveGod(let content): TwelveGodCardView(content: content)
       }
     }
     .environment(\.shareCardSeason, card.season)
@@ -68,6 +69,7 @@ private extension ShareCard {
     case .today(let content): content.language
     case .specialDay(let content): content.language
     case .hexagram(let content): content.language
+    case .twelveGod(let content): content.language
     }
   }
 }
@@ -679,8 +681,8 @@ struct TodayCardView: View {
 
         if let almanac = content.almanac {
           VStack(alignment: .leading, spacing: 10) {
-            almanacRow(label: almanac.doLabel, text: almanac.doText, color: ShareCardPalette.jade)
-            almanacRow(label: almanac.dontLabel, text: almanac.dontText, color: ShareCardPalette.cinnabar)
+            AlmanacRow(label: almanac.doLabel, text: almanac.doText, color: ShareCardPalette.jade, isChinese: content.language.isChinese)
+            AlmanacRow(label: almanac.dontLabel, text: almanac.dontText, color: ShareCardPalette.cinnabar, isChinese: content.language.isChinese)
             if let note = almanac.chineseOnlyNote {
               Text(note)
                 .font(.system(size: 12))
@@ -692,22 +694,31 @@ struct TodayCardView: View {
       }
     }
   }
+}
 
-  private func almanacRow(label: String, text: String, color: Color) -> some View {
+/// A 宜 or 忌 line: a coloured label and the library's text beside it.
+private struct AlmanacRow: View {
+  let label: String
+  let text: String
+  let color: Color
+  let isChinese: Bool
+  var lineLimit = 3
+
+  var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 12) {
       Text(label)
         .font(cardFont(17, weight: .bold))
         .foregroundStyle(ShareCardPalette.paper)
         .lineLimit(1)
         .fixedSize()
-        .frame(width: content.language.isChinese ? 34 : 90)
+        .frame(width: isChinese ? 34 : 90)
         .padding(.horizontal, 4)
         .padding(.vertical, 2)
         .background(color, in: RoundedRectangle(cornerRadius: 4))
       Text(text)
         .font(cardFont(17))
         .foregroundStyle(ShareCardPalette.ink)
-        .lineLimit(3)
+        .lineLimit(lineLimit)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -794,6 +805,81 @@ struct SpecialDayCardView: View {
     case .festival: ShareCardPalette.cinnabar
     case .jieqi: ShareCardPalette.jade
     case .custom: ShareCardPalette.indigo
+    }
+  }
+}
+
+// MARK: - TwelveGodCardView
+
+struct TwelveGodCardView: View {
+  let content: TwelveGodCardContent
+
+  var body: some View {
+    ShareCardCanvas(accent: ShareCardPalette.cinnabar) {
+      VStack(alignment: .leading, spacing: 0) {
+        HStack(alignment: .firstTextBaseline) {
+          CardTag(text: content.caption, color: ShareCardPalette.cinnabar)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+          Spacer(minLength: 12)
+          Text(content.gregorianDate)
+            .font(cardFont(15))
+            .foregroundStyle(ShareCardPalette.inkSoft)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+        }
+
+        HStack(alignment: .top, spacing: 22) {
+          VStack(alignment: .leading, spacing: 8) {
+            Text(content.name)
+              .font(cardFont(92, weight: .heavy))
+              .foregroundStyle(ShareCardPalette.cinnabar)
+              .lineLimit(1)
+              .minimumScaleFactor(0.5)
+            if !content.gloss.isEmpty {
+              Text(content.gloss)
+                .font(cardFont(22, weight: .semibold))
+                .foregroundStyle(ShareCardPalette.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            }
+            Text(content.lunarDate)
+              .font(cardFont(16, weight: .semibold))
+              .foregroundStyle(ShareCardPalette.inkSoft)
+              .lineLimit(3)
+              .minimumScaleFactor(0.6)
+            Text(content.meaning)
+              .font(cardFont(16))
+              .foregroundStyle(ShareCardPalette.ink)
+              .lineSpacing(4)
+              .lineLimit(content.gloss.isEmpty ? 8 : 5)
+              .fixedSize(horizontal: false, vertical: true)
+              .padding(.top, 4)
+          }
+          .frame(maxWidth: .infinity, alignment: .leading)
+
+          // The page is 2:3 and carries its own border and glyph. It sits on the
+          // right, over the season's motif, so the motif never runs behind text.
+          Image(content.artworkName)
+            .resizable()
+            .scaledToFill()
+            .frame(width: 212, height: 318)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+            .overlay(RoundedRectangle(cornerRadius: 6).stroke(ShareCardPalette.gold.opacity(0.7), lineWidth: 1))
+        }
+        .padding(.top, 24)
+
+        VStack(alignment: .leading, spacing: 8) {
+          AlmanacRow(label: content.almanac.doLabel, text: content.almanac.doText, color: ShareCardPalette.jade, isChinese: content.language.isChinese, lineLimit: 2)
+          AlmanacRow(label: content.almanac.dontLabel, text: content.almanac.dontText, color: ShareCardPalette.cinnabar, isChinese: content.language.isChinese, lineLimit: 2)
+          if let note = content.almanac.chineseOnlyNote {
+            Text(note)
+              .font(.system(size: 12))
+              .foregroundStyle(ShareCardPalette.inkSoft)
+          }
+        }
+        .padding(.top, 20)
+      }
     }
   }
 }

@@ -57,6 +57,12 @@ struct MainView: View {
   }
 
   @State private var showingCalendar = false
+  #if os(iOS) || os(macOS)
+  /// The 節氣 or 建除 picture opened from the date and 節氣 lines.
+  @State private var presentedArtwork: SeasonalArtwork?
+  /// The day whose cards the share picker shows, while it is open.
+  @State private var shareSheetDate: Date?
+  #endif
 
   #if os(iOS)
   /// Below this height the clock's ring is too small for its twelve glyphs, which
@@ -98,27 +104,38 @@ struct MainView: View {
         #else
         VStack(spacing: 0) {
           let god = date.twelveGod()
-          Button {
-            showingCalendar = true
-          } label: {
-            HStack {
-              if displayLanguage.isChinese {
-                Text(date.lunarDateWithZodiac(language: displayLanguage))
-                Text(god.map { "·" + $0.localizedName(in: displayLanguage) } ?? "")
-              } else {
-                // One text, so the whole line wraps and shrinks together.
-                Text(date.lunarDateWithZodiac(language: displayLanguage) + (god.map { " · " + $0.localizedName(in: displayLanguage) } ?? ""))
-              }
+          // Chinese keeps the god on the date line (丙午馬年十一月初九·除); English
+          // names are long, so the god gets its own line rather than two texts on
+          // one line shrinking by different amounts.
+          let lunarAndGod = displayLanguage.isChinese
+            ? AnyLayout(HStackLayout(spacing: 0))
+            : AnyLayout(VStackLayout(spacing: 2))
+          lunarAndGod {
+            Button {
+              showingCalendar = true
+            } label: {
+              Text(date.lunarDateWithZodiac(language: displayLanguage))
             }
-            // English names are several times longer than the glyphs.
-            .lineLimit(displayLanguage.isChinese ? 1 : 2)
-            .minimumScaleFactor(displayLanguage.isChinese ? 0.8 : 0.35)
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, displayLanguage.isChinese ? 0 : 8)
-            .font(titleFont)
+            .accessibilityLabel("月曆，點擊查看")
+            // The day's 建除 god opens its page of art.
+            if let god {
+              Button {
+                presentedArtwork = .twelveGod(god)
+              } label: {
+                Text(verbatim: (displayLanguage.isChinese ? "·" : "") + god.localizedName(in: displayLanguage))
+                  .underline(color: .secondary.opacity(0.5))
+              }
+              .accessibilityLabel(Text(verbatim: god.localizedName(in: displayLanguage)))
+              .accessibilityHint(Text("十二建除神"))
+            }
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("月曆，點擊查看")
+          // English names are several times longer than the glyphs.
+          .lineLimit(displayLanguage.isChinese ? 1 : 2)
+          .minimumScaleFactor(displayLanguage.isChinese ? 0.8 : 0.35)
+          .multilineTextAlignment(.center)
+          .padding(.horizontal, displayLanguage.isChinese ? 0 : 8)
+          .font(titleFont)
 
           if showNewYearCountdown {
             HStack(spacing: 0) {
@@ -135,16 +152,33 @@ struct MainView: View {
                 .foregroundStyle(.primary)
                 .accessibilityLabel("今日節日：\(festival.localizedName(in: displayLanguage))")
             } else {
-              Text(date.jieQiDisplayText(language: displayLanguage))
-                .font(bodyFont)
+              // The 節氣 line opens the term's picture.
+              Button {
+                presentedArtwork = SeasonalArtwork.jieqi(on: date)
+              } label: {
+                Text(date.jieQiDisplayText(language: displayLanguage))
+                  .underline(color: .secondary.opacity(0.5))
+              }
+              .buttonStyle(.plain)
+              .font(bodyFont)
+              .accessibilityHint(Text("二十四節氣"))
             }
             // This tab has no navigation bar to hold a toolbar button (the tab
             // view is built in ContentView), so the share button sits on the
-            // festival / 節氣 line.
-            ShareCardLink(card: .today(.make(date: date, language: displayLanguage)), language: displayLanguage)
-              .labelStyle(.iconOnly)
-              .font(footnote)
-              .foregroundStyle(.secondary)
+            // festival / 節氣 line. It opens a picker of the day's cards.
+            Button {
+              shareSheetDate = date
+            } label: {
+              Label {
+                Text("分享圖片")
+              } icon: {
+                Image(systemName: "square.and.arrow.up")
+              }
+            }
+            .buttonStyle(.plain)
+            .labelStyle(.iconOnly)
+            .font(footnote)
+            .foregroundStyle(.secondary)
           }
 
           ForEach(Array(SpecialDayCatalog.customHolidays(on: date).enumerated()), id: \.offset) { _, holiday in
@@ -267,6 +301,16 @@ struct MainView: View {
       CalendarSheetView()
       #endif
     }
+    #if os(iOS) || os(macOS)
+    .sheet(item: $presentedArtwork) { artwork in
+      SeasonalArtworkSheet(artwork: artwork, date: .now)
+    }
+    .sheet(isPresented: Binding(get: { shareSheetDate != nil }, set: { if !$0 { shareSheetDate = nil } })) {
+      if let date = shareSheetDate {
+        ShareCardPickerSheet(date: date, language: displayLanguage)
+      }
+    }
+    #endif
     .onAppear {
       rebuildCachedValues()
       refreshLocationAndWeather()

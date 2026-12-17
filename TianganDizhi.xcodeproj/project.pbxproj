@@ -374,15 +374,14 @@
 		9A5B00012FA000000000A001 /* ShareCardContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00022FA000000000A002 /* ShareCardContent.swift */; };
 		9A5B00032FA000000000A003 /* ShareCardViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00042FA000000000A004 /* ShareCardViews.swift */; };
 		9A5B00052FA000000000A005 /* ShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00062FA000000000A006 /* ShareCardRenderer.swift */; };
+		9A5B10012FA000000000B001 /* ShareCardPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B10022FA000000000B002 /* ShareCardPicker.swift */; };
+		9A5B10032FA000000000B003 /* SeasonalArtworkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B10042FA000000000B004 /* SeasonalArtworkSheet.swift */; };
 		9A5C00012FB000000000A001 /* JieqiYear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00022FB000000000A002 /* JieqiYear.swift */; };
 		9A5C00012FB000000000A101 /* JieqiYear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00022FB000000000A002 /* JieqiYear.swift */; };
 		9A5C00032FB000000000A003 /* JieqiPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00042FB000000000A004 /* JieqiPage.swift */; };
 		9A5C00032FB000000000A103 /* JieqiPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00042FB000000000A004 /* JieqiPage.swift */; };
 		9A5C00052FB000000000A005 /* JieqiGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00062FB000000000A006 /* JieqiGalleryView.swift */; };
 		9A5C00072FB000000000A007 /* JieqiPager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00082FB000000000A008 /* JieqiPager.swift */; };
-		9A5C00092FB000000000A009 /* JieqiYearTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C000A2FB000000000A00A /* JieqiYearTests.swift */; };
-		9A5C00012FB000000000A001 /* JieqiYear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00022FB000000000A002 /* JieqiYear.swift */; };
-		9A5C00012FB000000000A101 /* JieqiYear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C00022FB000000000A002 /* JieqiYear.swift */; };
 		9A5C00092FB000000000A009 /* JieqiYearTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5C000A2FB000000000A00A /* JieqiYearTests.swift */; };
 		9A5B00072FA000000000A007 /* ShareCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5B00082FA000000000A008 /* ShareCardTests.swift */; };
 		A5E1C0DE00000000000000B1 /* ReviewPrompter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E1C0DE00000000000000A1 /* ReviewPrompter.swift */; };
@@ -673,12 +672,12 @@
 		9A5B00022FA000000000A002 /* ShareCardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardContent.swift; sourceTree = "<group>"; };
 		9A5B00042FA000000000A004 /* ShareCardViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardViews.swift; sourceTree = "<group>"; };
 		9A5B00062FA000000000A006 /* ShareCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardRenderer.swift; sourceTree = "<group>"; };
+		9A5B10022FA000000000B002 /* ShareCardPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardPicker.swift; sourceTree = "<group>"; };
+		9A5B10042FA000000000B004 /* SeasonalArtworkSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonalArtworkSheet.swift; sourceTree = "<group>"; };
 		9A5C00022FB000000000A002 /* JieqiYear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiYear.swift; sourceTree = "<group>"; };
 		9A5C00042FB000000000A004 /* JieqiPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiPage.swift; sourceTree = "<group>"; };
 		9A5C00062FB000000000A006 /* JieqiGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiGalleryView.swift; sourceTree = "<group>"; };
 		9A5C00082FB000000000A008 /* JieqiPager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiPager.swift; sourceTree = "<group>"; };
-		9A5C000A2FB000000000A00A /* JieqiYearTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiYearTests.swift; sourceTree = "<group>"; };
-		9A5C00022FB000000000A002 /* JieqiYear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiYear.swift; sourceTree = "<group>"; };
 		9A5C000A2FB000000000A00A /* JieqiYearTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JieqiYearTests.swift; sourceTree = "<group>"; };
 		9A5B00082FA000000000A008 /* ShareCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardTests.swift; sourceTree = "<group>"; };
 		A5E1C0DE00000000000000A1 /* ReviewPrompter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPrompter.swift; sourceTree = "<group>"; };
@@ -816,7 +815,6 @@
 				99A036442FAFEC72008764DA /* WuxingRelationshipView.swift */,
 				D6A1AF43EA082C4596F4C275 /* CustomHolidaysView.swift */,
 				9A5C000B2FB000000000A00B /* Jieqi */,
-				9A5C000B2FB000000000A00B /* Jieqi */,
 			);
 			path = Knowledge;
 			sourceTree = "<group>";
@@ -939,7 +937,6 @@
 				FF506E234D650F1A3086C9CA /* AppRouterTests.swift */,
 				9A5B00082FA000000000A008 /* ShareCardTests.swift */,
 				9A5C000A2FB000000000A00A /* JieqiYearTests.swift */,
-				9A5C000A2FB000000000A00A /* JieqiYearTests.swift */,
 				27FF0D2B2054D1A3C0DAF77D /* SpecialDayCatalogTests.swift */,
 				99A1C0062F9100000000A006 /* LocalizationCatalogTests.swift */,
 				99A1C0082F9100000000A008 /* SimplifiedGlyphTests.swift */,
@@ -1017,6 +1014,7 @@
 			isa = PBXGroup;
 			children = (
 				46339FEA25028DB5007D4137 /* MainView.swift */,
+				9A5B10042FA000000000B004 /* SeasonalArtworkSheet.swift */,
 				996D2C1529A3DB33008DC1A9 /* SunInformationView.swift */,
 				996D2C1D29A3E188008DC1A9 /* MoonInformationView.swift */,
 				995997042B3DF1AB002288D1 /* MultiSelectionView.swift */,
@@ -1247,16 +1245,9 @@
 				9A5B00022FA000000000A002 /* ShareCardContent.swift */,
 				9A5B00042FA000000000A004 /* ShareCardViews.swift */,
 				9A5B00062FA000000000A006 /* ShareCardRenderer.swift */,
+				9A5B10022FA000000000B002 /* ShareCardPicker.swift */,
 			);
 			path = Sharing;
-			sourceTree = "<group>";
-		};
-		9A5C000B2FB000000000A00B /* Jieqi */ = {
-			isa = PBXGroup;
-			children = (
-				9A5C00022FB000000000A002 /* JieqiYear.swift */,
-			);
-			path = Jieqi;
 			sourceTree = "<group>";
 		};
 		9A5C000B2FB000000000A00B /* Jieqi */ = {
@@ -1733,11 +1724,12 @@
 				9A5B00012FA000000000A001 /* ShareCardContent.swift in Sources */,
 				9A5B00032FA000000000A003 /* ShareCardViews.swift in Sources */,
 				9A5B00052FA000000000A005 /* ShareCardRenderer.swift in Sources */,
+				9A5B10012FA000000000B001 /* ShareCardPicker.swift in Sources */,
+				9A5B10032FA000000000B003 /* SeasonalArtworkSheet.swift in Sources */,
 				9A5C00012FB000000000A001 /* JieqiYear.swift in Sources */,
 				9A5C00032FB000000000A003 /* JieqiPage.swift in Sources */,
 				9A5C00052FB000000000A005 /* JieqiGalleryView.swift in Sources */,
 				9A5C00072FB000000000A007 /* JieqiPager.swift in Sources */,
-				9A5C00012FB000000000A001 /* JieqiYear.swift in Sources */,
 				99ECAED42A4798F0004997FD /* LiushisiGuaView.swift in Sources */,
 				996D2C1C29A3DEDE008DC1A9 /* MeasurmentFormatterManager.swift in Sources */,
 				46E055B824B065BD00AC2AE5 /* ShichenView.swift in Sources */,
@@ -1827,7 +1819,6 @@
 				9848AEE28455ABDFC03B58E0 /* AppRouterTests.swift in Sources */,
 				9A5B00072FA000000000A007 /* ShareCardTests.swift in Sources */,
 				9A5C00092FB000000000A009 /* JieqiYearTests.swift in Sources */,
-				9A5C00092FB000000000A009 /* JieqiYearTests.swift in Sources */,
 				9056E5ABE2945F754C91959D /* SpecialDayCatalogTests.swift in Sources */,
 				99A1C0052F9100000000A005 /* LocalizationCatalogTests.swift in Sources */,
 				99A1C0072F9100000000A007 /* SimplifiedGlyphTests.swift in Sources */,
@@ -1878,7 +1869,6 @@
 				99632075290DE1DE000C4A2B /* JieqiListView.swift in Sources */,
 				9A5C00012FB000000000A101 /* JieqiYear.swift in Sources */,
 				9A5C00032FB000000000A103 /* JieqiPage.swift in Sources */,
-				9A5C00012FB000000000A101 /* JieqiYear.swift in Sources */,
 				991BC3A12FDF50DA00A861EC /* OnboardingView.swift in Sources */,
 				994E36A52E26ECC600584B83 /* WuxingCircleView.swift in Sources */,
 				99A0B7972DB5824A000F2AD7 /* Jieqi+Image.swift in Sources */,
@@ -2127,7 +2117,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShiChen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -2164,7 +2154,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShiChen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -2351,7 +2341,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2405,7 +2395,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2551,7 +2541,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2589,7 +2579,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2710,7 +2700,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp.WatchExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2745,7 +2735,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.watchkitapp.WatchExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -2781,7 +2771,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShichenMacWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2817,7 +2807,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.86.0;
+				MARKETING_VERSION = 2.87.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.uriphium.TianganDizhi.ShichenMacWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;

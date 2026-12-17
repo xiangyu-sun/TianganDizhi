@@ -231,6 +231,73 @@ import Testing
     #expect(english.monthText == "December")
   }
 
+  // MARK: 建除 card
+
+  @Test(arguments: [DisplayLanguage.zhHant, .zhHans, .en])
+  func twelveGodCardRendersAPNG(_ language: DisplayLanguage) throws {
+    let date = try localNoon(2026, 12, 7)
+    let content = try #require(TwelveGodCardContent.make(date: date, language: language))
+    try assertRenders(.twelveGod(content), named: "twelve-god-\(language.identifier)")
+  }
+
+  @Test func twelveGodCardInTraditionalChinese() throws {
+    let date = try localNoon(2026, 12, 7)
+    let god = try #require(date.twelveGod())
+    let content = try #require(TwelveGodCardContent.make(date: date, language: .zhHant))
+    #expect(content.name == god.localizedName(in: .zhHant))
+    #expect(content.gloss.isEmpty)
+    #expect(content.caption == "十二建除神")
+    #expect(content.artworkName == god.pinYinWithoutAccent)
+    #expect(content.lunarDate == date.lunarDateWithZodiac(language: .zhHant))
+    #expect(content.almanac.doLabel == "宜")
+    #expect(content.almanac.chineseOnlyNote == nil)
+    #expect(ShareCard.twelveGod(content).title == content.name)
+  }
+
+  @Test func twelveGodCardInEnglishKeepsTheGlyph() throws {
+    let date = try localNoon(2026, 12, 7)
+    let god = try #require(date.twelveGod())
+    let content = try #require(TwelveGodCardContent.make(date: date, language: .en))
+    #expect(content.name == god.localizedName(in: DisplayLanguage.en.glyphLanguage))
+    #expect(content.gloss == god.localizedName(in: .en))
+    #expect(content.almanac.chineseOnlyNote == "Shown in Chinese")
+  }
+
+  // MARK: Share style picker
+
+  @Test func pickerOffersTodayTwelveGodAndJieqi() throws {
+    let date = try localNoon(2026, 12, 7)
+    let options = ShareCardStyle.cards(for: date, language: .zhHant)
+    #expect(options.map(\.style) == [.today, .twelveGod, .jieqi])
+  }
+
+  @Test func pickerJieqiCardMatchesTheMainScreenLine() throws {
+    // 2026-12-10 is between 大雪 and 冬至: the line counts down to 冬至.
+    let date = try localNoon(2026, 12, 10)
+    let occurrence = try #require(date.displayedJieqi)
+    let card = try #require(ShareCardStyle.jieqi.card(for: date, language: .zhHant))
+    guard case .specialDay(let content) = card else {
+      Issue.record("Expected a special-day card")
+      return
+    }
+    #expect(content.kind == .jieqi)
+    #expect(content.name == occurrence.jieqi.localizedName(in: .zhHant))
+    #expect(content.artworkName == occurrence.jieqi.imageName)
+  }
+
+  @Test func artworkSheetCardsMatchTheirArt() throws {
+    let date = try localNoon(2026, 12, 7)
+    let god = try #require(date.twelveGod())
+    guard case .twelveGod(let content) = SeasonalArtwork.twelveGod(god).card(on: date, language: .zhHant) else {
+      Issue.record("Expected a 建除 card")
+      return
+    }
+    #expect(content.artworkName == SeasonalArtwork.twelveGod(god).imageName)
+    let jieqi = try #require(SeasonalArtwork.jieqi(on: date))
+    #expect(jieqi.knowledgeRoute == .jieqiList)
+    #expect(SeasonalArtwork.twelveGod(god).knowledgeRoute == .twelveGods)
+  }
+
   // MARK: Share text
 
   @Test func messageCarriesTheAppStoreLink() throws {

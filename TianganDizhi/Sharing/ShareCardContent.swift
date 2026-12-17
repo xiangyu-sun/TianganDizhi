@@ -18,6 +18,8 @@ enum ShareCard: Hashable, Sendable {
   case today(TodayCardContent)
   case specialDay(SpecialDayCardContent)
   case hexagram(HexagramCardContent)
+  /// The day's 建除 god with its page of art.
+  case twelveGod(TwelveGodCardContent)
 
   /// The title shown in the share sheet's preview.
   var title: String {
@@ -25,6 +27,7 @@ enum ShareCard: Hashable, Sendable {
     case .today(let content): content.previewTitle
     case .specialDay(let content): content.name
     case .hexagram(let content): content.name
+    case .twelveGod(let content): content.previewTitle
     }
   }
 
@@ -36,6 +39,7 @@ enum ShareCard: Hashable, Sendable {
     case .today(let content): content.season
     case .specialDay(let content): content.season
     case .hexagram(let content): content.season
+    case .twelveGod(let content): content.season
     }
   }
 
@@ -282,6 +286,60 @@ struct SpecialDayCardContent: Hashable, Sendable {
       pentad: jieqi.qishierHou.converted(to: language),
       artworkName: jieqi.imageName,
       season: ShareCardSeason(jieqi: jieqi))
+  }
+}
+
+// MARK: - TwelveGodCardContent
+
+/// The day's 建除 god as a card: its page of art, its name and meaning, and the day's
+/// 宜 and 忌.
+struct TwelveGodCardContent: Hashable, Sendable {
+  let language: DisplayLanguage
+  /// "十二建除神" / "12 Day Officers".
+  let caption: String
+  let gregorianDate: String
+  let lunarDate: String
+  /// The god's glyph (執), kept as a Chinese glyph in every language.
+  let name: String
+  /// The English name outside Chinese ("Hold"); empty in Chinese.
+  let gloss: String
+  /// What the god stands for: library prose that exists only in Chinese.
+  let meaning: String
+  let almanac: TodayCardContent.Almanac
+  /// The name of the god's page in the asset catalog.
+  let artworkName: String
+  /// The season the card's background is painted for.
+  let season: ShareCardSeason
+
+  var previewTitle: String {
+    language.isChinese ? name : "\(name) · \(gloss)"
+  }
+
+  /// The god ruling `date`, or `nil` when the library has none for it. The lunar date
+  /// uses device time, like the 時辰 screen's title.
+  static func make(date: Date, language: DisplayLanguage) -> TwelveGodCardContent? {
+    guard let god = date.twelveGod() else { return nil }
+    return make(god: god, date: date, language: language)
+  }
+
+  static func make(god: TwelveGods, date: Date, language: DisplayLanguage) -> TwelveGodCardContent {
+    let bundle = language.localizationBundle
+    return TwelveGodCardContent(
+      language: language,
+      caption: String(localized: "十二建除神", bundle: bundle),
+      gregorianDate: longDate(date, language: language),
+      lunarDate: date.lunarDateWithZodiac(language: language),
+      name: god.localizedName(in: language.glyphLanguage),
+      gloss: language.isChinese ? "" : god.localizedName(in: language),
+      meaning: god.meaning.converted(to: language),
+      almanac: TodayCardContent.Almanac(
+        doLabel: String(localized: "宜", bundle: bundle),
+        doText: god.do.converted(to: language),
+        dontLabel: String(localized: "忌", bundle: bundle),
+        dontText: god.dontDo.converted(to: language),
+        chineseOnlyNote: language.isChinese ? nil : String(localized: "以下內容僅提供中文", bundle: bundle)),
+      artworkName: god.pinYinWithoutAccent,
+      season: ShareCardSeason(date: date, timeZone: .solarTerm))
   }
 }
 
