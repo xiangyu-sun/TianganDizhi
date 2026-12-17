@@ -283,7 +283,7 @@
 		99A0B7952DB5824A000F2AD7 /* Jieqi+Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A0B7922DB5824A000F2AD7 /* Jieqi+Image.swift */; };
 		99A0B7962DB5824A000F2AD7 /* Jieqi+Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A0B7922DB5824A000F2AD7 /* Jieqi+Image.swift */; };
 		99A0B7972DB5824A000F2AD7 /* Jieqi+Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A0B7922DB5824A000F2AD7 /* Jieqi+Image.swift */; };
-		99A0B79B2DB582A4000F2AD7 /* Jieqi.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 99A0B7982DB582A4000F2AD7 /* Jieqi.xcassets */; };
+		99A0B7AB2DB590A7000F2AD7 /* JieqiWidget.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 99A0B7A62DB59093000F2AD7 /* JieqiWidget.xcassets */; };
 		99A0B79C2DB582A4000F2AD7 /* Jieqi.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 99A0B7982DB582A4000F2AD7 /* Jieqi.xcassets */; };
 		99A0B79F2DB58937000F2AD7 /* JieqiWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A0B79E2DB58937000F2AD7 /* JieqiWidget.swift */; };
 		99A0B7A12DB5895F000F2AD7 /* JieqiTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A0B7A02DB5895F000F2AD7 /* JieqiTimelineProvider.swift */; };
@@ -1565,7 +1565,7 @@
 			files = (
 				999B068B2A76BC1E00F752CD /* PrivacyInfo.xcprivacy in Resources */,
 				997C68512864CADF00B40D3F /* Preview Assets.xcassets in Resources */,
-				99A0B79B2DB582A4000F2AD7 /* Jieqi.xcassets in Resources */,
+				99A0B7AB2DB590A7000F2AD7 /* JieqiWidget.xcassets in Resources */,
 				998898E32A74514300A4E48C /* ShiChen.xcstrings in Resources */,
 				99A1C0032F9100000000A003 /* Localizable.xcstrings in Resources */,
 				997C684E2864CADF00B40D3F /* Assets.xcassets in Resources */,
