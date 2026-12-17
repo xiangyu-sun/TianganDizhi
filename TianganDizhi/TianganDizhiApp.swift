@@ -63,7 +63,7 @@ struct TianganDizhiApp: App {
 
     // A tap on a widget: land on the screen that widget is about.
     if let widget = WidgetDeepLink.parse(url) {
-      router.pendingKnowledgeRoute = AppRouter.knowledgeRoute(forWidgetKind: widget.kind)
+      router.pendingKnowledgeRoutes = AppRouter.knowledgeRoutes(forWidgetKind: widget.kind, term: widget.term)
       router.selectedTab = AppRouter.destination(forWidgetKind: widget.kind)
     }
   }

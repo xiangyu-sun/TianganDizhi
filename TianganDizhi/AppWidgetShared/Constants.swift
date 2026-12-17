@@ -30,6 +30,8 @@ enum Constants {
   static let removedAnalyticsKeys = ["analyticsEnabled", "analyticsWidgetSnapshot"]
   /// JSON-encoded `[CustomHoliday]` — the user's 自訂節日.
   static let customHolidays = "customHolidays"
+  /// 節氣 screen: the gallery or the plain list (`JieqiBrowseMode`). In-app only.
+  static let jieqiBrowseMode = "jieqiBrowseMode"
   /// The 語言 setting: a localization identifier (`AppLanguage.choices`), or
   /// absent / empty to follow the device. See `AppLanguage`.
   static let appLanguage = "appLanguage"

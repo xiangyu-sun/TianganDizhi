@@ -19,6 +19,8 @@ struct JieqiCell: View {
   let jieqi: Jieqi
   var isCurrent: Bool = false
   var daysUntil: Int? = nil
+  /// The term's start day as text ("12月21日"), when known.
+  var dayText: String? = nil
 
   var body: some View {
     #if os(watchOS)
@@ -50,17 +52,14 @@ struct JieqiCell: View {
         Text(jieqi.seasonalFoods.converted(to: displayLanguage))
           .font(bodyFont)
       }
-      #if os(macOS)
-      Image(nsImage: jieqi.image)
+      // A fixed square: the art is 1:1 and should not shrink with the text beside it.
+      Image(jieqi.imageName)
         .resizable()
-        .aspectRatio(contentMode: .fit)
+        .scaledToFill()
+        .frame(width: 72, height: 72)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
         .accessibilityHidden(true)
-      #else
-      Image(uiImage: jieqi.image)
-        .resizable()
-        .aspectRatio(contentMode: .fit)
-        .accessibilityHidden(true)
-      #endif
+        .accessibilityIgnoresInvertColors()
     }
     .accessibilityElement(children: .combine)
     .accessibilityLabel(accessibilityText)
@@ -71,10 +70,11 @@ struct JieqiCell: View {
   /// Name, 節/氣 and 七十二候; outside Chinese the name is followed by its English
   /// gloss and the (Chinese-only) 節/氣 marker is dropped.
   private var accessibilityText: String {
+    let day = dayText.map { displayLanguage.isChinese ? "，\($0)" : ", \($0)" } ?? ""
     if displayLanguage.isChinese {
-      return "\(jieqi.localizedName(in: displayLanguage))，\((jieqi.qi ? "氣" : "節").converted(to: displayLanguage))，\(jieqi.qishierHou.converted(to: displayLanguage))"
+      return "\(jieqi.localizedName(in: displayLanguage))，\((jieqi.qi ? "氣" : "節").converted(to: displayLanguage))\(day)，\(jieqi.qishierHou.converted(to: displayLanguage))"
     }
-    return GlossedText.accessibilityText(glyph: jieqi.localizedName(in: displayLanguage.glyphLanguage), gloss: jieqi.localizedName(in: displayLanguage)) + ", " + jieqi.qishierHou
+    return GlossedText.accessibilityText(glyph: jieqi.localizedName(in: displayLanguage.glyphLanguage), gloss: jieqi.localizedName(in: displayLanguage)) + day + ", " + jieqi.qishierHou
   }
 
   private var jieqiHeader: some View {
@@ -86,6 +86,12 @@ struct JieqiCell: View {
         }
       }
       .font(title3Font)
+
+      if let dayText {
+        Text(verbatim: dayText)
+          .font(.caption)
+          .foregroundStyle(.secondary)
+      }
 
       if isCurrent {
         Text("當前")

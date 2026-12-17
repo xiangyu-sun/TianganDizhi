@@ -49,3 +49,12 @@ extension Jieqi {
     }
   }
 }
+
+extension Jieqi {
+  /// The term whose `slug` is `slug` (lowercase toneless pinyin, e.g. "lichun"), as
+  /// carried in widget deep links.
+  init?(slug: String) {
+    guard let jieqi = Jieqi.allCases.first(where: { $0.slug == slug }) else { return nil }
+    self = jieqi
+  }
+}

@@ -6,6 +6,7 @@
 //  Copyright © 2026 孙翔宇. All rights reserved.
 //
 
+import ChineseAstrologyCalendar
 import SwiftUI
 import WidgetKit
 
@@ -43,20 +44,27 @@ enum WidgetDeepLink {
     }
   }
 
-  static func url(kind: String, family: WidgetFamily) -> URL? {
+  /// `term` is the solar term the widget shows (its `Jieqi.slug`), so the tap can open
+  /// that term's page. Omit it for widgets that are not about one term.
+  static func url(kind: String, family: WidgetFamily, term: Jieqi? = nil) -> URL? {
     var components = URLComponents()
     components.scheme = scheme
     components.host = host
-    components.queryItems = [
+    var items = [
       URLQueryItem(name: "kind", value: kind),
       URLQueryItem(name: "family", value: name(for: family)),
     ]
+    if let term {
+      items.append(URLQueryItem(name: "term", value: term.slug))
+    }
+    components.queryItems = items
     return components.url
   }
 
-  /// Reads back a URL produced by `url(kind:family:)`. Returns nil for any other
-  /// link so unrelated deep links keep their existing handling.
-  static func parse(_ url: URL) -> (kind: String, family: String)? {
+  /// Reads back a URL produced by `url(kind:family:term:)`. Returns nil for any other
+  /// link so unrelated deep links keep their existing handling. Links from widgets
+  /// placed before `term` existed, or with an unknown slug, parse with `term == nil`.
+  static func parse(_ url: URL) -> (kind: String, family: String, term: Jieqi?)? {
     guard
       url.scheme == scheme,
       url.host == host,
@@ -66,7 +74,8 @@ enum WidgetDeepLink {
       return nil
     }
     let family = components.queryItems?.first(where: { $0.name == "family" })?.value ?? "unknown"
-    return (kind, family)
+    let term = components.queryItems?.first(where: { $0.name == "term" })?.value.flatMap(Jieqi.init(slug:))
+    return (kind, family, term)
   }
 }
 
@@ -74,6 +83,7 @@ enum WidgetDeepLink {
 
 private struct WidgetDeepLinkModifier: ViewModifier {
   let kind: String
+  let term: Jieqi?
 
   @Environment(\.widgetFamily) private var family
 
@@ -83,15 +93,16 @@ private struct WidgetDeepLinkModifier: ViewModifier {
     // already launch it on tap. Leave that behaviour untouched.
     content
     #else
-    content.widgetURL(WidgetDeepLink.url(kind: kind, family: family))
+    content.widgetURL(WidgetDeepLink.url(kind: kind, family: family, term: term))
     #endif
   }
 }
 
 extension View {
   /// Makes a tap on this widget open the app on the matching screen, carrying the
-  /// widget's kind and family so the tap can be attributed.
-  func widgetDeepLink(kind: String) -> some View {
-    modifier(WidgetDeepLinkModifier(kind: kind))
+  /// widget's kind and family so the tap can be attributed. A 節氣 widget also passes
+  /// the term it shows.
+  func widgetDeepLink(kind: String, term: Jieqi? = nil) -> some View {
+    modifier(WidgetDeepLinkModifier(kind: kind, term: term))
   }
 }

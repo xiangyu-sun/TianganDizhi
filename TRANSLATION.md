@@ -27,6 +27,9 @@ Library terms (節氣, festivals, 五行, stems, branches, hexagrams) come from 
 | 十二時辰 | 12 Double Hours | 12 horas dobles | Widget gallery name only, where the plain-English name helps people browsing. |
 | 刻 | Quarter | Cuarto | A quarter hour within a 時辰. |
 | 節氣 | solar term(s) | término(s) | "Solar Terms" in titles. |
+| 候 (初候, 二候, 三候) | pentad (First, Second, Third Pentad) | pentada (Primera, Segunda, Tercera pentada) | A solar term has three 候 of about five days; 七十二候 = 72 pentads. Added 2026-12-17 with the 節氣 pages; wording awaits a native review. |
+| 月建 | Month Branch | Rama del mes | The earthly branch of the solar month a term falls in. Same note. |
+| 黃經 | Solar Longitude | Longitud solar | The sun's ecliptic longitude at which a term begins (315° for 立春). Same note. |
 | 五行 | Five Phases | Cinco Elementos | One of them is a "phase" ("wood phase"), never "element". Attributive: "Five Phase Balance". |
 | 天干 / 地支 | Heavenly Stems / Earthly Branches | Troncos Celestiales / Ramas Terrestres | Lowercase "stems"/"branches" only when repeated in one sentence. Things are "named after" a branch, not "named by". |
 | 天干地支 (the term) | Stems & Branches | | 今日天干地支 = "Today's Stems & Branches". |

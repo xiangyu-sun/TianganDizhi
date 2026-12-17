@@ -6,6 +6,7 @@
 //  Copyright © 2026 孙翔宇. All rights reserved.
 //
 
+import ChineseAstrologyCalendar
 import SwiftUI
 
 // MARK: - AppTab
@@ -27,10 +28,18 @@ final class AppRouter: ObservableObject {
 
   @Published var selectedTab = AppTab.shichen
 
-  /// A screen inside 天干地支 that a widget tap should open. `KnowledgeView`
-  /// consumes it (and resets it to `nil`) so the tap lands on the content the
-  /// widget shows rather than on the tab's root list.
-  @Published var pendingKnowledgeRoute: KnowledgeRoute?
+  /// The screens inside 天干地支 that a widget tap (or a link from another tab)
+  /// should open, outermost first. `KnowledgeView` consumes them (and resets them
+  /// to empty) so the tap lands on the content the widget shows rather than on the
+  /// tab's root list.
+  @Published var pendingKnowledgeRoutes: [KnowledgeRoute] = []
+
+  /// The single screen to open: the first of ``pendingKnowledgeRoutes``. Setting it
+  /// replaces the whole path with that one screen (or clears it).
+  var pendingKnowledgeRoute: KnowledgeRoute? {
+    get { pendingKnowledgeRoutes.first }
+    set { pendingKnowledgeRoutes = newValue.map { [$0] } ?? [] }
+  }
 
   /// The 天干地支 screen matching a widget, or `nil` when the tab root is the
   /// right landing spot.
@@ -46,6 +55,16 @@ final class AppRouter: ObservableObject {
     default:
       nil
     }
+  }
+
+  /// The screens a widget tap opens: ``knowledgeRoute(forWidgetKind:)`` and, for a
+  /// 節氣 widget whose link names a term, that term's page on top of the list.
+  static func knowledgeRoutes(forWidgetKind kind: String, term: Jieqi? = nil) -> [KnowledgeRoute] {
+    guard let route = knowledgeRoute(forWidgetKind: kind) else { return [] }
+    if route == .jieqiList, let term {
+      return [.jieqiList, .jieqiDetail(term)]
+    }
+    return [route]
   }
 
   /// Where a tap on each widget lands. Widgets about the current time and date go

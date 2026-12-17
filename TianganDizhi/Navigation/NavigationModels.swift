@@ -22,6 +22,8 @@ enum KnowledgeRoute: Hashable {
   case shici
   case twelveGods
   case jieqiList
+  /// One solar term's page, pushed on `jieqiList`.
+  case jieqiDetail(Jieqi)
   case nayin
   case upcomingFestivals
   case customHolidays

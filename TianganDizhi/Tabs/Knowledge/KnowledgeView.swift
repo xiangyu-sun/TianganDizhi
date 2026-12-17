@@ -83,6 +83,8 @@ struct KnowledgeView: View {
             TwelveGodsListView()
           case .jieqiList:
             JieqiListView()
+          case .jieqiDetail(let jieqi):
+            JieqiDetailView(jieqi: jieqi)
           case .nayin:
             NayinListView()
           case .upcomingFestivals:
@@ -98,16 +100,18 @@ struct KnowledgeView: View {
     // Both hooks: `onAppear` covers the tab being built by the widget tap
     // itself, `onChange` covers a tap while the tab is already alive.
     .onAppear(perform: openPendingRoute)
-    .onChange(of: router.pendingKnowledgeRoute) { _, _ in
+    .onChange(of: router.pendingKnowledgeRoutes) { _, _ in
       openPendingRoute()
     }
   }
 
-  /// Replaces the stack with the screen a widget tap asked for.
+  /// Replaces the stack with the screens a widget tap asked for (a list, then the
+  /// term pushed on it).
   private func openPendingRoute() {
-    guard let route = router.pendingKnowledgeRoute else { return }
-    router.pendingKnowledgeRoute = nil
-    navigationPath = NavigationPath([route])
+    let routes = router.pendingKnowledgeRoutes
+    guard !routes.isEmpty else { return }
+    router.pendingKnowledgeRoutes = []
+    navigationPath = NavigationPath(routes)
   }
 }
 
