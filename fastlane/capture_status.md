@@ -1,0 +1,39 @@
+- iPad zh-Hant/en raw: widget_range, widget_tinted, lockscreen captured (captures/<lang>/ipad/)
+- Stage 1 iPad en-US: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/en-US/3_APP_IPAD_PRO_3GEN_129_3.png (new)
+- Stage 1 iPad en-US: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/en-US/4_APP_IPAD_PRO_3GEN_129_4.png (new)
+- Stage 1 iPad en-US: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/en-US/5_APP_IPAD_PRO_3GEN_129_5.png (new)
+- Stage 1 iPad zh-Hant: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/zh-Hant/3_APP_IPAD_PRO_3GEN_129_3.png (new)
+- Stage 1 iPad zh-Hant: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/zh-Hant/4_APP_IPAD_PRO_3GEN_129_4.png (new)
+- Stage 1 iPad zh-Hant: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/zh-Hant/5_APP_IPAD_PRO_3GEN_129_5.png (new)
+- Stage 1 iPad zh-Hans: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/zh-Hans/3_APP_IPAD_PRO_3GEN_129_3.png (new)
+- Stage 1 iPad zh-Hans: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/zh-Hans/4_APP_IPAD_PRO_3GEN_129_4.png (new)
+- Stage 1 iPad zh-Hans: /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/screenshots_marketing/zh-Hans/5_APP_IPAD_PRO_3GEN_129_5.png (new)
+- Stage 1 iPad DONE: renumbered 3-6->6-9, old 7 (gua) -> screenshots_marketing_archive/<locale>/gua_APP_IPAD_PRO_3GEN_129_old7.png; unchanged shots byte-identical; sheet /Users/xiangyu.sun/Documents/GitHub/TianganDizhi/fastlane/contact_sheet_2.87.0_ipad10.png
+- Duo en widget_tinted: captures/en/duo/widget_tinted.png (Clear look)
+- Duo lockscreen SKIPPED (all locales): could not lock the Duo sim (sim-control tool denied for Duo; Xcode MCP 'b p' and notifyutil lock both had no effect)
+- Duo zh-Hant share: captures/zh-Hant/duo/share.png
+- Duo zh-Hant jieqi_gallery: captures/zh-Hant/duo/jieqi_gallery.png
+- Duo zh-Hant jieqi_page: captures/zh-Hant/duo/jieqi_page.png
+- Duo zh-Hant widget_range: captures/zh-Hant/duo/widget_range.png
+- Duo zh-Hant widget_tinted: captures/zh-Hant/duo/widget_tinted.png
+- Duo zh-Hans share: captures/zh-Hans/duo/share.png
+- Duo zh-Hans jieqi_gallery: captures/zh-Hans/duo/jieqi_gallery.png
+- Duo zh-Hans jieqi_page: captures/zh-Hans/duo/jieqi_page.png
+- Duo zh-Hans widget_range: captures/zh-Hans/duo/widget_range.png
+- Duo zh-Hans widget_tinted: captures/zh-Hans/duo/widget_tinted.png
+- Duo en-US new: fastlane/screenshots_duo/en-US/1_APP_IPHONE_DUO_1.png
+- Duo en-US new: fastlane/screenshots_duo/en-US/3_APP_IPHONE_DUO_3.png
+- Duo en-US new: fastlane/screenshots_duo/en-US/4_APP_IPHONE_DUO_4.png
+- Duo en-US new: fastlane/screenshots_duo/en-US/6_APP_IPHONE_DUO_6.png
+- Duo en-US new: fastlane/screenshots_duo/en-US/7_APP_IPHONE_DUO_7.png
+- Duo zh-Hant new: fastlane/screenshots_duo/zh-Hant/1_APP_IPHONE_DUO_1.png
+- Duo zh-Hant new: fastlane/screenshots_duo/zh-Hant/3_APP_IPHONE_DUO_3.png
+- Duo zh-Hant new: fastlane/screenshots_duo/zh-Hant/4_APP_IPHONE_DUO_4.png
+- Duo zh-Hant new: fastlane/screenshots_duo/zh-Hant/6_APP_IPHONE_DUO_6.png
+- Duo zh-Hant new: fastlane/screenshots_duo/zh-Hant/7_APP_IPHONE_DUO_7.png
+- Duo zh-Hans new: fastlane/screenshots_duo/zh-Hans/1_APP_IPHONE_DUO_1.png
+- Duo zh-Hans new: fastlane/screenshots_duo/zh-Hans/3_APP_IPHONE_DUO_3.png
+- Duo zh-Hans new: fastlane/screenshots_duo/zh-Hans/4_APP_IPHONE_DUO_4.png
+- Duo zh-Hans new: fastlane/screenshots_duo/zh-Hans/6_APP_IPHONE_DUO_6.png
+- Duo zh-Hans new: fastlane/screenshots_duo/zh-Hans/7_APP_IPHONE_DUO_7.png
+- Stage 2 Duo DONE: renumbered 1->2, 2->8, 3->9 (byte-identical), gua/elements archived to screenshots_marketing_archive/<locale>/*_APP_IPHONE_DUO_old{4,5}.png; slot 5 (lockscreen) empty; sheet fastlane/contact_sheet_2.87.0_duo10.png

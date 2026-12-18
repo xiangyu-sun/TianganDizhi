@@ -4,12 +4,17 @@
     python3 fastlane/marketing_screenshots.py                 # every locale in LOCALES
     python3 fastlane/marketing_screenshots.py es-MX           # only these
     python3 fastlane/marketing_screenshots.py --sheet <png>   # also write a contact sheet
+    python3 fastlane/marketing_screenshots.py --only lockscreen,devices   # just these shots
+
+Incremental: the script never empties an output folder. It (re)writes only the shots it
+builds, each as <n>_<display type>_<n>.png with n = the shot's place in SHOTS/WATCH_SHOTS,
+so files of other shots stay as they are. Without --only, files of a display type whose
+index is past the end of its shot list are moved to screenshots_marketing_archive/.
 
 Needs Pillow and macOS (the headline is set in the system font, SF Pro Black).
 
 Input    fastlane/captures/<capture set>/{iphone,ipad,watch}/<shot>.png  (git-ignored)
 Output   fastlane/screenshots_marketing/<locale>/<n>_<display type>_<n>.png
-         The script replaces the PNGs in each locale folder it builds.
 
     folder   capture size   display type               device used for the capture
     iphone   1320x2868      APP_IPHONE_67              iPhone 17 Pro Max
@@ -92,6 +97,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
+ARCHIVE = HERE / "screenshots_marketing_archive"
 CAPTURES = HERE / "captures"
 OUT = HERE / "screenshots_marketing"
 
@@ -108,7 +114,12 @@ LOCALES = {
 # benefit, in about five words, and "\n" fixes the line break.
 # 2.87.0 (docs/screenshot-plan-2.87.0.md): sharing moves up to slot 2, the 節氣 gallery
 # and term page replace the reference charts ("elements" is now only in the Duo set).
-SHOTS = ["clock", "share", "widgets", "jieqi_gallery", "jieqi_page", "festivals", "bazi", "gua"]
+# Dec 2026 revision: ten shots, widget-led (Home Screen, Lock Screen, the range of
+# sizes, then all devices with the Watch); 十二辟卦 ("gua") left the set.
+SHOTS = ["clock", "share", "widgets", "widget_range", "widget_tinted", "lockscreen",
+         "jieqi_gallery", "jieqi_page", "festivals", "bazi"]
+# "devices" is not a capture: it is drawn from ipad/clock, iphone/widgets and watch/clock
+# (see devices_montage), so every locale needs those three captures.
 CAPTIONS = {
     "es-ES": {
         "clock": "La hora china,\nde un vistazo",
@@ -120,6 +131,10 @@ CAPTIONS = {
         "share": "Comparte el día\nen una tarjeta",
         "jieqi_gallery": "Los 24 términos\nsolares, ilustrados",
         "jieqi_page": "72 pentadas,\ntérmino a término",
+        "lockscreen": "La fecha lunar en tu\npantalla bloqueada",
+        "widget_range": "Widgets de todos\nlos tamaños",
+        "widget_tinted": "También en modos\nTransparente y Tintado",
+        "devices": "En iPhone, iPad\ny Apple Watch",
     },
     # The en and zh wording follows the 2.83 store screenshots.
     "en": {
@@ -132,6 +147,10 @@ CAPTIONS = {
         "share": "Share the day\nas a picture card",
         "jieqi_gallery": "24 solar terms,\npainted by season",
         "jieqi_page": "72 pentads,\nterm by term",
+        "lockscreen": "Lunar date and shichen\non your Lock Screen",
+        "widget_range": "Widgets in every size,\nno need to open the app",
+        "widget_tinted": "Looks right in Clear\nand Tinted modes",
+        "devices": "On iPhone, iPad\nand Apple Watch",
     },
     "zh-Hant": {
         "clock": "十二時辰",
@@ -144,6 +163,10 @@ CAPTIONS = {
         "share": "今日宜忌\n分享成一張圖",
         "jieqi_gallery": "二十四節氣\n一節一幅畫",
         "jieqi_page": "七十二候\n順應四季養生",
+        "lockscreen": "鎖定畫面\n抬手便知農曆",
+        "widget_range": "小、中、大尺寸\n不必打開 App",
+        "widget_tinted": "透明、染色模式\n小工具照樣好看",
+        "devices": "iPhone、iPad\nApple Watch 都能用",
     },
     "zh-Hans": {
         "clock": "十二时辰",
@@ -155,6 +178,10 @@ CAPTIONS = {
         "share": "今日宜忌\n分享成一张图",
         "jieqi_gallery": "二十四节气\n一节一幅画",
         "jieqi_page": "七十二候\n顺应四季养生",
+        "lockscreen": "锁定屏幕\n抬手便知农历",
+        "widget_range": "小、中、大尺寸\n不必打开 App",
+        "widget_tinted": "透明、染色模式\n小组件照样好看",
+        "devices": "iPhone、iPad\nApple Watch 都能用",
     },
 }
 
@@ -192,10 +219,12 @@ DUO_LOCALES = {
     "es-ES": "es-ES",
     "es-MX": "es-ES",
 }
-DUO_SHOTS = ["clock", "widgets", "festivals", "bazi", "gua", "elements"]
+# Same list and order as the iPhone set (SHOTS); a shot without a capture leaves its number free.
+DUO_SHOTS = SHOTS
 DUO = ("APP_IPHONE_DUO", (1398, 2034), 104)  # outer display, portrait
 DUO_OUT = HERE / "screenshots_duo"
-WATCH_SHOTS = ["clock", "pigua", "bagua", "knowledge", "gua", "chart"]
+# Dec 2026: current watch app (iOS-27-era 時辰 screen with the next-hour countdown).
+WATCH_SHOTS = ["clock", "dongzhi", "festivals", "pigua", "fuxi"]
 
 # folder: (display type, pixel size, headline size)
 DEVICES = {
@@ -299,18 +328,35 @@ def compose(capture: Image.Image, caption: str, font_size: int, language: str = 
     return canvas
 
 
-def build(locale: str) -> tuple[list[Path], list[str]]:
+def build(locale: str, only: set[str] | None = None,
+          folders: set[str] | None = None) -> tuple[list[Path], list[str]]:
     source = LOCALES[locale]
     out_dir = OUT / locale
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("*.png"):
-        old.unlink()
 
     written, missing = [], []
     for folder, (display_type, size, font_size) in DEVICES.items():
+        if folders is not None and folder not in folders:
+            continue
         names = WATCH_SHOTS if folder == "watch" else SHOTS
-        index = 0
-        for name in names:
+        if only is None:
+            # Files past the end of the list belong to dropped shots: archive, don't delete.
+            for old in out_dir.glob(f"*_{display_type}_*.png"):
+                if int(old.name.split("_")[0]) >= len(names):
+                    (ARCHIVE / locale).mkdir(parents=True, exist_ok=True)
+                    old.rename(ARCHIVE / locale / old.name)
+        for index, name in enumerate(names):
+            if only is not None and name not in only:
+                continue
+            target = out_dir / f"{index}_{display_type}_{index}.png"
+            if name == "devices" and folder != "watch":
+                image = devices_montage(source, size, font_size)
+                if image is None:
+                    missing.append(f"{source}: devices needs ipad/clock, iphone/widgets, watch/clock")
+                    continue
+                image.save(target, optimize=True)
+                written.append(target)
+                continue
             path = CAPTURES / source / folder / f"{name}.png"
             if not path.exists():
                 missing.append(str(path.relative_to(HERE.parent)))
@@ -324,23 +370,68 @@ def build(locale: str) -> tuple[list[Path], list[str]]:
                 # PingFang for Chinese (SF has no CJK glyphs); draw_band shrinks to fit.
                 size_for_caption = round(font_size * 1.2) if source in PINGFANG_SEMIBOLD else font_size
                 image = compose(capture, caption(source, name), size_for_caption, source)
-            target = out_dir / f"{index}_{display_type}_{index}.png"
             image.save(target, optimize=True)
             written.append(target)
-            index += 1
     return written, missing
 
 
-def build_duo(locale: str) -> tuple[list[Path], list[str]]:
+def device_frame(screen: Image.Image, width: int, bezel: float, radius: float) -> Image.Image:
+    """A screen at `width` px inside a black bezel; returns RGBA."""
+    shot = screen.resize((width, round(screen.height * width / screen.width)), Image.LANCZOS)
+    b = max(4, round(width * bezel))
+    w, h = shot.width + 2 * b, shot.height + 2 * b
+    frame = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    outer = rounded_mask((w, h), round(w * radius))
+    frame.paste(Image.new("RGBA", (w, h), (18, 18, 20, 255)), (0, 0), outer)
+    inner_r = max(2, round(w * radius) - b)
+    frame.paste(shot, (b, b), rounded_mask(shot.size, inner_r))
+    return frame
+
+
+def paste_with_shadow(canvas: Image.Image, item: Image.Image, xy: tuple[int, int]) -> None:
+    alpha = item.split()[3]
+    shadow = Image.new("L", canvas.size, 0)
+    shadow.paste(alpha.point(lambda a: a * 110 // 255), (xy[0], xy[1] + round(canvas.width * 0.008)))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(canvas.width * 0.014))
+    canvas.paste(Image.new("RGB", canvas.size, BAND), (0, 0), shadow)
+    canvas.paste(item, xy, item)
+
+
+def devices_montage(source: str, size: tuple[int, int], font_size: int) -> Image.Image | None:
+    """iPad (clock), iPhone (Home Screen widgets) and Apple Watch (時辰) under the band."""
+    paths = [CAPTURES / source / "ipad" / "clock.png", CAPTURES / source / "iphone" / "widgets.png",
+             CAPTURES / source / "watch" / "clock.png"]
+    if not all(p.exists() for p in paths):
+        return None
+    ipad, iphone, watch = (Image.open(p).convert("RGB") for p in paths)
+    width, height = size
+    canvas = vertical_gradient(size, PAPER_TOP, PAPER_BOTTOM)
+    size_for_caption = round(font_size * 1.2) if source in PINGFANG_SEMIBOLD else font_size
+    band_h = draw_band(canvas, caption(source, "devices"), size_for_caption, source)
+    room = height - band_h
+    portrait = height / width > 1.8
+    # iPad at the back (left), iPhone in front (right), Watch in front (bottom left).
+    pad = device_frame(ipad, round(width * (0.70 if portrait else 0.62)), 0.03, 0.045)
+    phone = device_frame(iphone, round(width * (0.40 if portrait else 0.27)), 0.035, 0.16)
+    face = device_frame(watch, round(width * (0.26 if portrait else 0.17)), 0.09, 0.30)
+    top = band_h + round(room * 0.06)
+    paste_with_shadow(canvas, pad, (round(width * 0.05), top))
+    paste_with_shadow(canvas, phone, (width - phone.width - round(width * 0.05),
+                                      min(height - phone.height - round(room * 0.04), top + round(room * 0.22))))
+    paste_with_shadow(canvas, face, (round(width * 0.08), height - face.height - round(room * 0.07)))
+    return canvas
+
+
+def build_duo(locale: str, only: set[str] | None = None) -> tuple[list[Path], list[str]]:
     source = DUO_LOCALES[locale]
     display_type, size, font_size = DUO
     out_dir = DUO_OUT / locale
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("*.png"):
-        old.unlink()
 
     written, missing = [], []
-    for name in DUO_SHOTS:
+    for index, name in enumerate(DUO_SHOTS):
+        if only is not None and name not in only:
+            continue
         path = CAPTURES / source / "duo" / f"{name}.png"
         if not path.exists():
             missing.append(str(path.relative_to(HERE.parent)))
@@ -348,7 +439,7 @@ def build_duo(locale: str) -> tuple[list[Path], list[str]]:
         capture = Image.open(path).convert("RGB")
         if capture.size != size:
             sys.exit(f"{path}: {capture.size}, expected {size} for {display_type}")
-        target = out_dir / f"{len(written)}_{display_type}_{len(written)}.png"
+        target = out_dir / f"{index}_{display_type}_{index}.png"
         # A one-line CJK caption fills the band at a larger size than two Latin lines.
         size_for_caption = round(font_size * 1.35) if source in PINGFANG_SEMIBOLD else font_size
         compose(capture, CAPTIONS[source][name], size_for_caption, source).save(target, optimize=True)
@@ -389,6 +480,8 @@ def main() -> None:
     parser.add_argument("locales", nargs="*", choices=[[], *LOCALES, *DUO_LOCALES], default=[])
     parser.add_argument("--duo", action="store_true", help="build the iPhone Duo sets instead")
     parser.add_argument("--sheet", type=Path, help="write a contact sheet of the first locale")
+    parser.add_argument("--only", help="comma-separated shot names to (re)build; others untouched")
+    parser.add_argument("--devices", help="comma-separated capture folders (iphone,ipad,watch); others untouched")
     args = parser.parse_args()
 
     table, builder = (DUO_LOCALES, build_duo) if args.duo else (LOCALES, build)
@@ -396,7 +489,11 @@ def main() -> None:
     for locale in locales:
         if locale not in table:
             sys.exit(f"{locale}: not in {'DUO_LOCALES' if args.duo else 'LOCALES'}")
-        written, missing = builder(locale)
+        if args.duo:
+            written, missing = builder(locale, set(args.only.split(",")) if args.only else None)
+        else:
+            written, missing = builder(locale, set(args.only.split(",")) if args.only else None,
+                                       set(args.devices.split(",")) if args.devices else None)
         verify(written)
         for path in missing:
             print(f"missing capture: {path}", file=sys.stderr)
