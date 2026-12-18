@@ -1,0 +1,36 @@
+TianganDizhi/Sharing/ShareCardPicker.swift
+  s_2d6bd8930787b4::t_b29a0c40bf2b6d 101
+TianganDizhi/Tabs/Knowledge/Jieqi/JieqiGalleryView.swift
+  s_2d6bd8930787b4::t_af9a65adc89792 152
+TianganDizhi/OnboardingView.swift
+  s_2d6bd8930787b4::t_141c2213697a49 77,79-80,82
+  s_2d6bd8930787b4::t_b29a0c40bf2b6d 81
+TianganDizhi/Tabs/Knowledge/Jieqi/JieqiPage.swift
+  s_2d6bd8930787b4::t_af9a65adc89792 141
+TianganDizhi/Tabs/Knowledge/TwelveGodsListView.swift
+  s_2d6bd8930787b4::t_af9a65adc89792 118
+TianganDizhi/Sharing/ShareCardRenderer.swift
+  s_2d6bd8930787b4::t_b29a0c40bf2b6d 127-167
+TianganDizhi/Tabs/SeasonalArtworkSheet.swift
+  s_2d6bd8930787b4::t_b29a0c40bf2b6d 87
+TianganDizhi/Tabs/Knowledge/JieqiCell.swift
+  s_2d6bd8930787b4::t_af9a65adc89792 99,115-134
+TianganDizhi/Tabs/Knowledge/JieqiListView.swift
+  s_2d6bd8930787b4::t_b29a0c40bf2b6d 40-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3e37d2cba310f57a45313e68b1fe01d4cfd0ba29",
+  "prompts": {},
+  "sessions": {
+    "s_2d6bd8930787b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "23cf281c-9f15-4093-b290-b480bab8bb60",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
