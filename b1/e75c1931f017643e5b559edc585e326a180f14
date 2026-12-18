@@ -1,0 +1,30 @@
+fastlane/marketing_screenshots.py
+  s_2d6bd8930787b4::t_0956c74a9b48b9 222-223,425,432-434,442,493
+  s_2d6bd8930787b4::t_c9c69e168cc895 7-12,100,117-118,120-122,134-135,137,150-151,153,166-167,169,181-182,184,226-227,342-359,378-422,483,492,494
+  s_2d6bd8930787b4::t_63481866036896 331-332,339-340,484,495-496
+  s_2d6bd8930787b4::t_60b433c70f2194 119,136,152,168,183
+  s_2d6bd8930787b4::t_b44d9a66bec365 423-424
+fastlane/capture_status.md
+  s_2d6bd8930787b4::t_d37adef484daf2 24-39
+  s_2d6bd8930787b4::t_1888a07e937e8d 1
+  s_2d6bd8930787b4::t_4937e78837836c 19-23
+  s_2d6bd8930787b4::t_007a9f4ea22390 2-11
+  s_2d6bd8930787b4::t_2180ad3c23840b 12-13
+  s_2d6bd8930787b4::t_73fbda41fe2a28 14-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b1e75c1931f017643e5b559edc585e326a180f14",
+  "prompts": {},
+  "sessions": {
+    "s_2d6bd8930787b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "23cf281c-9f15-4093-b290-b480bab8bb60",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
