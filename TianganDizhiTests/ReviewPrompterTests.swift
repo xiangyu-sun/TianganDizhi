@@ -2,100 +2,148 @@ import Foundation
 import Testing
 @testable import TianganDizhi
 
-/// The review prompt is asked for only after real use: enough launches, enough
-/// days, never the first launch, once per app version.
+/// The rating prompt is asked for only after real use: several distinct days plus good
+/// moments (or many days for widget-only users), once per version, 120 days apart.
 @Suite struct ReviewPrompterTests {
 
   private let day: TimeInterval = 24 * 60 * 60
-  private let start = Date(timeIntervalSince1970: 1_800_000_000)
+  // Noon UTC, so adding whole days stays on distinct calendar days in any time zone.
+  private let start = Date(timeIntervalSince1970: 1_799_971_200 + 43_200)
+  private var calendar: Calendar {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+    return calendar
+  }
 
   // MARK: Pure gate
 
-  @Test func asksOnceLaunchesAndDaysAreMet() {
+  @Test func asksWhenEngaged() {
+    #expect(gate(.init(activeDays: 3, moments: 3)))
+  }
+
+  @Test func notWithoutEnoughDaysOrMoments() {
+    #expect(!gate(.init(activeDays: 2, moments: 10)))
+    #expect(!gate(.init(activeDays: 9, moments: 2)))
+    #expect(!gate(.init(activeDays: 0, moments: 0)))
+  }
+
+  @Test func loyalUsersNeedNoMoments() {
+    #expect(gate(.init(activeDays: 10, moments: 0)))
     #expect(ReviewPrompter.shouldRequestReview(
-      launchCount: 5, firstLaunchDate: start, now: start.addingTimeInterval(3 * day),
-      lastPromptedVersion: nil, currentVersion: "2.85.0"))
-  }
-
-  @Test(arguments: [0, 1, 4])
-  func notBeforeEnoughLaunches(launches: Int) {
+      state: .init(activeDays: 10), now: start, currentVersion: "2.88.0", loyalOnly: true))
+    // The fallback path alone never counts moments.
     #expect(!ReviewPrompter.shouldRequestReview(
-      launchCount: launches, firstLaunchDate: start, now: start.addingTimeInterval(30 * day),
-      lastPromptedVersion: nil, currentVersion: "2.85.0"))
-  }
-
-  @Test func notBeforeThreeDays() {
-    #expect(!ReviewPrompter.shouldRequestReview(
-      launchCount: 50, firstLaunchDate: start, now: start.addingTimeInterval(3 * day - 1),
-      lastPromptedVersion: nil, currentVersion: "2.85.0"))
-  }
-
-  @Test func notWithoutAFirstLaunchDate() {
-    #expect(!ReviewPrompter.shouldRequestReview(
-      launchCount: 50, firstLaunchDate: nil, now: start,
-      lastPromptedVersion: nil, currentVersion: "2.85.0"))
+      state: .init(activeDays: 5, moments: 9), now: start, currentVersion: "2.88.0", loyalOnly: true))
   }
 
   @Test func notTwiceForTheSameVersion() {
-    #expect(!ReviewPrompter.shouldRequestReview(
-      launchCount: 50, firstLaunchDate: start, now: start.addingTimeInterval(30 * day),
-      lastPromptedVersion: "2.85.0", currentVersion: "2.85.0"))
+    #expect(!gate(.init(activeDays: 50, moments: 50, lastPromptedVersion: "2.88.0",
+                        lastPromptDate: start.addingTimeInterval(-200 * day))))
   }
 
-  @Test func asksAgainForANewVersion() {
-    #expect(ReviewPrompter.shouldRequestReview(
-      launchCount: 50, firstLaunchDate: start, now: start.addingTimeInterval(30 * day),
-      lastPromptedVersion: "2.85.0", currentVersion: "2.86.0"))
+  @Test func newVersionStillWaitsForTheInterval() {
+    let busy = ReviewPrompter.State(activeDays: 50, moments: 50, lastPromptedVersion: "2.87.0")
+    #expect(!gate(.init(activeDays: busy.activeDays, moments: busy.moments, lastPromptedVersion: "2.87.0",
+                        lastPromptDate: start.addingTimeInterval(-119 * day))))
+    #expect(gate(.init(activeDays: busy.activeDays, moments: busy.moments, lastPromptedVersion: "2.87.0",
+                       lastPromptDate: start.addingTimeInterval(-120 * day))))
   }
 
   @Test func notWithoutAVersion() {
     #expect(!ReviewPrompter.shouldRequestReview(
-      launchCount: 50, firstLaunchDate: start, now: start.addingTimeInterval(30 * day),
-      lastPromptedVersion: nil, currentVersion: ""))
+      state: .init(activeDays: 50, moments: 50), now: start, currentVersion: ""))
   }
 
   // MARK: Counters
 
-  @Test func countsLaunchesAndKeepsTheFirstDate() throws {
+  @Test func sameDayOpensCountOnce() throws {
     let defaults = try makeDefaults()
     var clock = start
-    let prompter = ReviewPrompter(defaults: defaults, now: { clock }, appVersion: "2.85.0")
-    prompter.recordLaunch()
+    let prompter = makePrompter(defaults, clock: { clock })
+    prompter.recordActiveDay()
+    clock = start.addingTimeInterval(3600)
+    prompter.recordActiveDay()
+    prompter.recordActiveDay()
+    #expect(prompter.state.activeDays == 1)
     clock = start.addingTimeInterval(day)
-    prompter.recordLaunch()
-    #expect(defaults.integer(forKey: Constants.reviewLaunchCount) == 2)
-    #expect(defaults.object(forKey: Constants.reviewFirstLaunchDate) as? Date == start)
+    prompter.recordActiveDay()
+    #expect(prompter.state.activeDays == 2)
   }
 
-  @Test func neverOnTheFirstLaunch() throws {
+  @Test func comingBackALaterDayIsOneMoment() throws {
     let defaults = try makeDefaults()
-    let prompter = ReviewPrompter(defaults: defaults, now: { start }, appVersion: "2.85.0")
-    prompter.recordLaunch()
-    #expect(!prompter.shouldRequestReview())
+    var clock = start
+    let prompter = makePrompter(defaults, clock: { clock })
+    prompter.recordActiveDay()
+    #expect(prompter.state.moments == 0)
+    clock = start.addingTimeInterval(day)
+    prompter.recordActiveDay()
+    #expect(prompter.state.moments == 1)
+    clock = start.addingTimeInterval(2 * day)
+    prompter.recordActiveDay()
+    #expect(prompter.state.moments == 1)
   }
 
   @Test func fullLifecycle() throws {
     let defaults = try makeDefaults()
     var clock = start
-    let prompter = ReviewPrompter(defaults: defaults, now: { clock }, appVersion: "2.85.0")
-    for _ in 0..<5 { prompter.recordLaunch() }
-    // Five launches on one day: still too early.
+    let prompter = makePrompter(defaults, clock: { clock })
+    for i in 0..<3 {
+      clock = start.addingTimeInterval(Double(i) * day)
+      prompter.recordActiveDay()
+    }
+    #expect(prompter.state.moments == 1)
     #expect(!prompter.shouldRequestReview())
-
-    clock = start.addingTimeInterval(3 * day)
-    prompter.recordLaunch()
+    prompter.recordMoment()
+    prompter.recordMoment()
     #expect(prompter.shouldRequestReview())
 
     prompter.markRequested()
     #expect(!prompter.shouldRequestReview())
-    #expect(defaults.string(forKey: Constants.reviewLastPromptedVersion) == "2.85.0")
 
-    // An update to a new version may ask once more.
-    let updated = ReviewPrompter(defaults: defaults, now: { clock }, appVersion: "2.86.0")
+    // A new version soon after is still held back; after 120 days it may ask again.
+    clock = clock.addingTimeInterval(30 * day)
+    let updated = makePrompter(defaults, clock: { clock }, version: "2.89.0")
+    #expect(!updated.shouldRequestReview())
+    clock = clock.addingTimeInterval(90 * day)
     #expect(updated.shouldRequestReview())
   }
 
+  // MARK: Migration
+
+  @Test func migratesOldLaunchCounters() throws {
+    let defaults = try makeDefaults()
+    defaults.set(40, forKey: Constants.reviewLaunchCount)
+    defaults.set(start, forKey: Constants.reviewFirstLaunchDate)
+    defaults.set("2.87.0", forKey: Constants.reviewLastPromptedVersion)
+    let clock = start.addingTimeInterval(4 * day)
+    let prompter = makePrompter(defaults, clock: { clock }, version: "2.88.0")
+    // 40 launches over 5 calendar days is 5 active days, not 40.
+    #expect(prompter.state.activeDays == 5)
+    // Already asked before: nothing again until the interval has passed.
+    #expect(prompter.state.lastPromptDate == clock)
+    #expect(!prompter.shouldRequestReview())
+  }
+
+  @Test func migrationRunsOnce() throws {
+    let defaults = try makeDefaults()
+    defaults.set(5, forKey: Constants.reviewLaunchCount)
+    defaults.set(start, forKey: Constants.reviewFirstLaunchDate)
+    let prompter = makePrompter(defaults, clock: { start.addingTimeInterval(10 * day) })
+    #expect(prompter.state.activeDays == 5)
+    defaults.set(1, forKey: Constants.reviewActiveDays)
+    #expect(prompter.state.activeDays == 1)
+  }
+
   // MARK: Private
+
+  private func gate(_ state: ReviewPrompter.State) -> Bool {
+    ReviewPrompter.shouldRequestReview(state: state, now: start, currentVersion: "2.88.0")
+  }
+
+  private func makePrompter(_ defaults: UserDefaults, clock: @escaping () -> Date, version: String = "2.88.0") -> ReviewPrompter {
+    ReviewPrompter(defaults: defaults, now: clock, calendar: calendar, appVersion: version)
+  }
 
   private func makeDefaults() throws -> UserDefaults {
     let name = "ReviewPrompterTests-\(UUID().uuidString)"

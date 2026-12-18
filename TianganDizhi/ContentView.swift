@@ -102,7 +102,13 @@ struct ContentView: View {
     }
     #endif
     #if !os(watchOS)
-    .task(id: onboardingSettled) { await askForReviewIfDue() }
+    .task(id: onboardingSettled) { await recordActiveDayAndAskIfLoyal() }
+    .onChange(of: scenePhase) { _, phase in
+      if phase == .active, onboardingSettled, !Self.isUITesting { ReviewPrompter().recordActiveDay() }
+    }
+    .onReceive(NotificationCenter.default.publisher(for: ReviewPrompter.momentNotification)) { _ in
+      Task { await askForReviewIfDue(loyalOnly: false, after: Self.reviewMomentDelay) }
+    }
     #endif
     #if !os(watchOS)
     .task { await refreshHolidayReminders() }
@@ -138,12 +144,11 @@ struct ContentView: View {
   #endif
 
   #if !os(watchOS)
-  /// How long the app stays up before it may ask for a review, so the prompt
-  /// never lands in the first moments after launch.
-  private static let reviewPromptDelay: Duration = .seconds(5)
-
-  /// Launches are counted once per process, however many windows open a `ContentView`.
-  @MainActor private static var hasRecordedLaunch = false
+  /// A beat after a detail screen is closed, so the prompt lands in the pause, not on the tap.
+  private static let reviewMomentDelay: Duration = .seconds(2)
+  /// For people with no moments (widget and watch users), the app must have been in use for
+  /// this long before the loyal fallback asks.
+  private static let reviewLoyalDelay: Duration = .seconds(60)
 
   /// Onboarding covers the app on iOS until it is finished; never ask over it.
   private var onboardingSettled: Bool {
@@ -154,17 +159,19 @@ struct ContentView: View {
     #endif
   }
 
-  /// Counts this launch, then — once onboarding is out of the way and the app has
-  /// been up a few seconds — asks for a review if `ReviewPrompter` says it is time.
-  private func askForReviewIfDue() async {
-    let prompter = ReviewPrompter()
-    if !Self.hasRecordedLaunch {
-      Self.hasRecordedLaunch = true
-      prompter.recordLaunch()
-    }
+  /// Counts today as an active day (once per day, however many launches or windows), then,
+  /// after the app has been in use for a minute, lets a loyal user be asked.
+  private func recordActiveDayAndAskIfLoyal() async {
     guard onboardingSettled, !Self.isUITesting else { return }
-    do { try await Task.sleep(for: Self.reviewPromptDelay) } catch { return }
-    guard prompter.shouldRequestReview() else { return }
+    ReviewPrompter().recordActiveDay()
+    await askForReviewIfDue(loyalOnly: true, after: Self.reviewLoyalDelay)
+  }
+
+  private func askForReviewIfDue(loyalOnly: Bool, after delay: Duration) async {
+    guard onboardingSettled, !Self.isUITesting else { return }
+    do { try await Task.sleep(for: delay) } catch { return }
+    let prompter = ReviewPrompter()
+    guard prompter.shouldRequestReview(loyalOnly: loyalOnly) else { return }
     prompter.markRequested()
     requestReview()
   }

@@ -40,6 +40,7 @@ struct JieqiPager: View {
     .scrollTargetBehavior(.paging)
     .scrollPosition(id: $selection)
     .scrollIndicators(.hidden)
+    .reviewMomentOnClose()
     .background { TexturedBackground() }
     .safeAreaInset(edge: .bottom, spacing: 0) {
       JieqiScrubber(selection: selectedTerm, current: model.current)

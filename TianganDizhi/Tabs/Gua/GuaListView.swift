@@ -53,6 +53,9 @@ struct GuaListView: View {
             YangliShierPiguaView()
           }
         }
+        #if !os(watchOS)
+        .reviewMomentOnClose()
+        #endif
       }
     }
   }

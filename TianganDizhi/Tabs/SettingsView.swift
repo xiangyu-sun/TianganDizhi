@@ -48,6 +48,10 @@ struct SettingsView: View {
           ShareLink(item: context.date.shichenShareText) {
             Label("分享今日時辰資訊", systemImage: "square.and.arrow.up")
           }
+          #if !os(watchOS)
+          // Sharing is a good moment, but the share sheet is open: count it, don't ask now.
+          .simultaneousGesture(TapGesture().onEnded { ReviewPrompter().recordMoment() })
+          #endif
         }
       }
       #if !os(watchOS)

@@ -37,11 +37,18 @@ enum Constants {
   static let appLanguage = "appLanguage"
   /// Set once `AppLanguage` has decided whether a returning user keeps Chinese.
   static let appLanguageMigrated = "appLanguageMigrated"
-  /// Review-prompt counters (`ReviewPrompter`): launches so far, the first launch's
-  /// date, and the app version the review prompt was last requested for.
+  /// Review-prompt counters (`ReviewPrompter`): distinct active days, the last active day,
+  /// good moments, the app version and date the prompt was last requested.
+  static let reviewActiveDays = "reviewActiveDays"
+  static let reviewLastActiveDay = "reviewLastActiveDay"
+  static let reviewMoments = "reviewMoments"
+  static let reviewLastPromptedVersion = "reviewLastPromptedVersion"
+  static let reviewLastPromptDate = "reviewLastPromptDate"
+  /// Set once the pre-2.88 launch counters have been folded into the keys above.
+  static let reviewMigrated = "reviewMigrated"
+  /// Old launch-count keys, read only to migrate.
   static let reviewLaunchCount = "reviewLaunchCount"
   static let reviewFirstLaunchDate = "reviewFirstLaunchDate"
-  static let reviewLastPromptedVersion = "reviewLastPromptedVersion"
   /// The App Store listing, and the page that opens its review sheet.
   static let appStoreURL = URL(string: "https://apps.apple.com/app/id1530596254")
   static let appStoreReviewURL = URL(string: "https://apps.apple.com/app/id1530596254?action=write-review")
