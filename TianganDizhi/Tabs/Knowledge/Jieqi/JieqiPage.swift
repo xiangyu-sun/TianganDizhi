@@ -138,7 +138,7 @@ struct JieqiPage: View {
         if isCurrent {
           Text("當前")
             .font(.caption.bold())
-            .foregroundStyle(.white)
+            .onAccentForeground()
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(Color.accentColor, in: .capsule)

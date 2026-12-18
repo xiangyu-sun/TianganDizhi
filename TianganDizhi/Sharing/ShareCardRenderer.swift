@@ -124,3 +124,44 @@ struct ShareCardToolbarItem: ToolbarContent {
     }
   }
 }
+
+// MARK: - AccentProminentButtonStyle
+
+/// A filled button in the accent colour whose label stays readable. The app's accent colour
+/// is the system label colour (near black in light mode, white in dark mode), so the system's
+/// `.borderedProminent`, which always draws a white label, showed white on white in dark mode.
+struct AccentProminentButtonStyle: ButtonStyle {
+  @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.controlSize) private var controlSize
+  @Environment(\.isEnabled) private var isEnabled
+
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .fontWeight(.semibold)
+      .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+      .padding(.horizontal, horizontalPadding)
+      .padding(.vertical, verticalPadding)
+      .background(Color.accentColor.opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.3), in: Capsule())
+      .contentShape(Capsule())
+  }
+
+  private var horizontalPadding: CGFloat {
+    switch controlSize {
+    case .mini, .small: 12
+    case .large, .extraLarge: 24
+    default: 16
+    }
+  }
+
+  private var verticalPadding: CGFloat {
+    switch controlSize {
+    case .mini, .small: 5
+    case .large, .extraLarge: 12
+    default: 8
+    }
+  }
+}
+
+extension ButtonStyle where Self == AccentProminentButtonStyle {
+  static var accentProminent: AccentProminentButtonStyle { AccentProminentButtonStyle() }
+}

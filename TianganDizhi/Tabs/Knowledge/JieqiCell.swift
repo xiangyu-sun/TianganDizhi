@@ -96,7 +96,7 @@ struct JieqiCell: View {
       if isCurrent {
         Text("當前")
           .font(.caption.bold())
-          .foregroundStyle(.white)
+          .onAccentForeground()
           .padding(.horizontal, 6)
           .padding(.vertical, 2)
           .background(Color.accentColor, in: .capsule)
@@ -111,4 +111,24 @@ struct JieqiCell: View {
 
 #Preview {
   JieqiCell(jieqi: .whiteDew, isCurrent: true)
+}
+
+// MARK: - On-accent foreground
+
+/// Text colour for a fill drawn in the accent colour. The app's accent colour is the system
+/// label colour (near black in light mode, white in dark mode), so a fixed white label was
+/// invisible on the dark-mode fill; this takes the opposite colour.
+private struct OnAccentForeground: ViewModifier {
+  @Environment(\.colorScheme) private var colorScheme
+
+  func body(content: Content) -> some View {
+    content.foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+  }
+}
+
+extension View {
+  /// Foreground for text on a `Color.accentColor` background.
+  func onAccentForeground() -> some View {
+    modifier(OnAccentForeground())
+  }
 }

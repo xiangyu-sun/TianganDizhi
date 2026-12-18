@@ -37,11 +37,17 @@ struct JieqiListView: View {
       #if os(iOS) || os(macOS)
       .toolbar {
         ToolbarItem(placement: .primaryAction) {
-          Picker("顯示方式", selection: $browseMode) {
-            Label("圖庫", systemImage: "square.grid.2x2").tag(JieqiBrowseMode.grid)
-            Label("列表", systemImage: "list.bullet").tag(JieqiBrowseMode.list)
+          // One button that switches to the other layout. A segmented `Picker` sizes itself
+          // from its content and was seen laid out too narrow until tapped; an icon button
+          // has a fixed width.
+          Button {
+            browseMode = browseMode == .grid ? .list : .grid
+          } label: {
+            switch browseMode {
+            case .grid: Label("列表", systemImage: "list.bullet")
+            case .list: Label("圖庫", systemImage: "square.grid.2x2")
+            }
           }
-          .pickerStyle(.segmented)
           .labelStyle(.iconOnly)
         }
         ShareCardToolbarItem(card: shareCard, language: displayLanguage)

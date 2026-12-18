@@ -84,7 +84,7 @@ struct SeasonalArtworkSheet: View {
             .frame(maxWidth: 420, alignment: .leading)
 
           ShareCardLink(card: artwork.card(on: date, language: displayLanguage), language: displayLanguage)
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.accentProminent)
             .controlSize(.large)
 
           Button {

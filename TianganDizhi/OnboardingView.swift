@@ -74,7 +74,12 @@ struct OnboardingView: View {
         Button("開始使用") {
           hasCompletedOnboarding = true
         }
+        #if os(watchOS)
         .buttonStyle(.borderedProminent)
+        #else
+        // The accent colour is the label colour, so the system style is white on white in dark mode.
+        .buttonStyle(.accentProminent)
+        #endif
         .font(.body)
       }
       .padding()

@@ -98,7 +98,7 @@ struct ShareCardPickerSheet: View {
             #endif
 
           ShareCardLink(card: card, language: language)
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.accentProminent)
             .controlSize(.large)
         }
       }

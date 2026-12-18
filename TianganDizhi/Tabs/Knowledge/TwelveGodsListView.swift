@@ -115,7 +115,7 @@ struct TwelveGodCell: View {
       if isToday {
         Text("今日")
           .font(.caption.bold())
-          .foregroundStyle(.white)
+          .onAccentForeground()
           .padding(.horizontal, 8)
           .padding(.vertical, 4)
           .background(Color.accentColor, in: .capsule)
