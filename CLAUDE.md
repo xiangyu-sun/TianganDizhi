@@ -84,14 +84,49 @@ Core logic comes from the author's packages `ChineseAstrologyCalendar`, `Bagua`,
   Branch on `displayLanguage.isChinese`: Chinese keeps today's text exactly (tests pin it);
   English uses library names in sentences, `GlossedText` in lists, and Chinese prose with
   `ChineseOnlyCaption`. Functions under test take an explicit `language:` parameter.
+- Shell: zsh errors on unmatched globs, so quote them (`grep --include='*.swift'`).
 - Use `#if os(macOS)` / `#if os(iOS)` for platform splits; shared files compile into several
   targets, so check target membership when adding files.
+- **AccentColor is the system label colour** (near-black in light, white in dark). So
+  `.buttonStyle(.borderedProminent)` and `.foregroundStyle(.white)` on a `Color.accentColor` fill
+  are white on white in dark mode. Use `.buttonStyle(.accentProminent)` (`AccentProminentButtonStyle`,
+  `Sharing/ShareCardRenderer.swift`) and `.onAccentForeground()` (`Tabs/Knowledge/JieqiCell.swift`).
+  `OnboardingView` and `JieqiCell` also compile into the watch target, which lacks the new style
+  (`OnboardingView` keeps `borderedProminent` under `#if os(watchOS)`): a shared helper must live in
+  a file every target that uses it compiles. Look at new UI in dark mode on a simulator before
+  screenshots/TestFlight (light-mode shots hid this until a device check; fixed in 3e37d2c).
+- Two-state toolbar toggles: a single icon `Button` (fixed width), not a segmented `Picker`; the
+  grid/list picker in `JieqiListView` sized itself too narrow intermittently.
+- The project does not use file-system-synchronized groups: a new file needs a `project.pbxproj`
+  edit, so put a small helper in an existing file.
 
 ## Git and release
 - Work on `master`. `release` drives the App Store build; nothing ships until it's there.
   Sync after changes land on `master`:
   `git merge-base --is-ancestor release master && git checkout release && git merge master && git push origin release && git checkout master`.
   If the ancestor check fails it isn't a fast-forward: surface it, don't force.
+  Without touching the working tree (other sessions may be using it): `git push origin master:release
+  && git branch -f release master`; read it back with `git rev-parse refs/heads/release` (the bare
+  name `release` can be ambiguous).
+- Release notes live in two trees, `fastlane/metadata` and `fastlane/fastlane/metadata_mac`; update
+  both, es-MX included. Store locales after the Dec 2026 sales review: zh-Hant (primary), zh-Hans,
+  en-US, es-ES, es-MX, ms (fr, id, ja, ko, ru, th, vi were cut from both trees).
+
+## Store screenshots (`fastlane/`)
+- `marketing_screenshots.py` composes captioned shots from git-ignored `captures/<locale>/` (English
+  is `captures/en`, not `en-US`) into `screenshots_marketing/<locale>/` (tracked). `SHOTS` is a
+  10-slot list: clock, share, widgets, widget_range, widget_tinted, lockscreen, jieqi_gallery,
+  jieqi_page, festivals, bazi. Use `--only <names>` to rebuild just those; a run without it
+  recomposes everything and archives replaced files to `screenshots_marketing_archive/` (tracked),
+  so don't regenerate everything each time. Before composing a new slot, rename existing files
+  high to low index and check unchanged shots are byte-identical to HEAD (`git diff`, `md5`).
+- The last slot is the "devices montage". iPhone: the 2.86.0 live image kept byte-identical
+  (`screenshots_asc_backup/<locale>/9_APP_IPHONE_67_9.png`); `devices_montage.py` draws it for iPad
+  and Duo. iPad and Duo mirror the iPhone list; Duo has 9 (no Lock Screen on the Duo simulator).
+- Widgets are the core of the app: never drop widget shots, and keep the live devices-montage shot.
+- Simulators: don't install onto or drive the user's own booted device (e.g. an iPhone 18 Pro); boot
+  a separate one (iPhone 17) and shut it down afterwards. The iOS simulator tool needs `attach` with
+  the device id before `launch`.
 
 ## Deeper docs (read when relevant)
 - `docs/dependencies.md`: package pins and how to ship a fix in `ChineseTranditionalCalendarUI`.
