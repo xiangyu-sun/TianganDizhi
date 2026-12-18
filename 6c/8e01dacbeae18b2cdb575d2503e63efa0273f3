@@ -1,0 +1,24 @@
+CLAUDE.md
+  s_2d6bd8930787b4::t_4ca50f2412bd56 87,90-101,108-129
+fastlane/devices_montage.py
+  s_2d6bd8930787b4::t_7bca3e5d44af85 13,133
+  s_2d6bd8930787b4::t_fe268627a94025 1-12,15-97,104-105,111-132,135-161
+  s_2d6bd8930787b4::t_bcfb246b0c408e 14,98-100,102-103,106,108-110,134
+  s_2d6bd8930787b4::t_47cf5d1c98b56e 101,107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6c8e01dacbeae18b2cdb575d2503e63efa0273f3",
+  "prompts": {},
+  "sessions": {
+    "s_2d6bd8930787b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "23cf281c-9f15-4093-b290-b480bab8bb60",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
