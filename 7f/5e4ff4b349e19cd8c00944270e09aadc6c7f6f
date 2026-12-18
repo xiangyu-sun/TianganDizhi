@@ -1,0 +1,33 @@
+TianganDizhi/Tabs/Gua/GuaListView.swift
+  s_ef9753b91f6d2d::t_616029f8a3205d 56-58
+TianganDizhi/ContentView.swift
+  s_ef9753b91f6d2d::t_616029f8a3205d 105-111,147-151,162-164,166-174
+TianganDizhi/Tabs/Knowledge/Jieqi/JieqiPager.swift
+  s_ef9753b91f6d2d::t_616029f8a3205d 43
+TianganDizhi/Tabs/SettingsView.swift
+  s_ef9753b91f6d2d::t_616029f8a3205d 51-54
+TianganDizhi/Utilities/ReviewPrompter.swift
+  s_ef9753b91f6d2d::t_f968c2e699b823 9,13,15-20,22-24,32,37,43-56,62-63,65,67-68,71-84,87-101,105-113,116,119,126,129-170,173
+TianganDizhiTests/ReviewPrompterTests.swift
+  s_ef9753b91f6d2d::t_23b3f24407fe26 5-6,10,12-16,20-21,24-27,30-34,36,40-41,44-49,54,59,62-67,69-70,73,75-84,90-95,97-98,104-108,112-137,140-146
+  s_ef9753b91f6d2d::t_0bd91f6bbb1544 11
+  s_ef9753b91f6d2d::t_794847845f15f3 147
+TianganDizhi/AppWidgetShared/Constants.swift
+  s_ef9753b91f6d2d::t_f968c2e699b823 40-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7f5e4ff4b349e19cd8c00944270e09aadc6c7f6f",
+  "prompts": {},
+  "sessions": {
+    "s_ef9753b91f6d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7abfbd14-a6b0-4165-a38a-4951bbe50cda",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
